@@ -1,0 +1,115 @@
+{
+  "schema_version": "swr02-evaluation-v1",
+  "generated_at": "2026-12-30T17:33:34.341674+00:00",
+  "status": "completed_with_qualifications",
+  "scope": {
+    "new_training_performed": true,
+    "historical_weights_recovered": false,
+    "training_commit": "e651d5af0c5dfabb2c196e2b65cd5e7d7ce2275a"
+  },
+  "dataset": {
+    "corrected": "39bddd05557f1ee1ae37751687e0126eb5a6bc18223486bf29783e2340cf9e7d",
+    "subset": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+    "original_preserved": true
+  },
+  "training": {
+    "run_id": "20261230T172947Z",
+    "git_commit": "e651d5af0c5dfabb2c196e2b65cd5e7d7ce2275a",
+    "train_config_digest": "3c06ff6ba64ce2ae09dc8c2407965baee5eb7643de8619fa4ca5a38bcbad1c88",
+    "init_from": "experiments/checkpoints/swr02-initial/initial.pt",
+    "init_checkpoint_sha256": "f452bfca1acfebb757b8821615ebdb1ea7bc80bd2b19240dc458d6f62376a9e8",
+    "final_checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+    "best_checkpoint_sha256": "b689ab49bdd764e77512e01293e04ad27b706c5eb3e987638d03130dc0fde654",
+    "steps_done": 240,
+    "tokens_seen": 61440,
+    "final_train_loss": 4.556669235229492,
+    "elapsed_seconds": 23.768,
+    "throughput_tokens_per_sec": 2585.0
+  },
+  "full_validation": {
+    "initial_loss": 9.663923042161125,
+    "final_loss": 4.705754429101944,
+    "initial_perplexity": 15739.410078841496,
+    "final_perplexity": 110.58167952304315,
+    "blocks": 56,
+    "targets": 7168
+  },
+  "benchmarks": {
+    "native": {
+      "n": 20,
+      "parsed": 0,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parse_rate": 0.0,
+      "unparsed": 20,
+      "native_diagnostic_n": 20,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.0355165234001106,
+      "failed_items": 0
+    },
+    "fixture_directed_math": {
+      "n": 20,
+      "parsed": 20,
+      "correct": 20,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 20,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.049082045449858926,
+      "failed_items": 0
+    },
+    "computational_capabilities": {
+      "n": 16,
+      "parsed": 16,
+      "correct": 16,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 16,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.07915657712493385,
+      "failed_items": 0
+    }
+  },
+  "engine_conformance": {
+    "ok": true,
+    "qualification": "passed_with_documented_constraints",
+    "checks": 14,
+    "failed": 0,
+    "constrained": 1
+  },
+  "hardware": {
+    "cpu": "qualified_bounded",
+    "accelerator": "externally_constrained",
+    "overall": "partially_qualified_cpu_only"
+  },
+  "independent_verification": {
+    "ok": true,
+    "checks": 10
+  },
+  "evidence_sha256": {
+    "swr02-data-quality.json": "9a2bf8f458ceb6eb65f794852fbe2bf2734b5d091ce45b30f660af68dccb5a22",
+    "swr02-training-subset.json": "0bf33865612e58effe63d6449ac936762bd9a0ef1025b1d6836bd5ab21588c94",
+    "swr02-benchmark-contamination.json": "d80034f1866dc755674d1b8724b7a30e383ba14335a99417d398f505b1525a87",
+    "swr02-native-raw.json": "6043979411ac47401b345fecdb5d7fe516c48a05904b9502342f9341d9fe3767",
+    "swr02-tool-math-raw.json": "313625448d75cbf4499d323955460a0b58008c7072e96b47bbd65ec7905d41c0",
+    "swr02-capabilities-raw.json": "489ae1615fb6f8d192322d452a44eebf4321b898bb26930c2732fd30b15ae7b5",
+    "swr02-engine-conformance.json": "7394384d0867801fc38b49dc8357684e810e8e8ac9beea9aeed99a59028ce021",
+    "swr02-independent-verification.json": "ecb6580f8c9659da7126bf7d43aa34675e1ec819a4233223966d0ff2952caac1",
+    "swr02-hardware.json": "c05aeaeb8a650f6f79c074a82c37450b87fd82b46f2345e09986e212d557d323",
+    "swr02-workflow-validation.json": "8dc63aceacd26da75649f849e6ea5358b559150098de13525937deb8363ecf8e",
+    "swr02-initial-validation.json": "19e60961fe50d08dbfee379530e11b8729f5bf254bb965019f4a9fdf7a8b3a3a",
+    "swr02-final-validation.json": "ca6e40a48401771026d25f0c8362bd9a023524c9ee5115355d5d74c57c6d42e5"
+  },
+  "limitations": [
+    "Native math quality is inadequate for capability or production claims.",
+    "Code execution is namespace/resource bounded, not filesystem isolated.",
+    "Quantum execution is local statevector simulation only.",
+    "Hardware qualification is CPU-only in this environment.",
+    "Generated artifacts are reproducible but ignored by Git; use the registered hashes and commands to reproduce them."
+  ]
+}

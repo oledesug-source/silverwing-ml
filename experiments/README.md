@@ -173,6 +173,65 @@ but cannot yet perform arithmetic. Key lessons:
 3. **More base pretraining helps** — each round of continued pretraining improves SFT eval loss (3.07 → 2.50 → 2.78 with better base)
 4. **Accuracy requires scale** — a 102M model on 340K tokens cannot learn arithmetic; next: larger corpus or larger model
 
+### swr02-math-corrected-v2 — separately corrected SW-R02 release
+
+| Field | Value |
+|-------|-------|
+| `git_commit` | `e651d5af0c5dfabb2c196e2b65cd5e7d7ce2275a` (source used for the final audit) |
+| `source_raw_dir` | `experiments/raw-math/` (preserved; tree `b4d859377bac0cc4dbbf93ddfa884148a36a92ebd87131008f62331d18d707c0`) |
+| `original_corpus_dir` | `experiments/corpus/` (preserved; tree `4b9ff3d58c67464f70419bb6957797bb55191c9e178725b6e6d683f4345eb9af`) |
+| `corrected_raw_dir` | `experiments/swr02/math-corrected-raw/` (tree `60bf87ae768c369e6c33a674babc25da4340b2bb46c7a0135fd953d4c747c69b`) |
+| `corpus_dir` | `experiments/swr02/math-corrected-corpus/` |
+| `records` | 3,200; train/validation/test = 3,060/78/62 |
+| `dataset_hash` | `39bddd05557f1ee1ae37751687e0126eb5a6bc18223486bf29783e2340cf9e7d` |
+| `tokenizer_hash` | `22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e` |
+| `audit` | original 24,691/25,600 correct, 909 incorrect; corrected 25,600/25,600 correct; 395 documents/909 answers changed; question-text changes = 0 |
+| `evidence` | `experiments/eval/swr02-data-quality.json` |
+
+Regenerate only the SW-R02-owned outputs with `scripts/swr02_prepare_data.py --force`; the original trees are read-only inputs.
+
+### swr02-bounded-training-v1 — deterministic CPU subset
+
+| Field | Value |
+|-------|-------|
+| `source_dataset_hash` | `39bddd05557f1ee1ae37751687e0126eb5a6bc18223486bf29783e2340cf9e7d` |
+| `corpus_dir` | `experiments/swr02/training-corpus/` |
+| `records` | 304; train/validation/test = 256/32/16 |
+| `manifest_tokens` | train/validation/test = 60,017/7,261/3,673 |
+| `dataset_hash` | `f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6` |
+| `selection` | per-split stable SHA-256 ordering by `document_id + ':swr02-subset-v1'` |
+| `evidence` | `experiments/eval/swr02-training-subset.json` |
+
+Regenerate with `scripts/swr02_make_training_subset.py --force`.
+
+### swr02-compact-cpu-20261230 — newly initialized compact Decoder-v2-family run
+
+| Field | Value |
+|-------|-------|
+| `run_id` | `20261230T172947Z` |
+| `git_commit` | `e651d5af0c5dfabb2c196e2b65cd5e7d7ce2275a` |
+| `train_config_digest` | `3c06ff6ba64ce2ae09dc8c2407965baee5eb7643de8619fa4ca5a38bcbad1c88` |
+| `model` | `silverwing-swr02-compact-v1`; 2 layers; 2,392,704 parameters |
+| `model_config_digest` | `4de7c3fabc1c64e977b7012d9729c641f6e7609a6f65ec35dc94a91540252e43` |
+| `tokenizer` | tokenizer-v1 (`22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e`) |
+| `dataset` | bounded subset (`f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6`), verified |
+| `init_from` | `experiments/checkpoints/swr02-initial/initial.pt` |
+| `init_checkpoint_sha256` | `f452bfca1acfebb757b8821615ebdb1ea7bc80bd2b19240dc458d6f62376a9e8` |
+| `seed` | 42; newly initialized, not recovered historical weights |
+| `start_time` / `end_time` | `2026-12-30T17:29:47.911550+00:00` / `2026-12-30T17:30:11.880714+00:00` |
+| `steps` / `tokens seen` | 240 / 61,440; CPU; 23.768 seconds; 2,585.0 tokens/s |
+| `checkpoint` | `experiments/checkpoints/swr02-native/final.pt` |
+| `final_checkpoint_sha256` | `ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6` |
+| `best_checkpoint_sha256` | `b689ab49bdd764e77512e01293e04ad27b706c5eb3e987638d03130dc0fde654` |
+| `full_validation` | 56 blocks/7,168 targets; initial loss 9.663923042161125; final/best loss 4.705754429101944; final PPL 110.58167952304315 |
+| `evaluation_report` | `experiments/eval/swr02-initial-validation.json`, `swr02-final-validation.json`, `swr02-best-validation.json` |
+| `benchmark_evidence` | native 0/20 correct; fixture-directed math 20/20; capabilities 16/16; native diagnostics remain separate |
+| `engine_conformance` | 14 checks, 0 failed, 1 constrained; `experiments/eval/swr02-engine-conformance.json` |
+| `hardware` | `partially_qualified_cpu_only`; no accelerator execution claimed |
+| `promotion_result` | **rejected for native capability/production use**; experimental CPU run and tool/engine evidence only |
+
+Raw benchmark reports contain prompt/generated IDs and text, parsing/correctness, per-item timing, and checkpoint provenance. Derived reports and checkpoints are intentionally not committed; their hashes and paths are the provenance record here.
+
 ## Required manifest fields
 
 | Field                | Meaning                                                        |

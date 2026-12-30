@@ -1,0 +1,238 @@
+{
+  "assessment": "SW-R02 — Exact Execution, Compact Training, and Evidence",
+  "schema_version": "1.0",
+  "generated_at": "2026-12-30T17:33:34.344363+00:00",
+  "schema": {
+    "description": "Self-describing SW-R02 deliverable/completion gate. Report completion is separate from native capability and production qualification.",
+    "check_status_enum": [
+      "passed",
+      "failed",
+      "blocked"
+    ],
+    "decision_semantics": {
+      "deliverable_set_gate": "Whether all required reports exist and are internally linked.",
+      "core_execution_gate": "Whether data, provenance, raw evidence, engine, workflow, and test checks passed.",
+      "native_capability_gate": "Whether the newly trained checkpoint itself parsed and solved the native math benchmark.",
+      "hardware_gate": "Whether accelerator and production hardware qualification were available; CPU-only bounded qualification is partial.",
+      "overall_gate": "Completed with qualifications does not mean production ready; native failure and hardware constraints remain explicit."
+    }
+  },
+  "scope": {
+    "branch": "arena/052e533b-silverwing-ml",
+    "base_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+    "training_commit": "e651d5af0c5dfabb2c196e2b65cd5e7d7ce2275a",
+    "new_training_performed": true,
+    "historical_weights_recovered": false,
+    "corrected_release": "experiments/swr02/math-corrected-corpus"
+  },
+  "deliverables": [
+    {
+      "id": "SW-R02-IMPLEMENTATION",
+      "path": "SW-R02-IMPLEMENTATION.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "SW-R02-DATASET-PROVENANCE",
+      "path": "SW-R02-DATASET-PROVENANCE.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "SW-R02-TRAINING-PROVENANCE",
+      "path": "SW-R02-TRAINING-PROVENANCE.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "SW-R02-CAPABILITY-EVIDENCE",
+      "path": "SW-R02-CAPABILITY-EVIDENCE.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "SW-R02-OPERATIONS",
+      "path": "SW-R02-OPERATIONS.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "SW-R02-EVALUATION",
+      "path": "SW-R02-EVALUATION.json",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "SW-R02-COMPLETION-GATE",
+      "path": "SW-R02-COMPLETION-GATE.json",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    }
+  ],
+  "checks": [
+    {
+      "id": "original_artifacts_preserved",
+      "status": "passed",
+      "evidence": [
+        "SW-R02-DATASET-PROVENANCE.md",
+        "experiments/eval/swr02-data-quality.json"
+      ],
+      "detail": "Original raw and corpus tree hashes were recomputed and match the pre-correction values."
+    },
+    {
+      "id": "corrected_math_release",
+      "status": "passed",
+      "evidence": [
+        "SW-R02-DATASET-PROVENANCE.md",
+        "experiments/eval/swr02-data-quality.json"
+      ],
+      "detail": "Corrected audit: 25600/25600 correct, 0 incorrect, 0 unsupported; question-text changes = 0."
+    },
+    {
+      "id": "dataset_and_subset_verification",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr02-workflow-validation.json",
+        "experiments/eval/swr02-training-subset.json"
+      ],
+      "detail": "Full dataset 39bddd05557f1ee1ae37751687e0126eb5a6bc18223486bf29783e2340cf9e7d; subset f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6; workflow validation ok=True."
+    },
+    {
+      "id": "benchmark_contamination",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr02-benchmark-contamination.json"
+      ],
+      "detail": "All 36 items audited against original and corrected corpora; zero flagged items."
+    },
+    {
+      "id": "checkpoint_initialization_provenance",
+      "status": "passed",
+      "evidence": [
+        "SW-R02-TRAINING-PROVENANCE.md",
+        "experiments/checkpoints/swr02-native/training_report.json",
+        "experiments/eval/swr02-independent-verification.json"
+      ],
+      "detail": "Strict init_from chain and hashes verified; initial=f452bfca1acfebb757b8821615ebdb1ea7bc80bd2b19240dc458d6f62376a9e8; final=ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6."
+    },
+    {
+      "id": "full_validation_improvement",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr02-initial-validation.json",
+        "experiments/eval/swr02-final-validation.json"
+      ],
+      "detail": "56-block validation loss 9.663923042161125 -> 4.705754429101944; this is not a capability qualification."
+    },
+    {
+      "id": "independent_artifact_verification",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr02-independent-verification.json"
+      ],
+      "detail": "Independent artifact/provenance/schema checks ok=True across 10 checks."
+    },
+    {
+      "id": "raw_benchmark_evidence",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr02-native-raw.json",
+        "experiments/eval/swr02-tool-math-raw.json",
+        "experiments/eval/swr02-capabilities-raw.json"
+      ],
+      "detail": "Validated raw prompt/generated IDs and text, scoring, timing, and checkpoint binding for 56 items."
+    },
+    {
+      "id": "native_capability_quality",
+      "status": "failed",
+      "evidence": [
+        "SW-R02-CAPABILITY-EVIDENCE.md",
+        "experiments/eval/swr02-native-raw.json"
+      ],
+      "detail": "Native math parsed=0/20, correct=0/20; no native capability claim is made."
+    },
+    {
+      "id": "fixture_directed_math_tools",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr02-tool-math-raw.json"
+      ],
+      "detail": "Explicit tool execution correct=20/20; native diagnostic correct=0/20."
+    },
+    {
+      "id": "computational_capability_fixtures",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr02-capabilities-raw.json"
+      ],
+      "detail": "Explicit computational fixture results correct=16/16; these are not neural generations."
+    },
+    {
+      "id": "direct_engine_conformance",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr02-engine-conformance.json"
+      ],
+      "detail": "14 direct checks; 0 failed; 1 constrained; qualification=passed_with_documented_constraints."
+    },
+    {
+      "id": "hardware_qualification",
+      "status": "blocked",
+      "evidence": [
+        "SW-R02-CAPABILITY-EVIDENCE.md",
+        "experiments/eval/swr02-hardware.json"
+      ],
+      "detail": "Hardware qualification=partially_qualified_cpu_only; accelerator_status=externally_constrained; no accelerator telemetry or execution inferred."
+    },
+    {
+      "id": "operational_workflows",
+      "status": "passed",
+      "evidence": [
+        "SW-R02-OPERATIONS.md",
+        "experiments/eval/swr02-workflow-validation.json",
+        "experiments/eval/swr02-operational-native-smoke.json",
+        "experiments/eval/swr02-operational-tool-smoke.json"
+      ],
+      "detail": "Validation/status workflows and one-item native/tool operational CLI smoke tests completed without failed items."
+    },
+    {
+      "id": "full_test_suite",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr02-pytest.log"
+      ],
+      "detail": "Full pytest summary: 280 passed."
+    },
+    {
+      "id": "deliverable_set",
+      "status": "passed",
+      "evidence": [
+        "SW-R02-IMPLEMENTATION.md",
+        "SW-R02-DATASET-PROVENANCE.md",
+        "SW-R02-TRAINING-PROVENANCE.md",
+        "SW-R02-CAPABILITY-EVIDENCE.md",
+        "SW-R02-OPERATIONS.md",
+        "SW-R02-EVALUATION.json",
+        "SW-R02-COMPLETION-GATE.json"
+      ],
+      "detail": "All required SW-R02 documents and the self-describing gate are present."
+    }
+  ],
+  "overall_gate": {
+    "status": "completed_with_qualifications",
+    "deliverable_set": "passed",
+    "core_execution": "passed",
+    "native_capability": "failed",
+    "hardware": "partially_qualified_cpu_only",
+    "production_ready": false,
+    "reason": "The experimental implementation and evidence set are complete, but native math is 0/20 correct and accelerator qualification was constrained. Tool/engine successes are not neural capability evidence."
+  },
+  "evaluation_sha256": "b05e8538845a816608a8ea99344e28acd0daba3d07ee544e3e480e23f03c5977"
+}

@@ -86,6 +86,12 @@ instead of passing `--source`; the configuration is then included in the
 pipeline report digest. The builder rejects an empty release by default; use
 `--allow-empty` only for deliberate pipeline smoke tests.
 
+## SW-R02 experimental track
+
+SW-R02 provides a separately corrected math release, real computational engines, a compact CPU training path from newly initialized Decoder-v2-family weights, and reusable native/tool benchmarks. Start with `SW-R02-IMPLEMENTATION.md` and `SW-R02-OPERATIONS.md`; the machine-readable decision is in `SW-R02-COMPLETION-GATE.json`.
+
+The final bounded run improved full-validation loss from 9.663923042161125 to 4.705754429101944, but native math was 0/20 correct. Tool and engine conformance results are separate and do not qualify the checkpoint for native capability claims or production use. Original corpus artifacts are preserved; corrected outputs live under `experiments/swr02/`.
+
 ## Legacy layer
 
 `legacy/` contains the historical prototype: phase1–phase5 lessons and the
