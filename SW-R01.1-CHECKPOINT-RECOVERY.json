@@ -1,0 +1,1521 @@
+{
+  "assessment": "SW-R01.1 — Historical Repository, Checkpoint, Dataset, Tokenizer and Provenance Recovery",
+  "schema_version": "1.0",
+  "generated_at": "2026-12-30T16:52:02.824272+00:00",
+  "scope": {
+    "branch": "arena/052e533b-silverwing-ml",
+    "base_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+    "new_training_performed": false,
+    "model_forward_pass_performed_for_this_report": false,
+    "source_files_modified": false,
+    "recovery_is_non_destructive": true
+  },
+  "summary": {
+    "local_experimental_neural_checkpoint_files": 4,
+    "local_experimental_checkpoints_with_saved_restricted_load_and_forward_checks": 4,
+    "historical_neural_checkpoints_recovered": 0,
+    "historical_117951744_parameter_checkpoint_available": false,
+    "legacy_decoder_v1_checkpoint_available": false,
+    "remote_neural_checkpoint_files_found": 0,
+    "recovered_non_neural_joblib_paths": 3,
+    "recovered_distinct_asset_blobs": 391,
+    "recovered_distinct_asset_bytes": 62734286,
+    "capability_qualified": false,
+    "production_ready": false
+  },
+  "method": {
+    "repository_scan": "Read-only mirror clones, rev-list/ls-tree scans of every reachable commit, GitHub branch/tag/release/PR API queries, local artifact search, and SHA-256 hashing.",
+    "restricted_loading": "Local experimental checkpoints were previously validated with weights_only=True and strict state-dict loading; this SW-R01.1 report reuses that saved evidence and does not perform a new forward pass.",
+    "hashing": "SHA-256 over complete local files and recovered blob bytes; Git blob SHA-1 is separately recorded in the recovery manifest.",
+    "limitations": [
+      "No server-side LFS object enumeration was performed because Git LFS is unavailable; no LFS pointers/attributes were found in reachable trees.",
+      "Empty jarvis mirrors do not prove that private or inaccessible sources contain no artifacts.",
+      "A report or configuration reference is not a recovered checkpoint."
+    ]
+  },
+  "local_experimental_checkpoints": [
+    {
+      "recovery_class": "preserved_local_experimental_checkpoint_not_historical_recovery",
+      "original_location": "experiments/checkpoints/smoke-full/best.pt",
+      "sha256": "12db707764884a267a8ee4f14dec184be8fd005559417f5f7cc1a534abee82ad",
+      "bytes": 1227186658,
+      "architecture": {
+        "model_name": "silverwing-decoder-v2",
+        "unique_trainable_parameters": 102255360,
+        "vocab_size": 16384,
+        "model_config_path": "configs/model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "state_dict_tensor_elements_including_tied_embedding_twice": 114838272
+      },
+      "tokenizer": {
+        "path": "experiments/tokenizer",
+        "hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+        "matches_loaded_tokenizer": true,
+        "compatibility": "compatible with this local experimental checkpoint metadata; not interchangeable with legacy tokenizers"
+      },
+      "training_stage": {
+        "run_id": "20261230T155108Z",
+        "step": 20,
+        "steps_done": 20,
+        "device": "cpu",
+        "git_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+        "historical": false
+      },
+      "configuration_logs": {
+        "training_report": "experiments/checkpoints/smoke-full/training_report.json",
+        "training_config_digest": "9d45682ed65d8dd6d6895cc71ce60da5268fec4a84f39bfba30ec9721897f03e",
+        "dataset_hash": "ef67702cf3157dba482d1d4777719c57c1a50deea36db88bfba31a72a3310aca",
+        "dataset_hash_matches_local_manifest": true,
+        "model_config_path": "configs/model.yaml"
+      },
+      "structural_integrity": {
+        "pytorch_zip_archive": true,
+        "all_model_state_tensors_finite": true,
+        "optimizer_floating_tensors_finite": true,
+        "forward_logits_finite": true,
+        "data_stream_state_present": true,
+        "rng_state_present": true
+      },
+      "restricted_loading": {
+        "method": "torch.load(map_location=\"cpu\", weights_only=True)",
+        "result": "passed",
+        "strict_state_dict_load": "passed",
+        "model_state_entries": 87
+      },
+      "compatibility": {
+        "current_model_config_match": true,
+        "tokenizer_match": true,
+        "dataset_match": true,
+        "historical_original": false,
+        "production_qualified": false
+      },
+      "saved_evaluation": {
+        "full_validation": "not recorded for this best checkpoint in SW-R01 baseline evidence",
+        "restricted_forward_and_generation": "passed; see experiments/eval/swr01-checkpoint-validation-raw.json"
+      },
+      "preservation": "original file retained in place; SHA-256 recomputed during SW-R01.1"
+    },
+    {
+      "recovery_class": "preserved_local_experimental_checkpoint_not_historical_recovery",
+      "original_location": "experiments/checkpoints/smoke-full/final.pt",
+      "sha256": "084bc42d3814ab06130f771d67725473923629b86efe65ab445f9d876fdb2f0d",
+      "bytes": 1227187007,
+      "architecture": {
+        "model_name": "silverwing-decoder-v2",
+        "unique_trainable_parameters": 102255360,
+        "vocab_size": 16384,
+        "model_config_path": "configs/model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "state_dict_tensor_elements_including_tied_embedding_twice": 114838272
+      },
+      "tokenizer": {
+        "path": "experiments/tokenizer",
+        "hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+        "matches_loaded_tokenizer": true,
+        "compatibility": "compatible with this local experimental checkpoint metadata; not interchangeable with legacy tokenizers"
+      },
+      "training_stage": {
+        "run_id": "20261230T155108Z",
+        "step": 20,
+        "steps_done": 20,
+        "device": "cpu",
+        "git_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+        "historical": false
+      },
+      "configuration_logs": {
+        "training_report": "experiments/checkpoints/smoke-full/training_report.json",
+        "training_config_digest": "9d45682ed65d8dd6d6895cc71ce60da5268fec4a84f39bfba30ec9721897f03e",
+        "dataset_hash": "ef67702cf3157dba482d1d4777719c57c1a50deea36db88bfba31a72a3310aca",
+        "dataset_hash_matches_local_manifest": true,
+        "model_config_path": "configs/model.yaml"
+      },
+      "structural_integrity": {
+        "pytorch_zip_archive": true,
+        "all_model_state_tensors_finite": true,
+        "optimizer_floating_tensors_finite": true,
+        "forward_logits_finite": true,
+        "data_stream_state_present": true,
+        "rng_state_present": true
+      },
+      "restricted_loading": {
+        "method": "torch.load(map_location=\"cpu\", weights_only=True)",
+        "result": "passed",
+        "strict_state_dict_load": "passed",
+        "model_state_entries": 87
+      },
+      "compatibility": {
+        "current_model_config_match": true,
+        "tokenizer_match": true,
+        "dataset_match": true,
+        "historical_original": false,
+        "production_qualified": false
+      },
+      "saved_evaluation": {
+        "checkpoint": "experiments/checkpoints/smoke-full/final.pt",
+        "sha256": "084bc42d3814ab06130f771d67725473923629b86efe65ab445f9d876fdb2f0d",
+        "step": 20,
+        "weights_only_load": true,
+        "validation_documents": 57,
+        "validation_tokens": 6162,
+        "validation_blocks": 48,
+        "batch_size": 4,
+        "scored_targets": 6144,
+        "full_validation_loss": 8.84145212173462,
+        "full_validation_perplexity": 6915.026813903271,
+        "first_four_sequences_loss": 8.421454429626465,
+        "first_four_sequences_perplexity": 4543.506862921328,
+        "uniform_vocabulary_loss": 9.704060527839234,
+        "uniform_vocabulary_perplexity": 16384,
+        "elapsed_seconds": 13.07,
+        "completed_at": "2026-12-30T16:16:08.284268+00:00",
+        "trainer_eval_sequences": 2,
+        "trainer_eval_loss_reproduced": 8.339340209960938,
+        "trainer_eval_perplexity_reproduced": 4185.327392956683,
+        "training_report_final_eval_loss": 8.339340209960938,
+        "training_report_final_perplexity": 4185.327392956683,
+        "trainer_report_exact_match": true
+      },
+      "preservation": "original file retained in place; SHA-256 recomputed during SW-R01.1"
+    },
+    {
+      "recovery_class": "preserved_local_experimental_checkpoint_not_historical_recovery",
+      "original_location": "experiments/checkpoints/trained-300/best.pt",
+      "sha256": "f1af192fe4bd2384de56813d4228927af806af43504e5664fa1c80f93d12a31d",
+      "bytes": 1227186658,
+      "architecture": {
+        "model_name": "silverwing-decoder-v2",
+        "unique_trainable_parameters": 102255360,
+        "vocab_size": 16384,
+        "model_config_path": "configs/model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "state_dict_tensor_elements_including_tied_embedding_twice": 114838272
+      },
+      "tokenizer": {
+        "path": "experiments/tokenizer",
+        "hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+        "matches_loaded_tokenizer": true,
+        "compatibility": "compatible with this local experimental checkpoint metadata; not interchangeable with legacy tokenizers"
+      },
+      "training_stage": {
+        "run_id": "20261230T155227Z",
+        "step": 300,
+        "steps_done": 300,
+        "device": "cpu",
+        "git_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+        "historical": false
+      },
+      "configuration_logs": {
+        "training_report": "experiments/checkpoints/trained-300/training_report.json",
+        "training_config_digest": "ee358721ffb77b0ff94a89a915e4bd8ffefb70599984d6eec574b00b84c582d2",
+        "dataset_hash": "ef67702cf3157dba482d1d4777719c57c1a50deea36db88bfba31a72a3310aca",
+        "dataset_hash_matches_local_manifest": true,
+        "model_config_path": "configs/model.yaml"
+      },
+      "structural_integrity": {
+        "pytorch_zip_archive": true,
+        "all_model_state_tensors_finite": true,
+        "optimizer_floating_tensors_finite": true,
+        "forward_logits_finite": true,
+        "data_stream_state_present": true,
+        "rng_state_present": true
+      },
+      "restricted_loading": {
+        "method": "torch.load(map_location=\"cpu\", weights_only=True)",
+        "result": "passed",
+        "strict_state_dict_load": "passed",
+        "model_state_entries": 87
+      },
+      "compatibility": {
+        "current_model_config_match": true,
+        "tokenizer_match": true,
+        "dataset_match": true,
+        "historical_original": false,
+        "production_qualified": false
+      },
+      "saved_evaluation": {
+        "full_validation": "not recorded for this best checkpoint in SW-R01 baseline evidence",
+        "restricted_forward_and_generation": "passed; see experiments/eval/swr01-checkpoint-validation-raw.json"
+      },
+      "preservation": "original file retained in place; SHA-256 recomputed during SW-R01.1"
+    },
+    {
+      "recovery_class": "preserved_local_experimental_checkpoint_not_historical_recovery",
+      "original_location": "experiments/checkpoints/trained-300/final.pt",
+      "sha256": "f4817b9c9bea839ebc5b42e76b699f50b7891506a5d70c217f3c6a47124ab950",
+      "bytes": 1227187007,
+      "architecture": {
+        "model_name": "silverwing-decoder-v2",
+        "unique_trainable_parameters": 102255360,
+        "vocab_size": 16384,
+        "model_config_path": "configs/model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "state_dict_tensor_elements_including_tied_embedding_twice": 114838272
+      },
+      "tokenizer": {
+        "path": "experiments/tokenizer",
+        "hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+        "matches_loaded_tokenizer": true,
+        "compatibility": "compatible with this local experimental checkpoint metadata; not interchangeable with legacy tokenizers"
+      },
+      "training_stage": {
+        "run_id": "20261230T155227Z",
+        "step": 300,
+        "steps_done": 300,
+        "device": "cpu",
+        "git_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+        "historical": false
+      },
+      "configuration_logs": {
+        "training_report": "experiments/checkpoints/trained-300/training_report.json",
+        "training_config_digest": "ee358721ffb77b0ff94a89a915e4bd8ffefb70599984d6eec574b00b84c582d2",
+        "dataset_hash": "ef67702cf3157dba482d1d4777719c57c1a50deea36db88bfba31a72a3310aca",
+        "dataset_hash_matches_local_manifest": true,
+        "model_config_path": "configs/model.yaml"
+      },
+      "structural_integrity": {
+        "pytorch_zip_archive": true,
+        "all_model_state_tensors_finite": true,
+        "optimizer_floating_tensors_finite": true,
+        "forward_logits_finite": true,
+        "data_stream_state_present": true,
+        "rng_state_present": true
+      },
+      "restricted_loading": {
+        "method": "torch.load(map_location=\"cpu\", weights_only=True)",
+        "result": "passed",
+        "strict_state_dict_load": "passed",
+        "model_state_entries": 87
+      },
+      "compatibility": {
+        "current_model_config_match": true,
+        "tokenizer_match": true,
+        "dataset_match": true,
+        "historical_original": false,
+        "production_qualified": false
+      },
+      "saved_evaluation": {
+        "checkpoint": "experiments/checkpoints/trained-300/final.pt",
+        "sha256": "f4817b9c9bea839ebc5b42e76b699f50b7891506a5d70c217f3c6a47124ab950",
+        "step": 300,
+        "weights_only_load": true,
+        "validation_documents": 57,
+        "validation_tokens": 6162,
+        "validation_blocks": 48,
+        "batch_size": 4,
+        "scored_targets": 6144,
+        "full_validation_loss": 5.568440119425456,
+        "full_validation_perplexity": 262.0250525017488,
+        "first_four_sequences_loss": 6.0304646492004395,
+        "first_four_sequences_perplexity": 415.90823592115487,
+        "uniform_vocabulary_loss": 9.704060527839234,
+        "uniform_vocabulary_perplexity": 16384,
+        "elapsed_seconds": 12.286,
+        "completed_at": "2026-12-30T16:16:20.699143+00:00",
+        "trainer_eval_sequences": 4,
+        "trainer_eval_loss_reproduced": 6.0304646492004395,
+        "trainer_eval_perplexity_reproduced": 415.90823592115487,
+        "training_report_final_eval_loss": 6.0304646492004395,
+        "training_report_final_perplexity": 415.90823592115487,
+        "trainer_report_exact_match": true
+      },
+      "preservation": "original file retained in place; SHA-256 recomputed during SW-R01.1"
+    }
+  ],
+  "historical_reports": [
+    {
+      "recovery_class": "historical_report_only_neural_weights_missing",
+      "report_location": "main:experiments/checkpoints/training_report.json",
+      "report_sha256": "128a06e8b5371eca8840cacfbc07e760260a2aae0d387cf278c57891e9c6adfa",
+      "local_report_path": "/home/user/silverwing-ml/experiments/checkpoints/training_report.json",
+      "local_report_sha256": "128a06e8b5371eca8840cacfbc07e760260a2aae0d387cf278c57891e9c6adfa",
+      "local_report_byte_identical_to_remote": true,
+      "run": {
+        "run_id": "20260816T114210Z",
+        "stage": "checkpoints",
+        "reported_git_commit": "057daf345a25c7653b47967bcb4067d98e34fc60",
+        "report_commit_access": "not_accessible_in_inspected_sources",
+        "max_steps": 300,
+        "steps_done": 300,
+        "block_size": 512,
+        "device": "cpu",
+        "started_at": "2026-08-16T11:42:10.566382+00:00",
+        "finished_at": "2026-08-16T12:18:59.646190+00:00"
+      },
+      "architecture": {
+        "model_name": "silverwing-decoder-v2",
+        "claimed_num_parameters": 102255360,
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e"
+      },
+      "tokenizer": {
+        "hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+        "path": "experiments/tokenizer",
+        "compatibility": "not established without the referenced checkpoint"
+      },
+      "training_stage": {
+        "stage": "checkpoints",
+        "max_steps": 300,
+        "steps_done": 300,
+        "final_train_loss": 6.22686767578125,
+        "final_eval_loss": 5.113317489624023,
+        "final_perplexity": 166.22087722822235,
+        "best_eval_loss": 5.113317489624023,
+        "executed_during_swr011": false
+      },
+      "configuration_logs": {
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "training_config_digest": "d007f8716cdf263490d34cd1a8a166ba5cc868d420c0f547d39ac5fe28effd8b",
+        "configuration": {
+          "version": "training-v1",
+          "model_config_path": "configs/model.yaml",
+          "corpus_dir": "experiments/corpus",
+          "tokenizer_dir": "experiments/tokenizer",
+          "tokenizer_version": null,
+          "checkpoint_dir": "experiments/checkpoints",
+          "resume_from": null,
+          "batch_size": 1,
+          "grad_accum_steps": 1,
+          "block_size": 512,
+          "max_steps": 300,
+          "warmup_steps": 25,
+          "lr": 0.0003,
+          "min_lr_ratio": 0.1,
+          "weight_decay": 0.1,
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "eps": 1e-08,
+          "grad_clip": 1.0,
+          "seed": 42,
+          "log_steps": 10,
+          "eval_steps": 100,
+          "eval_sequences": 8,
+          "save_steps": 100,
+          "max_tokens": null,
+          "verify_dataset": true,
+          "expected_dataset_hash": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+          "require_validation": true,
+          "require_clean_repo": true,
+          "device": "cpu"
+        },
+        "report_json_parsed": true,
+        "separate_log_found": false
+      },
+      "dataset": {
+        "recorded": "experiments/corpus",
+        "normalized_path": "experiments/corpus",
+        "local_path_exists": true,
+        "remote_tree_path_exists": true,
+        "recorded_sha256": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+        "status": "recovered_remote_corpus_but_manifest_root_digest_mismatch",
+        "recorded_dataset_hash": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+        "computed_dataset_hash": "c1dd72383c875bacb468a739dfe8ed3688b85c0d325b26bed7aaca3b26574ae3",
+        "manifest_audit": "experiments/eval/swr011-remote-corpus-manifest-audit.json"
+      },
+      "checkpoint_references": {
+        "best_checkpoint": {
+          "recorded": "experiments\\checkpoints\\best.pt",
+          "normalized_path": "experiments/checkpoints/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "final_checkpoint": {
+          "recorded": "experiments\\checkpoints\\final.pt",
+          "normalized_path": "experiments/checkpoints/final.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        }
+      },
+      "structural_integrity": "report JSON parsed; referenced neural checkpoint files are absent, so weight structure cannot be tested",
+      "restricted_loading": "not possible: referenced checkpoint artifact is missing",
+      "compatibility": "not established; report/configuration claims are not checkpoint compatibility evidence",
+      "classification": "report_only_missing_weights; run_commit_not_accessible"
+    },
+    {
+      "recovery_class": "historical_report_only_neural_weights_missing",
+      "report_location": "main:experiments/checkpoints/cont/training_report.json",
+      "report_sha256": "348e9bb17a68eabe565f5464f7a45db4682c835ec89d28e6c3562dc7f6e596d4",
+      "local_report_path": "/home/user/silverwing-ml/experiments/checkpoints/cont/training_report.json",
+      "local_report_sha256": "348e9bb17a68eabe565f5464f7a45db4682c835ec89d28e6c3562dc7f6e596d4",
+      "local_report_byte_identical_to_remote": true,
+      "run": {
+        "run_id": "20260816T142613Z",
+        "stage": "cont",
+        "reported_git_commit": "fcbff35c4348a137a1bff0387a9c45415df564f0",
+        "report_commit_access": "not_accessible_in_inspected_sources",
+        "max_steps": 1000,
+        "steps_done": 1000,
+        "block_size": 512,
+        "device": "cpu",
+        "started_at": "2026-08-16T14:26:13.365536+00:00",
+        "finished_at": "2026-08-16T16:57:37.014233+00:00"
+      },
+      "architecture": {
+        "model_name": "silverwing-decoder-v2",
+        "claimed_num_parameters": 102255360,
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e"
+      },
+      "tokenizer": {
+        "hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+        "path": "experiments/tokenizer",
+        "compatibility": "not established without the referenced checkpoint"
+      },
+      "training_stage": {
+        "stage": "cont",
+        "max_steps": 1000,
+        "steps_done": 1000,
+        "final_train_loss": 0.7953154444694519,
+        "final_eval_loss": 3.3376710414886475,
+        "final_perplexity": 28.15348200165255,
+        "best_eval_loss": 3.3376710414886475,
+        "executed_during_swr011": false
+      },
+      "configuration_logs": {
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "training_config_digest": "65bea4d94f4cb7a12a1573ae6cabe6bf4d76ce52a3b8cff91aa97e7537cf3097",
+        "configuration": {
+          "version": "training-v1",
+          "model_config_path": "configs/model.yaml",
+          "corpus_dir": "experiments/corpus",
+          "tokenizer_dir": "experiments/tokenizer",
+          "tokenizer_version": "tokenizer-v1",
+          "checkpoint_dir": "experiments/checkpoints/cont",
+          "resume_from": null,
+          "init_from": "experiments/checkpoints/best.pt",
+          "batch_size": 1,
+          "grad_accum_steps": 1,
+          "block_size": 512,
+          "max_steps": 1000,
+          "warmup_steps": 25,
+          "lr": 0.0001,
+          "min_lr_ratio": 0.1,
+          "weight_decay": 0.1,
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "eps": 1e-08,
+          "grad_clip": 1.0,
+          "seed": 42,
+          "log_steps": 10,
+          "eval_steps": 100,
+          "eval_sequences": 8,
+          "save_steps": 250,
+          "max_tokens": null,
+          "verify_dataset": true,
+          "expected_dataset_hash": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+          "require_validation": true,
+          "require_clean_repo": true,
+          "device": "cpu"
+        },
+        "report_json_parsed": true,
+        "separate_log_found": false
+      },
+      "dataset": {
+        "recorded": "experiments/corpus",
+        "normalized_path": "experiments/corpus",
+        "local_path_exists": true,
+        "remote_tree_path_exists": true,
+        "recorded_sha256": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+        "status": "recovered_remote_corpus_but_manifest_root_digest_mismatch",
+        "recorded_dataset_hash": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+        "computed_dataset_hash": "c1dd72383c875bacb468a739dfe8ed3688b85c0d325b26bed7aaca3b26574ae3",
+        "manifest_audit": "experiments/eval/swr011-remote-corpus-manifest-audit.json"
+      },
+      "checkpoint_references": {
+        "init_from": {
+          "recorded": "experiments/checkpoints/best.pt",
+          "normalized_path": "experiments/checkpoints/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "best_checkpoint": {
+          "recorded": "experiments\\checkpoints\\cont\\best.pt",
+          "normalized_path": "experiments/checkpoints/cont/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "final_checkpoint": {
+          "recorded": "experiments\\checkpoints\\cont\\final.pt",
+          "normalized_path": "experiments/checkpoints/cont/final.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        }
+      },
+      "structural_integrity": "report JSON parsed; referenced neural checkpoint files are absent, so weight structure cannot be tested",
+      "restricted_loading": "not possible: referenced checkpoint artifact is missing",
+      "compatibility": "not established; report/configuration claims are not checkpoint compatibility evidence",
+      "classification": "report_only_missing_weights; run_commit_not_accessible"
+    },
+    {
+      "recovery_class": "historical_report_only_neural_weights_missing",
+      "report_location": "main:experiments/checkpoints/quickstart/training_report.json",
+      "report_sha256": "db2d009ca2fd37eb78150ed932ef8fbd24eccfcc8169c9cbad6db3967acfdbc4",
+      "local_report_path": null,
+      "local_report_sha256": null,
+      "local_report_byte_identical_to_remote": null,
+      "run": {
+        "run_id": "20260819T133614Z",
+        "stage": "quickstart",
+        "reported_git_commit": "984b70bba675fc6fa64f9e138a908f72f707a12e",
+        "report_commit_access": "accessible_in_reachable_history",
+        "max_steps": 1000,
+        "steps_done": 1000,
+        "block_size": 512,
+        "device": "cpu",
+        "started_at": "2026-08-19T15:38:54.901953+00:00",
+        "finished_at": "2026-08-19T17:05:32.675856+00:00"
+      },
+      "architecture": {
+        "model_name": "silverwing-decoder-v2",
+        "claimed_num_parameters": 102255360,
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e"
+      },
+      "tokenizer": {
+        "hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+        "path": "experiments/tokenizer",
+        "compatibility": "not established without the referenced checkpoint"
+      },
+      "training_stage": {
+        "stage": "quickstart",
+        "max_steps": 1000,
+        "steps_done": 1000,
+        "final_train_loss": 4.121861934661865,
+        "final_eval_loss": 3.6588056087493896,
+        "final_perplexity": 38.814954931609286,
+        "best_eval_loss": 3.6588056087493896,
+        "executed_during_swr011": false
+      },
+      "configuration_logs": {
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "training_config_digest": "bba577ab28d30c72bca79eaa198b55c569c77c681bee26589dc3b310de56bbec",
+        "configuration": {
+          "version": "training-quickstart-v1",
+          "model_config_path": "configs/model.yaml",
+          "corpus_dir": "experiments/corpus-quickstart",
+          "tokenizer_dir": "experiments/tokenizer",
+          "tokenizer_version": null,
+          "checkpoint_dir": "experiments/checkpoints/quickstart",
+          "resume_from": "experiments/checkpoints/quickstart/best.pt",
+          "init_from": null,
+          "batch_size": 1,
+          "grad_accum_steps": 1,
+          "block_size": 512,
+          "max_steps": 1000,
+          "warmup_steps": 100,
+          "lr": 0.0003,
+          "min_lr_ratio": 0.1,
+          "weight_decay": 0.1,
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "eps": 1e-08,
+          "grad_clip": 1.0,
+          "seed": 42,
+          "log_steps": 25,
+          "eval_steps": 250,
+          "eval_sequences": 8,
+          "save_steps": 500,
+          "max_tokens": null,
+          "verify_dataset": true,
+          "expected_dataset_hash": "8eec3e37fc454bf3c0880614a724afa7fae3869d97aef529f07ba0be60d4b796",
+          "require_validation": true,
+          "require_clean_repo": false,
+          "device": "cpu"
+        },
+        "report_json_parsed": true,
+        "separate_log_found": false
+      },
+      "dataset": {
+        "recorded": "experiments/corpus-quickstart",
+        "normalized_path": "experiments/corpus-quickstart",
+        "local_path_exists": false,
+        "remote_tree_path_exists": true,
+        "recorded_sha256": "8eec3e37fc454bf3c0880614a724afa7fae3869d97aef529f07ba0be60d4b796",
+        "status": "recovered_remote_corpus_but_manifest_root_digest_mismatch",
+        "recorded_dataset_hash": "8eec3e37fc454bf3c0880614a724afa7fae3869d97aef529f07ba0be60d4b796",
+        "computed_dataset_hash": "95abd37fdb2382d3804e8e12939450cfb222f05e81aca83735810f9c0e167a90",
+        "manifest_audit": "experiments/eval/swr011-remote-corpus-manifest-audit.json"
+      },
+      "checkpoint_references": {
+        "resume_from": {
+          "recorded": "experiments/checkpoints/quickstart/best.pt",
+          "normalized_path": "experiments/checkpoints/quickstart/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "best_checkpoint": {
+          "recorded": "experiments\\checkpoints\\quickstart\\best.pt",
+          "normalized_path": "experiments/checkpoints/quickstart/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "final_checkpoint": {
+          "recorded": "experiments\\checkpoints\\quickstart\\final.pt",
+          "normalized_path": "experiments/checkpoints/quickstart/final.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        }
+      },
+      "structural_integrity": "report JSON parsed; referenced neural checkpoint files are absent, so weight structure cannot be tested",
+      "restricted_loading": "not possible: referenced checkpoint artifact is missing",
+      "compatibility": "not established; report/configuration claims are not checkpoint compatibility evidence",
+      "classification": "report_only_missing_weights"
+    },
+    {
+      "recovery_class": "historical_report_only_neural_weights_missing",
+      "report_location": "main:experiments/checkpoints/comprehensive-sft/sft_report.json",
+      "report_sha256": "14a32713f27dc11e254b5d71e5f73acaa0f22c5daf8c88e4e70913b6dbbbe63b",
+      "local_report_path": null,
+      "local_report_sha256": null,
+      "local_report_byte_identical_to_remote": null,
+      "run": {
+        "run_id": "20260819T185931Z",
+        "stage": "sft",
+        "reported_git_commit": "984b70bba675fc6fa64f9e138a908f72f707a12e",
+        "report_commit_access": "accessible_in_reachable_history",
+        "max_steps": 500,
+        "steps_done": null,
+        "block_size": 512,
+        "device": "cpu",
+        "started_at": "2026-08-19T18:59:31.605419+00:00",
+        "finished_at": "2026-08-19T20:27:20.181712+00:00"
+      },
+      "architecture": {
+        "model_name": "silverwing-decoder-v2",
+        "claimed_num_parameters": 102255360,
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e"
+      },
+      "tokenizer": {
+        "hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+        "path": "experiments/tokenizer",
+        "compatibility": "not established without the referenced checkpoint"
+      },
+      "training_stage": {
+        "stage": "sft",
+        "max_steps": 500,
+        "steps_done": null,
+        "final_train_loss": 2.6371867656707764,
+        "final_eval_loss": 3.8037657737731934,
+        "final_perplexity": 44.86983639464474,
+        "best_eval_loss": 3.783317804336548,
+        "executed_during_swr011": false
+      },
+      "configuration_logs": {
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "training_config_digest": "c2ecce02a9e2d2d9cdf244fdc44a7477ba5b9b19abcbc2fc32dddd257d7a54c8",
+        "configuration": {
+          "version": "comprehensive-v1",
+          "model_config_path": "configs/model.yaml",
+          "tokenizer_dir": "experiments/tokenizer",
+          "init_from": "experiments/checkpoints/quickstart/best.pt",
+          "dataset_path": "datasets/processed/silverwing-comprehensive-v1.jsonl",
+          "checkpoint_dir": "experiments/checkpoints/comprehensive-sft",
+          "batch_size": 1,
+          "block_size": 512,
+          "max_steps": 500,
+          "warmup_steps": 25,
+          "lr": 0.0001,
+          "min_lr_ratio": 0.1,
+          "weight_decay": 0.1,
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "eps": 1e-08,
+          "grad_clip": 1.0,
+          "seed": 42,
+          "log_steps": 10,
+          "eval_steps": 50,
+          "eval_examples": 32,
+          "save_steps": 100,
+          "eval_fraction": 0.1,
+          "require_clean_repo": false,
+          "device": "cpu"
+        },
+        "report_json_parsed": true,
+        "separate_log_found": false
+      },
+      "dataset": {
+        "recorded": "datasets\\processed\\silverwing-comprehensive-v1.jsonl",
+        "normalized_path": "datasets/processed/silverwing-comprehensive-v1.jsonl",
+        "local_path_exists": false,
+        "remote_tree_path_exists": false,
+        "recorded_sha256": "d969cce89a66834a457b2c733d5ccf2845d28cd2100de0a6d2a3adf0d0049b28",
+        "status": "missing_from_accessible_local_and_remote_trees"
+      },
+      "checkpoint_references": {
+        "init_from": {
+          "recorded": "experiments/checkpoints/quickstart/best.pt",
+          "normalized_path": "experiments/checkpoints/quickstart/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "best_checkpoint": {
+          "recorded": "experiments\\checkpoints\\comprehensive-sft\\best.pt",
+          "normalized_path": "experiments/checkpoints/comprehensive-sft/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "final_checkpoint": {
+          "recorded": "experiments\\checkpoints\\comprehensive-sft\\final.pt",
+          "normalized_path": "experiments/checkpoints/comprehensive-sft/final.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        }
+      },
+      "structural_integrity": "report JSON parsed; referenced neural checkpoint files are absent, so weight structure cannot be tested",
+      "restricted_loading": "not possible: referenced checkpoint artifact is missing",
+      "compatibility": "not established; report/configuration claims are not checkpoint compatibility evidence",
+      "classification": "report_only_missing_weights"
+    },
+    {
+      "recovery_class": "historical_report_only_neural_weights_missing",
+      "report_location": "main:experiments/checkpoints/sft/sft_report.json",
+      "report_sha256": "137989236b467e0f63f5512c292add06b748781d69c1e19be9f317877bdeeca5",
+      "local_report_path": "/home/user/silverwing-ml/experiments/checkpoints/sft/sft_report.json",
+      "local_report_sha256": "137989236b467e0f63f5512c292add06b748781d69c1e19be9f317877bdeeca5",
+      "local_report_byte_identical_to_remote": true,
+      "run": {
+        "run_id": "20260817T101956Z",
+        "stage": "sft",
+        "reported_git_commit": "f9c4c59b82ce109a2db46384cbbe1b1ddb34895d",
+        "report_commit_access": "not_accessible_in_inspected_sources",
+        "max_steps": 200,
+        "steps_done": null,
+        "block_size": 512,
+        "device": "cpu",
+        "started_at": "2026-08-17T10:19:56.184256+00:00",
+        "finished_at": "2026-08-17T10:42:02.992810+00:00"
+      },
+      "architecture": {
+        "model_name": "silverwing-decoder-v2",
+        "claimed_num_parameters": 102255360,
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e"
+      },
+      "tokenizer": {
+        "hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+        "path": "experiments/tokenizer",
+        "compatibility": "not established without the referenced checkpoint"
+      },
+      "training_stage": {
+        "stage": "sft",
+        "max_steps": 200,
+        "steps_done": null,
+        "final_train_loss": 1.5821216106414795,
+        "final_eval_loss": 2.5051615238189697,
+        "final_perplexity": 12.245536751928448,
+        "best_eval_loss": 2.5051615238189697,
+        "executed_during_swr011": false
+      },
+      "configuration_logs": {
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "training_config_digest": "8225f00e6371dd6efb140918785b8d331e9a7c0121990426948f807277ec43f6",
+        "configuration": {
+          "version": "sft-v1",
+          "model_config_path": "configs/model.yaml",
+          "tokenizer_dir": "experiments/tokenizer",
+          "init_from": "experiments\\checkpoints\\cont\\best.pt",
+          "dataset_path": "experiments/sft/sft-v1.jsonl",
+          "checkpoint_dir": "experiments/checkpoints/sft",
+          "batch_size": 1,
+          "block_size": 512,
+          "max_steps": 200,
+          "warmup_steps": 20,
+          "lr": 0.0001,
+          "min_lr_ratio": 0.1,
+          "weight_decay": 0.1,
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "eps": 1e-08,
+          "grad_clip": 1.0,
+          "seed": 42,
+          "log_steps": 10,
+          "eval_steps": 50,
+          "eval_examples": 32,
+          "save_steps": 100,
+          "eval_fraction": 0.1,
+          "require_clean_repo": true,
+          "device": "cpu"
+        },
+        "report_json_parsed": true,
+        "separate_log_found": false
+      },
+      "dataset": {
+        "recorded": "experiments\\sft\\sft-v1.jsonl",
+        "normalized_path": "experiments/sft/sft-v1.jsonl",
+        "local_path_exists": false,
+        "remote_tree_path_exists": true,
+        "recorded_sha256": "4a52bb9ded4d28b390a1d90bb62b244934a4bfb9ac5e0ed29ab2c10e001c12ed",
+        "status": "recovered_dataset_but_report_hash_does_not_match_reachable_blob",
+        "reachable_blob_sha256": "f1f61bcc5b11e07e009542339e2b75cdc79a09f5f6d8ff420db3b7eca2c92c69",
+        "reachable_blob_versions": 1,
+        "recovery_manifest": "experiments/eval/swr011-recovery/manifest.json",
+        "recovered_asset_count": 1,
+        "recovered_asset_paths": [
+          "experiments/eval/swr011-recovery/assets/f1f61bcc5b11e07e009542339e2b75cdc79a09f5f6d8ff420db3b7eca2c92c69"
+        ]
+      },
+      "checkpoint_references": {
+        "init_from": {
+          "recorded": "experiments\\checkpoints\\cont\\best.pt",
+          "normalized_path": "experiments/checkpoints/cont/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "best_checkpoint": {
+          "recorded": "experiments\\checkpoints\\sft\\best.pt",
+          "normalized_path": "experiments/checkpoints/sft/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "final_checkpoint": {
+          "recorded": "experiments\\checkpoints\\sft\\final.pt",
+          "normalized_path": "experiments/checkpoints/sft/final.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        }
+      },
+      "structural_integrity": "report JSON parsed; referenced neural checkpoint files are absent, so weight structure cannot be tested",
+      "restricted_loading": "not possible: referenced checkpoint artifact is missing",
+      "compatibility": "not established; report/configuration claims are not checkpoint compatibility evidence",
+      "classification": "report_only_missing_weights; run_commit_not_accessible"
+    },
+    {
+      "recovery_class": "historical_report_only_neural_weights_missing",
+      "report_location": "main:experiments/checkpoints/sft-reasoning/sft_report.json",
+      "report_sha256": "fddd96f6a34dfa2345c40775dc8257537d8ae330a5126b084b9098f188e1d0c2",
+      "local_report_path": "/home/user/silverwing-ml/experiments/checkpoints/sft-reasoning/sft_report.json",
+      "local_report_sha256": "fddd96f6a34dfa2345c40775dc8257537d8ae330a5126b084b9098f188e1d0c2",
+      "local_report_byte_identical_to_remote": true,
+      "run": {
+        "run_id": "20260817T105305Z",
+        "stage": "sft",
+        "reported_git_commit": "a6c30a4a5882ed88a5aa48930bfff026964b9fe5",
+        "report_commit_access": "not_accessible_in_inspected_sources",
+        "max_steps": 200,
+        "steps_done": null,
+        "block_size": 512,
+        "device": "cpu",
+        "started_at": "2026-08-17T10:53:05.268517+00:00",
+        "finished_at": "2026-08-17T11:16:43.655900+00:00"
+      },
+      "architecture": {
+        "model_name": "silverwing-decoder-v2",
+        "claimed_num_parameters": 102255360,
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e"
+      },
+      "tokenizer": {
+        "hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+        "path": "experiments/tokenizer",
+        "compatibility": "not established without the referenced checkpoint"
+      },
+      "training_stage": {
+        "stage": "sft",
+        "max_steps": 200,
+        "steps_done": null,
+        "final_train_loss": 1.6542235612869263,
+        "final_eval_loss": 3.091952085494995,
+        "final_perplexity": 22.02002101150418,
+        "best_eval_loss": 3.091952085494995,
+        "executed_during_swr011": false
+      },
+      "configuration_logs": {
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "training_config_digest": "7fcd930de046d56deff0b57c8ee91ab5af3808fed77b8d1c4a05e1964b34a89a",
+        "configuration": {
+          "version": "reasoning-v1",
+          "model_config_path": "configs/model.yaml",
+          "tokenizer_dir": "experiments/tokenizer",
+          "init_from": "experiments/checkpoints/cont/best.pt",
+          "dataset_path": "experiments/reasoning/reasoning-v1-sft.jsonl",
+          "checkpoint_dir": "experiments/checkpoints/sft-reasoning",
+          "batch_size": 1,
+          "block_size": 512,
+          "max_steps": 200,
+          "warmup_steps": 20,
+          "lr": 0.0001,
+          "min_lr_ratio": 0.1,
+          "weight_decay": 0.1,
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "eps": 1e-08,
+          "grad_clip": 1.0,
+          "seed": 42,
+          "log_steps": 10,
+          "eval_steps": 50,
+          "eval_examples": 32,
+          "save_steps": 100,
+          "eval_fraction": 0.1,
+          "require_clean_repo": true,
+          "device": "cpu"
+        },
+        "report_json_parsed": true,
+        "separate_log_found": false
+      },
+      "dataset": {
+        "recorded": "experiments\\reasoning\\reasoning-v1-sft.jsonl",
+        "normalized_path": "experiments/reasoning/reasoning-v1-sft.jsonl",
+        "local_path_exists": true,
+        "remote_tree_path_exists": true,
+        "recorded_sha256": "121ad30b640031273b54db89a94cd8e101d035d251b0aafb67268b9bd50ba1a2",
+        "status": "recovered_dataset_but_report_hash_does_not_match_reachable_blob",
+        "reachable_blob_sha256": "2e4673d5ea56de8a40f64950da383631b323a900c5cfb7290091c743e2569444",
+        "reachable_blob_versions": 1,
+        "recovery_manifest": "experiments/eval/swr011-recovery/manifest.json",
+        "recovered_asset_count": 1,
+        "recovered_asset_paths": [
+          "experiments/eval/swr011-recovery/assets/2e4673d5ea56de8a40f64950da383631b323a900c5cfb7290091c743e2569444"
+        ]
+      },
+      "checkpoint_references": {
+        "init_from": {
+          "recorded": "experiments/checkpoints/cont/best.pt",
+          "normalized_path": "experiments/checkpoints/cont/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "best_checkpoint": {
+          "recorded": "experiments\\checkpoints\\sft-reasoning\\best.pt",
+          "normalized_path": "experiments/checkpoints/sft-reasoning/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "final_checkpoint": {
+          "recorded": "experiments\\checkpoints\\sft-reasoning\\final.pt",
+          "normalized_path": "experiments/checkpoints/sft-reasoning/final.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        }
+      },
+      "structural_integrity": "report JSON parsed; referenced neural checkpoint files are absent, so weight structure cannot be tested",
+      "restricted_loading": "not possible: referenced checkpoint artifact is missing",
+      "compatibility": "not established; report/configuration claims are not checkpoint compatibility evidence",
+      "classification": "report_only_missing_weights; run_commit_not_accessible"
+    },
+    {
+      "recovery_class": "historical_report_only_neural_weights_missing",
+      "report_location": "main:experiments/checkpoints/sft-combined/sft_report.json",
+      "report_sha256": "baa340634be6c9c9526b1d8d27bc4069038a8dd27167a5aa1f61b5c07cf837e2",
+      "local_report_path": "/home/user/silverwing-ml/experiments/checkpoints/sft-combined/sft_report.json",
+      "local_report_sha256": "baa340634be6c9c9526b1d8d27bc4069038a8dd27167a5aa1f61b5c07cf837e2",
+      "local_report_byte_identical_to_remote": true,
+      "run": {
+        "run_id": "20260817T190613Z",
+        "stage": "sft",
+        "reported_git_commit": "03a8c95e8b33345be40c6b6f61bbacd5597af10b",
+        "report_commit_access": "not_accessible_in_inspected_sources",
+        "max_steps": 300,
+        "steps_done": null,
+        "block_size": 512,
+        "device": "cpu",
+        "started_at": "2026-08-17T19:06:13.342941+00:00",
+        "finished_at": "2026-08-17T19:41:25.987678+00:00"
+      },
+      "architecture": {
+        "model_name": "silverwing-decoder-v2",
+        "claimed_num_parameters": 102255360,
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e"
+      },
+      "tokenizer": {
+        "hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+        "path": "experiments/tokenizer",
+        "compatibility": "not established without the referenced checkpoint"
+      },
+      "training_stage": {
+        "stage": "sft",
+        "max_steps": 300,
+        "steps_done": null,
+        "final_train_loss": 2.571969509124756,
+        "final_eval_loss": 2.7816696166992188,
+        "final_perplexity": 16.14595601393829,
+        "best_eval_loss": 2.7816696166992188,
+        "executed_during_swr011": false
+      },
+      "configuration_logs": {
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "training_config_digest": "fc739069c2c818be117d306b5767f23c5ac75e23282c30f98017bda7d7ac1876",
+        "configuration": {
+          "version": "sft-v1-combined",
+          "model_config_path": "configs/model.yaml",
+          "tokenizer_dir": "experiments/tokenizer",
+          "init_from": "F:\\AI\\Silverwing-ML\\experiments\\checkpoints\\cont2\\best.pt",
+          "dataset_path": "experiments/sft/sft-v1-combined.jsonl",
+          "checkpoint_dir": "experiments/checkpoints/sft-combined",
+          "batch_size": 1,
+          "block_size": 512,
+          "max_steps": 300,
+          "warmup_steps": 25,
+          "lr": 0.0001,
+          "min_lr_ratio": 0.1,
+          "weight_decay": 0.1,
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "eps": 1e-08,
+          "grad_clip": 1.0,
+          "seed": 42,
+          "log_steps": 10,
+          "eval_steps": 50,
+          "eval_examples": 32,
+          "save_steps": 250,
+          "eval_fraction": 0.1,
+          "require_clean_repo": true,
+          "device": "cpu"
+        },
+        "report_json_parsed": true,
+        "separate_log_found": false
+      },
+      "dataset": {
+        "recorded": "experiments\\sft\\sft-v1-combined.jsonl",
+        "normalized_path": "experiments/sft/sft-v1-combined.jsonl",
+        "local_path_exists": true,
+        "remote_tree_path_exists": true,
+        "recorded_sha256": "f852c79442dc73ec6725eb9a4485a419f73897afc23cfec8569c2792369297d9",
+        "status": "recovered_dataset_but_report_hash_does_not_match_reachable_blob",
+        "reachable_blob_sha256": "e2c5e02599b6ce63e7cbd92e316f0355a87484b8154f1f01b0cd413870865448",
+        "reachable_blob_versions": 1,
+        "recovery_manifest": "experiments/eval/swr011-recovery/manifest.json",
+        "recovered_asset_count": 1,
+        "recovered_asset_paths": [
+          "experiments/eval/swr011-recovery/assets/e2c5e02599b6ce63e7cbd92e316f0355a87484b8154f1f01b0cd413870865448"
+        ]
+      },
+      "checkpoint_references": {
+        "init_from": {
+          "recorded": "F:\\AI\\Silverwing-ML\\experiments\\checkpoints\\cont2\\best.pt",
+          "normalized_path": "experiments/checkpoints/cont2/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "best_checkpoint": {
+          "recorded": "experiments\\checkpoints\\sft-combined\\best.pt",
+          "normalized_path": "experiments/checkpoints/sft-combined/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "final_checkpoint": {
+          "recorded": "experiments\\checkpoints\\sft-combined\\final.pt",
+          "normalized_path": "experiments/checkpoints/sft-combined/final.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        }
+      },
+      "structural_integrity": "report JSON parsed; referenced neural checkpoint files are absent, so weight structure cannot be tested",
+      "restricted_loading": "not possible: referenced checkpoint artifact is missing",
+      "compatibility": "not established; report/configuration claims are not checkpoint compatibility evidence",
+      "classification": "report_only_missing_weights; run_commit_not_accessible"
+    },
+    {
+      "recovery_class": "historical_report_only_neural_weights_missing",
+      "report_location": "main:experiments/checkpoints/alignment/alignment_report.json",
+      "report_sha256": "f36b81bbc0e94782fe69d4ce64bb889fc83021fbcdda593fbb6164c9bf51b2d3",
+      "local_report_path": "/home/user/silverwing-ml/experiments/checkpoints/alignment/alignment_report.json",
+      "local_report_sha256": "f36b81bbc0e94782fe69d4ce64bb889fc83021fbcdda593fbb6164c9bf51b2d3",
+      "local_report_byte_identical_to_remote": true,
+      "run": {
+        "run_id": "20260816T183121Z",
+        "stage": "alignment",
+        "reported_git_commit": "e743c7b165bc7f0753c3267cafe7d5b3adec48e1",
+        "report_commit_access": "not_accessible_in_inspected_sources",
+        "max_steps": 10,
+        "steps_done": null,
+        "block_size": 512,
+        "device": "cpu",
+        "started_at": "2026-08-16T18:31:21.791584+00:00",
+        "finished_at": "2026-08-16T18:37:16.584709+00:00"
+      },
+      "architecture": {
+        "model_name": "silverwing-decoder-v2",
+        "claimed_num_parameters": 102255360,
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e"
+      },
+      "tokenizer": {
+        "hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+        "path": "experiments/tokenizer",
+        "compatibility": "not established without the referenced checkpoint"
+      },
+      "training_stage": {
+        "stage": "alignment",
+        "max_steps": 10,
+        "steps_done": null,
+        "final_train_loss": 0.6910435557365417,
+        "final_eval_loss": 0.6901289820671082,
+        "final_perplexity": null,
+        "best_eval_loss": 0.6901289820671082,
+        "executed_during_swr011": false
+      },
+      "configuration_logs": {
+        "model_config_path": "configs\\model.yaml",
+        "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+        "training_config_digest": "fbdea66b04609b55c1526023b80bb1da6273c5e0cef94efed8d8d0fa8855e6f2",
+        "configuration": {
+          "version": "alignment-v1",
+          "model_config_path": "configs/model.yaml",
+          "tokenizer_dir": "experiments/tokenizer",
+          "init_from": "experiments/checkpoints/best.pt",
+          "dataset_path": "experiments/alignment/dpo-v1.jsonl",
+          "checkpoint_dir": "experiments/checkpoints/alignment",
+          "batch_size": 1,
+          "block_size": 512,
+          "max_steps": 10,
+          "warmup_steps": 25,
+          "lr": 1e-05,
+          "min_lr_ratio": 0.1,
+          "weight_decay": 0.0,
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "eps": 1e-08,
+          "grad_clip": 1.0,
+          "dpo_beta": 0.1,
+          "label_smoothing": 0.0,
+          "seed": 42,
+          "log_steps": 10,
+          "eval_steps": 50,
+          "eval_examples": 8,
+          "save_steps": 100,
+          "eval_fraction": 0.1,
+          "require_clean_repo": true,
+          "device": "cpu"
+        },
+        "report_json_parsed": true,
+        "separate_log_found": false
+      },
+      "dataset": {
+        "recorded": "experiments\\alignment\\dpo-v1.jsonl",
+        "normalized_path": "experiments/alignment/dpo-v1.jsonl",
+        "local_path_exists": true,
+        "remote_tree_path_exists": true,
+        "recorded_sha256": "91064afe313736ce94895fb383f96d281aca6959c21401b602e352b13456c770",
+        "status": "recovered_dataset_but_report_hash_does_not_match_reachable_blob",
+        "reachable_blob_sha256": "1110b5a54f55bafed526b0447d6d2db5b41b42de3f21e726c83acfe9164010c3",
+        "reachable_blob_versions": 1,
+        "recovery_manifest": "experiments/eval/swr011-recovery/manifest.json",
+        "recovered_asset_count": 1,
+        "recovered_asset_paths": [
+          "experiments/eval/swr011-recovery/assets/1110b5a54f55bafed526b0447d6d2db5b41b42de3f21e726c83acfe9164010c3"
+        ]
+      },
+      "checkpoint_references": {
+        "init_from": {
+          "recorded": "experiments/checkpoints/best.pt",
+          "normalized_path": "experiments/checkpoints/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "best_checkpoint": {
+          "recorded": "experiments\\checkpoints\\alignment\\best.pt",
+          "normalized_path": "experiments/checkpoints/alignment/best.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        },
+        "final_checkpoint": {
+          "recorded": "experiments\\checkpoints\\alignment\\final.pt",
+          "normalized_path": "experiments/checkpoints/alignment/final.pt",
+          "local_file_exists": false,
+          "remote_tree_file_exists": false,
+          "classification": "missing_neural_checkpoint_reference"
+        }
+      },
+      "structural_integrity": "report JSON parsed; referenced neural checkpoint files are absent, so weight structure cannot be tested",
+      "restricted_loading": "not possible: referenced checkpoint artifact is missing",
+      "compatibility": "not established; report/configuration claims are not checkpoint compatibility evidence",
+      "classification": "report_only_missing_weights; run_commit_not_accessible"
+    }
+  ],
+  "recovered_non_neural_artifacts": [
+    {
+      "recovery_class": "recovered_non_neural_legacy_artifact",
+      "original_location": "legacy/phase2/lesson28/silverwing_risk_model.joblib",
+      "recovered_copy": "experiments/eval/swr011-recovery/assets/f6a0cb147774fb7adaec0537b05de17bfe610a9a32c6b3b4a185ff6238cb6305",
+      "sha256": "f6a0cb147774fb7adaec0537b05de17bfe610a9a32c6b3b4a185ff6238cb6305",
+      "bytes": 86689,
+      "architecture": "scikit-learn RandomForestClassifier (static pickle opcode inspection; 100 estimators, max depth 5, four numeric features)",
+      "tokenizer": "not applicable",
+      "training_stage": "legacy phase2 risk classification; not language-model training",
+      "configuration_logs": [
+        "legacy/phase2/lesson28/main.py",
+        "legacy/phase2/lesson28/silverwing_model_metadata.json",
+        "legacy/phase2/lesson29/main.py"
+      ],
+      "structural_integrity": "Git blob and SHA-256 verified; static pickle opcodes inspected; object not deserialized",
+      "restricted_loading": "not performed; unsafe/general deserialization was not used",
+      "compatibility": "not a neural language-model checkpoint; not compatible with Decoder-v2 state dict",
+      "preservation": "original and recovered copy retained separately"
+    },
+    {
+      "recovery_class": "recovered_non_neural_legacy_artifact",
+      "original_location": "legacy/phase2/lesson29/silverwing_risk_model.joblib",
+      "recovered_copy": "experiments/eval/swr011-recovery/assets/f6a0cb147774fb7adaec0537b05de17bfe610a9a32c6b3b4a185ff6238cb6305",
+      "sha256": "f6a0cb147774fb7adaec0537b05de17bfe610a9a32c6b3b4a185ff6238cb6305",
+      "bytes": 86689,
+      "architecture": "scikit-learn RandomForestClassifier (static pickle opcode inspection; 100 estimators, max depth 5, four numeric features)",
+      "tokenizer": "not applicable",
+      "training_stage": "legacy phase2 risk classification; not language-model training",
+      "configuration_logs": [
+        "legacy/phase2/lesson28/main.py",
+        "legacy/phase2/lesson28/silverwing_model_metadata.json",
+        "legacy/phase2/lesson29/main.py"
+      ],
+      "structural_integrity": "Git blob and SHA-256 verified; static pickle opcodes inspected; object not deserialized",
+      "restricted_loading": "not performed; unsafe/general deserialization was not used",
+      "compatibility": "not a neural language-model checkpoint; not compatible with Decoder-v2 state dict",
+      "preservation": "original and recovered copy retained separately"
+    },
+    {
+      "recovery_class": "recovered_non_neural_legacy_artifact",
+      "original_location": "legacy/silverwing_risk_model.joblib",
+      "recovered_copy": "experiments/eval/swr011-recovery/assets/f6a0cb147774fb7adaec0537b05de17bfe610a9a32c6b3b4a185ff6238cb6305",
+      "sha256": "f6a0cb147774fb7adaec0537b05de17bfe610a9a32c6b3b4a185ff6238cb6305",
+      "bytes": 86689,
+      "architecture": "scikit-learn RandomForestClassifier (static pickle opcode inspection; 100 estimators, max depth 5, four numeric features)",
+      "tokenizer": "not applicable",
+      "training_stage": "legacy phase2 risk classification; not language-model training",
+      "configuration_logs": [
+        "legacy/phase2/lesson28/main.py",
+        "legacy/phase2/lesson28/silverwing_model_metadata.json",
+        "legacy/phase2/lesson29/main.py"
+      ],
+      "structural_integrity": "Git blob and SHA-256 verified; static pickle opcodes inspected; object not deserialized",
+      "restricted_loading": "not performed; unsafe/general deserialization was not used",
+      "compatibility": "not a neural language-model checkpoint; not compatible with Decoder-v2 state dict",
+      "preservation": "original and recovered copy retained separately"
+    }
+  ],
+  "missing_artifacts": [
+    {
+      "id": "historical_117m_decoder",
+      "classification": "missing_exact_architecture_and_checkpoint",
+      "references": [
+        "claimed 117,951,744 parameters",
+        "vocab 9,174",
+        "FF 3,328",
+        "legacy_interleaved RoPE"
+      ],
+      "detail": "Parameter formula matches only a configuration hypothesis; no exact config or neural weights were found in accessible trees.",
+      "required_followup": "Supply the original checkpoint and exact configuration for restricted loading and compatibility testing."
+    },
+    {
+      "id": "legacy_decoder_v1_weights",
+      "classification": "missing_neural_checkpoints",
+      "references": [
+        "legacy/phase5/lesson71R/silverwing_decoder_initial.pt",
+        "legacy/phase5/lesson73R/checkpoints/silverwing_best.pt",
+        "legacy/phase5/lesson73R/checkpoints/silverwing_latest.pt"
+      ],
+      "detail": "Source, data, and reports are present; weights are absent. Lesson75R recorded SHA-256 2d7d760c… has no matching accessible file.",
+      "required_followup": "Supply original Decoder-v1 weights and run state."
+    },
+    {
+      "id": "phase5_neural_chain",
+      "classification": "missing_neural_checkpoint_references",
+      "reference_count": 154,
+      "detail": "The prior static audit found 154 checkpoint-like strings/references in legacy reports/source; no corresponding neural files were found. See experiments/eval/swr01-legacy-checkpoint-references.json.",
+      "required_followup": "Provide original artifacts or external locations; references alone are not recovery."
+    },
+    {
+      "id": "cont2_report_and_weights",
+      "classification": "missing_report_and_neural_checkpoints",
+      "references": [
+        "experiments/checkpoints/cont2/training_report.json",
+        "experiments/checkpoints/cont2/best.pt",
+        "experiments/checkpoints/cont2/final.pt"
+      ],
+      "detail": "configs/training_cont2.yaml and README references exist, but the report and weights are absent from the accessible trees.",
+      "required_followup": "Supply the cont2 report and weights if they are to be assessed."
+    },
+    {
+      "id": "comprehensive_processed_dataset",
+      "classification": "missing_dataset",
+      "references": [
+        "datasets/processed/silverwing-comprehensive-v1.jsonl"
+      ],
+      "detail": "The comprehensive-SFT report references this dataset, but it is absent from local and accessible remote trees.",
+      "required_followup": "Supply the exact dataset and its provenance; do not substitute the recovered quickstart corpus."
+    },
+    {
+      "id": "historical_v2_checkpoint_families",
+      "classification": "missing_neural_checkpoints",
+      "references": [
+        "experiments/checkpoints/{best,final}.pt",
+        "experiments/checkpoints/cont/{best,final}.pt",
+        "experiments/checkpoints/quickstart/{best,final}.pt",
+        "experiments/checkpoints/comprehensive-sft/{best,final}.pt",
+        "experiments/checkpoints/sft/{best,final}.pt",
+        "experiments/checkpoints/sft-reasoning/{best,final}.pt",
+        "experiments/checkpoints/sft-combined/{best,final}.pt",
+        "experiments/checkpoints/alignment/{best,final}.pt"
+      ],
+      "detail": "All are report/configuration references, not recovered weights. See historical_reports for run-specific paths.",
+      "required_followup": "Supply original checkpoints with their exact dataset/tokenizer/config bindings."
+    },
+    {
+      "id": "report_checkpoints_weights",
+      "classification": "missing_report_referenced_neural_checkpoints",
+      "report": "main:experiments/checkpoints/training_report.json",
+      "missing_references": [
+        "experiments\\checkpoints\\best.pt",
+        "experiments\\checkpoints\\final.pt"
+      ],
+      "detail": "No referenced neural checkpoint was found locally or in the reachable remote tree.",
+      "required_followup": "Supply the original weights and validate restricted loading/strict state-dict compatibility."
+    },
+    {
+      "id": "report_cont_weights",
+      "classification": "missing_report_referenced_neural_checkpoints",
+      "report": "main:experiments/checkpoints/cont/training_report.json",
+      "missing_references": [
+        "experiments/checkpoints/best.pt",
+        "experiments\\checkpoints\\cont\\best.pt",
+        "experiments\\checkpoints\\cont\\final.pt"
+      ],
+      "detail": "No referenced neural checkpoint was found locally or in the reachable remote tree.",
+      "required_followup": "Supply the original weights and validate restricted loading/strict state-dict compatibility."
+    },
+    {
+      "id": "report_quickstart_weights",
+      "classification": "missing_report_referenced_neural_checkpoints",
+      "report": "main:experiments/checkpoints/quickstart/training_report.json",
+      "missing_references": [
+        "experiments/checkpoints/quickstart/best.pt",
+        "experiments\\checkpoints\\quickstart\\best.pt",
+        "experiments\\checkpoints\\quickstart\\final.pt"
+      ],
+      "detail": "No referenced neural checkpoint was found locally or in the reachable remote tree.",
+      "required_followup": "Supply the original weights and validate restricted loading/strict state-dict compatibility."
+    },
+    {
+      "id": "report_comprehensive-sft_weights",
+      "classification": "missing_report_referenced_neural_checkpoints",
+      "report": "main:experiments/checkpoints/comprehensive-sft/sft_report.json",
+      "missing_references": [
+        "experiments/checkpoints/quickstart/best.pt",
+        "experiments\\checkpoints\\comprehensive-sft\\best.pt",
+        "experiments\\checkpoints\\comprehensive-sft\\final.pt"
+      ],
+      "detail": "No referenced neural checkpoint was found locally or in the reachable remote tree.",
+      "required_followup": "Supply the original weights and validate restricted loading/strict state-dict compatibility."
+    },
+    {
+      "id": "report_sft_weights",
+      "classification": "missing_report_referenced_neural_checkpoints",
+      "report": "main:experiments/checkpoints/sft/sft_report.json",
+      "missing_references": [
+        "experiments\\checkpoints\\cont\\best.pt",
+        "experiments\\checkpoints\\sft\\best.pt",
+        "experiments\\checkpoints\\sft\\final.pt"
+      ],
+      "detail": "No referenced neural checkpoint was found locally or in the reachable remote tree.",
+      "required_followup": "Supply the original weights and validate restricted loading/strict state-dict compatibility."
+    },
+    {
+      "id": "report_sft-reasoning_weights",
+      "classification": "missing_report_referenced_neural_checkpoints",
+      "report": "main:experiments/checkpoints/sft-reasoning/sft_report.json",
+      "missing_references": [
+        "experiments/checkpoints/cont/best.pt",
+        "experiments\\checkpoints\\sft-reasoning\\best.pt",
+        "experiments\\checkpoints\\sft-reasoning\\final.pt"
+      ],
+      "detail": "No referenced neural checkpoint was found locally or in the reachable remote tree.",
+      "required_followup": "Supply the original weights and validate restricted loading/strict state-dict compatibility."
+    },
+    {
+      "id": "report_sft-combined_weights",
+      "classification": "missing_report_referenced_neural_checkpoints",
+      "report": "main:experiments/checkpoints/sft-combined/sft_report.json",
+      "missing_references": [
+        "F:\\AI\\Silverwing-ML\\experiments\\checkpoints\\cont2\\best.pt",
+        "experiments\\checkpoints\\sft-combined\\best.pt",
+        "experiments\\checkpoints\\sft-combined\\final.pt"
+      ],
+      "detail": "No referenced neural checkpoint was found locally or in the reachable remote tree.",
+      "required_followup": "Supply the original weights and validate restricted loading/strict state-dict compatibility."
+    },
+    {
+      "id": "report_alignment_weights",
+      "classification": "missing_report_referenced_neural_checkpoints",
+      "report": "main:experiments/checkpoints/alignment/alignment_report.json",
+      "missing_references": [
+        "experiments/checkpoints/best.pt",
+        "experiments\\checkpoints\\alignment\\best.pt",
+        "experiments\\checkpoints\\alignment\\final.pt"
+      ],
+      "detail": "No referenced neural checkpoint was found locally or in the reachable remote tree.",
+      "required_followup": "Supply the original weights and validate restricted loading/strict state-dict compatibility."
+    }
+  ],
+  "recovery_package": {
+    "manifest": "experiments/eval/swr011-recovery/manifest.json",
+    "assets_directory": "experiments/eval/swr011-recovery/assets",
+    "note": "Ignored by the existing experiments/eval/ rule; original local datasets/checkpoints were not overwritten."
+  },
+  "preservation": {
+    "checkpoint_sha256_recomputed": true,
+    "checkpoint_hashes_match_swr01_evidence": true,
+    "existing_checkpoint_files_modified": false,
+    "existing_datasets_modified": false,
+    "existing_tokenizers_replaced": false,
+    "preexisting_gitignore_modification_preserved": true
+  },
+  "validation": {
+    "local_checkpoint_hashes": "passed against SW-R01-CHECKPOINT-VALIDATION.json",
+    "historical_report_json": "parsed from reachable remote main blobs",
+    "historical_neural_recovery": "blocked",
+    "capability_qualification": "blocked",
+    "json_schema": "self-describing version 1.0; final deliverable validation required"
+  }
+}

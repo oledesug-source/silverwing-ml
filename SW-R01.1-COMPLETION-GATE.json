@@ -1,0 +1,332 @@
+{
+  "assessment": "SW-R01.1 — Historical Repository, Asset Recovery and Foundation Assessment",
+  "schema_version": "1.0",
+  "generated_at": "2026-12-30T16:54:20.668552+00:00",
+  "schema": {
+    "description": "Self-describing SW-R01.1 deliverable/completion gate. Report completion is separate from historical recovery and capability qualification.",
+    "deliverable_required_fields": [
+      "id",
+      "path",
+      "required",
+      "present",
+      "status"
+    ],
+    "check_required_fields": [
+      "id",
+      "status",
+      "evidence",
+      "detail"
+    ],
+    "check_status_enum": [
+      "passed",
+      "failed",
+      "blocked"
+    ],
+    "decision_semantics": {
+      "deliverable_set_gate": "Whether all eight reports exist and are internally linked.",
+      "accessible_source_investigation_gate": "Whether the accessible-source audit was performed and limitations recorded.",
+      "historical_neural_recovery_gate": "Whether original historical neural weights were recovered and validated.",
+      "capability_gate": "Whether an available model is qualified for claimed capability/production use.",
+      "overall_gate": "Combined assessment; a complete report set does not imply recovery or capability success."
+    }
+  },
+  "scope": {
+    "branch": "arena/052e533b-silverwing-ml",
+    "base_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+    "commit_target": "authorized active branch; final git commit and post-commit verification are required",
+    "new_training_performed": false,
+    "sw_r02_performed": false
+  },
+  "deliverables": [
+    {
+      "id": "repository-recovery",
+      "path": "SW-R01.1-REPOSITORY-RECOVERY.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "checkpoint-recovery",
+      "path": "SW-R01.1-CHECKPOINT-RECOVERY.json",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "dataset-reconciliation",
+      "path": "SW-R01.1-DATASET-RECONCILIATION.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "tokenizer-reconciliation",
+      "path": "SW-R01.1-TOKENIZER-RECONCILIATION.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "training-provenance",
+      "path": "SW-R01.1-TRAINING-PROVENANCE.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "metric-reconciliation",
+      "path": "SW-R01.1-METRIC-RECONCILIATION.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "foundation-decision",
+      "path": "SW-R01.1-FOUNDATION-DECISION.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "completion-gate",
+      "path": "SW-R01.1-COMPLETION-GATE.json",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    }
+  ],
+  "checks": [
+    {
+      "id": "eight_deliverables_present",
+      "status": "passed",
+      "evidence": [
+        "SW-R01.1-REPOSITORY-RECOVERY.md",
+        "SW-R01.1-CHECKPOINT-RECOVERY.json",
+        "SW-R01.1-DATASET-RECONCILIATION.md",
+        "SW-R01.1-TOKENIZER-RECONCILIATION.md",
+        "SW-R01.1-TRAINING-PROVENANCE.md",
+        "SW-R01.1-METRIC-RECONCILIATION.md",
+        "SW-R01.1-FOUNDATION-DECISION.md",
+        "SW-R01.1-COMPLETION-GATE.json"
+      ],
+      "detail": "All eight required root deliverables, including this gate, are present."
+    },
+    {
+      "id": "accessible_source_investigation",
+      "status": "passed",
+      "evidence": [
+        "SW-R01.1-REPOSITORY-RECOVERY.md",
+        "experiments/eval/swr011-repository-audit.json"
+      ],
+      "detail": "All four named repositories, reachable branches/commits, API branch/tag/release/PR inventories, local artifacts, and LFS pointer/attribute scans were inspected; limitations are recorded."
+    },
+    {
+      "id": "recovered_asset_integrity",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr011-recovery/manifest.json",
+        "SW-R01.1-DATASET-RECONCILIATION.md",
+        "SW-R01.1-TOKENIZER-RECONCILIATION.md"
+      ],
+      "detail": "391 distinct recovered blobs (62,734,286 bytes) were re-read and SHA-256 verified; original paths and commits are recorded."
+    },
+    {
+      "id": "local_checkpoint_preservation",
+      "status": "passed",
+      "evidence": [
+        "SW-R01.1-CHECKPOINT-RECOVERY.json",
+        "SW-R01-CHECKPOINT-VALIDATION.json"
+      ],
+      "detail": "All four local experimental checkpoint SHA-256 values were recomputed and match the preserved SW-R01 evidence; no checkpoint was overwritten."
+    },
+    {
+      "id": "historical_neural_recovery",
+      "status": "blocked",
+      "evidence": [
+        "SW-R01.1-CHECKPOINT-RECOVERY.json",
+        "SW-R01.1-REPOSITORY-RECOVERY.md"
+      ],
+      "detail": "No historical neural checkpoint was found in accessible sources. Reports/configurations and the 117M/Decoder-v1 formulas are not recovered weights."
+    },
+    {
+      "id": "remote_corpus_manifest_integrity",
+      "status": "failed",
+      "evidence": [
+        "experiments/eval/swr011-remote-corpus-manifest-audit.json",
+        "SW-R01.1-DATASET-RECONCILIATION.md"
+      ],
+      "detail": "Remote main records c049878… but computes c1dd7238…; quickstart records 8eec3e37… but computes 95abd37f…. Counts match, but root digests do not."
+    },
+    {
+      "id": "dataset_discrepancies_documented",
+      "status": "passed",
+      "evidence": [
+        "SW-R01.1-DATASET-RECONCILIATION.md",
+        "experiments/eval/swr011-dataset-reconciliation.json"
+      ],
+      "detail": "Local/remote corpus differences, report hash mismatches, raw-generation gaps, rounded-percentage defects, and the legacy JSONL extension mismatch are explicit; no data was silently changed."
+    },
+    {
+      "id": "tokenizer_reconciliation",
+      "status": "passed",
+      "evidence": [
+        "SW-R01.1-TOKENIZER-RECONCILIATION.md",
+        "experiments/eval/swr011-tokenizer-audit.json"
+      ],
+      "detail": "Current 16,384-ID tokenizer and logical digest 22398c… verify; legacy 74/300-ID formats are preserved and classified as incompatible."
+    },
+    {
+      "id": "historical_claims_separated_from_execution",
+      "status": "passed",
+      "evidence": [
+        "SW-R01.1-TRAINING-PROVENANCE.md",
+        "experiments/eval/swr011-training-provenance.json"
+      ],
+      "detail": "Local executed runs, historical report claims, missing weights, inaccessible run commits, and legacy lifecycle conflicts are separated."
+    },
+    {
+      "id": "historical_provenance",
+      "status": "blocked",
+      "evidence": [
+        "SW-R01.1-TRAINING-PROVENANCE.md",
+        "SW-R01.1-DATASET-RECONCILIATION.md"
+      ],
+      "detail": "Historical dataset hashes, raw-generation provenance, run commits, and lifecycle records are not fully reconciled."
+    },
+    {
+      "id": "local_metric_reconciliation",
+      "status": "passed",
+      "evidence": [
+        "SW-R01.1-METRIC-RECONCILIATION.md",
+        "experiments/eval/swr011-metric-reconciliation.json"
+      ],
+      "detail": "The trained-300 trainer first-four loss exactly matches the saved independent first-four value; full validation covers 48 blocks/6,144 targets with zero pad targets."
+    },
+    {
+      "id": "independent_driver_provenance",
+      "status": "blocked",
+      "evidence": [
+        "SW-R01.1-METRIC-RECONCILIATION.md",
+        "SW-R01.1-TRAINING-PROVENANCE.md"
+      ],
+      "detail": "The independent full-validation driver script was not saved; numerical reconciliation is supported but script-level provenance remains unresolved."
+    },
+    {
+      "id": "foundation_decision",
+      "status": "passed",
+      "evidence": [
+        "SW-R01.1-FOUNDATION-DECISION.md"
+      ],
+      "detail": "The current 102M Decoder-v2 bindings and trained-300/final.pt are recommended only as an offline experimental baseline, with explicit quality and recovery limitations."
+    },
+    {
+      "id": "capability_qualification",
+      "status": "blocked",
+      "evidence": [
+        "SW-R01.1-FOUNDATION-DECISION.md",
+        "SW-R01-BASELINE-EVALUATION.json"
+      ],
+      "detail": "Saved arithmetic/category probes have zero parsed/correct outputs; no historical qualified model or production-ready model is available."
+    },
+    {
+      "id": "no_new_training_or_sw_r02",
+      "status": "passed",
+      "evidence": [
+        "SW-R01.1-TRAINING-PROVENANCE.md",
+        "SW-R01.1-FOUNDATION-DECISION.md"
+      ],
+      "detail": "No new training, tokenizer training, SW-R02 experiment, paid infrastructure, or model forward pass was performed for SW-R01.1."
+    },
+    {
+      "id": "test_suite",
+      "status": "passed",
+      "evidence": [
+        ".venv/bin/python -m pytest -q"
+      ],
+      "detail": "264 passed in 14.26s."
+    },
+    {
+      "id": "json_and_asset_validation",
+      "status": "passed",
+      "evidence": [
+        "SW-R01.1-CHECKPOINT-RECOVERY.json",
+        "experiments/eval/swr011-recovery/manifest.json"
+      ],
+      "detail": "Final pre-commit validation parsed all SW-R01.1 JSON/evidence files, verified all recovered asset hashes and required recovery fields, and verified four checkpoint hashes."
+    }
+  ],
+  "decisions": {
+    "deliverable_set_gate": "passed",
+    "accessible_source_investigation_gate": "passed",
+    "recovered_asset_integrity_gate": "passed",
+    "historical_neural_recovery_gate": "blocked",
+    "historical_provenance_gate": "blocked",
+    "capability_gate": "blocked",
+    "overall_gate": "completed_with_unresolved_blockers",
+    "status": "completed_with_unresolved_recovery_and_capability_blockers",
+    "full_legacy_recovery_complete": false,
+    "available_model_capability_qualified": false,
+    "production_ready": false
+  },
+  "blockers": [
+    {
+      "id": "missing_historical_neural_weights",
+      "detail": "The 117M variant, Decoder-v1 initial/best/latest weights, current-v2 report weights, cont2 weights, and later phase5 neural chain were not recovered."
+    },
+    {
+      "id": "unresolved_corpus_provenance",
+      "detail": "Remote main and quickstart root-digest checks fail; local/raw generation and several report dataset hashes do not reconcile."
+    },
+    {
+      "id": "legacy_lifecycle_conflicts",
+      "detail": "Lesson74R best-loss fields conflict; lesson73R five epochs/35 steps conflicts with lesson75R one-epoch experiment record; registry/promotion states are inconsistent."
+    },
+    {
+      "id": "independent_driver_not_saved",
+      "detail": "The independent full-validation driver script is unavailable, so script-level independent provenance remains unresolved."
+    },
+    {
+      "id": "numeric_capability_not_demonstrated",
+      "detail": "Saved bounded arithmetic/category probes have zero parsed/correct outputs; no production or claimed-capability qualification is made."
+    },
+    {
+      "id": "legacy_rope_compatibility_unresolved",
+      "detail": "No legacy_interleaved selector or checkpoint compatibility validation is available; no compatibility mode was added."
+    }
+  ],
+  "required_followup": "Supply original checkpoint artifacts and exact run/data/tokenizer/configuration bindings for any historical recovery assessment. Do not treat reports, README claims, recovered datasets, or parameter formulas as executed model recovery. SW-R02 and new training remain unauthorized.",
+  "evidence_index": [
+    "SW-R01.1-REPOSITORY-RECOVERY.md",
+    "SW-R01.1-CHECKPOINT-RECOVERY.json",
+    "SW-R01.1-DATASET-RECONCILIATION.md",
+    "SW-R01.1-TOKENIZER-RECONCILIATION.md",
+    "SW-R01.1-TRAINING-PROVENANCE.md",
+    "SW-R01.1-METRIC-RECONCILIATION.md",
+    "SW-R01.1-FOUNDATION-DECISION.md",
+    "SW-R01.1-COMPLETION-GATE.json",
+    "experiments/eval/swr011-archive-audit.json",
+    "experiments/eval/swr011-repository-audit.json",
+    "experiments/eval/swr011-recovery/manifest.json",
+    "experiments/eval/swr011-remote-corpus-manifest-audit.json",
+    "experiments/eval/swr011-dataset-reconciliation.json",
+    "experiments/eval/swr011-tokenizer-audit.json",
+    "experiments/eval/swr011-training-provenance.json",
+    "experiments/eval/swr011-metric-reconciliation.json",
+    "experiments/eval/swr01-checkpoint-validation-raw.json",
+    "experiments/eval/swr01-validation-metrics.json",
+    "experiments/eval/swr01-legacy-report-consistency.json",
+    "experiments/eval/swr01-legacy-checkpoint-references.json"
+  ],
+  "validation": {
+    "pre_gate_json_parse": "passed",
+    "recovered_asset_sha256": "391/391 passed",
+    "preserved_checkpoint_sha256": "4/4 passed",
+    "pytest": {
+      "command": ".venv/bin/python -m pytest -q",
+      "result": "264 passed in 14.26s"
+    },
+    "gate_schema_self_check": "passed",
+    "post_commit_git_verification": "required after commit",
+    "final_precommit_validation": "passed"
+  }
+}
