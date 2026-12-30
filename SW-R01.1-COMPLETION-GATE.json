@@ -33,7 +33,7 @@
   "scope": {
     "branch": "arena/052e533b-silverwing-ml",
     "base_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
-    "commit_target": "authorized active branch; final git commit and post-commit verification are required",
+    "commit_target": "arena/052e533b-silverwing-ml; initial eight-deliverable commit and post-commit file-set verification completed",
     "new_training_performed": false,
     "sw_r02_performed": false
   },
@@ -326,7 +326,13 @@
       "result": "264 passed in 14.26s"
     },
     "gate_schema_self_check": "passed",
-    "post_commit_git_verification": "required after commit",
-    "final_precommit_validation": "passed"
+    "post_commit_git_verification": "passed",
+    "final_precommit_validation": "passed",
+    "commit": {
+      "branch": "arena/052e533b-silverwing-ml",
+      "initial_deliverable_commit": "107bdfef985e7701175492c3506229efe550d58d",
+      "eight_deliverables_in_committed_tree": true,
+      "note": "This gate-only update is committed after the initial post-commit verification; final HEAD is verified separately."
+    }
   }
 }
