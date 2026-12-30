@@ -1,0 +1,38 @@
+frozen_manifest_and_files: passed
+acquired_foundation_hash_and_provenance: passed
+deliverable_SW-R06-FOUNDATION-ACQUISITION.md: passed
+deliverable_SW-R06-RUNTIME-QUALIFICATION.md: passed
+deliverable_SW-R06-BASELINE-EVALUATION.json: passed
+deliverable_SW-R06-MODEL-COMPARISON.md: passed
+deliverable_SW-R06-CAPABILITY-EVIDENCE.md: passed
+deliverable_SW-R06-ADAPTATION-REPORT.md: passed
+deliverable_SW-R06-TOOL-USE-RESULTS.json: passed
+deliverable_SW-R06-CHECKPOINT-INTEGRITY.json: passed
+deliverable_SW-R06-MODEL-REGISTRY.json: passed
+deliverable_SW-R06-COMPUTE-REPORT.md: passed
+deliverable_SW-R06-COMPLETION-GATE.json: passed
+release_math: passed
+release_general: passed
+release_unified-diagnostic: passed
+release_regression: passed
+release_tool: passed
+evidence_gguf-base_math: passed
+evidence_gguf-base_general: passed
+evidence_gguf-base_unified-diagnostic: passed
+evidence_gguf-base_regression: passed
+evidence_gguf-base_tool: passed
+evidence_adapted_math: passed
+evidence_adapted_general: passed
+evidence_adapted_unified-diagnostic: passed
+evidence_adapted_regression: passed
+evidence_adapted_tool: passed
+checkpoint_integrity: passed
+runtime_protocol: passed
+adaptation_lineage: passed
+integration_test_log: passed
+no_capability_or_production_promotion_claim: passed
+{
+  "checks_passed": 33,
+  "checks_total": 33,
+  "all_checks_passed": true
+}

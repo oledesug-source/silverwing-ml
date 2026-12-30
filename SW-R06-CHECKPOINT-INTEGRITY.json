@@ -1,0 +1,191 @@
+{
+  "all_checks_passed": true,
+  "capability_qualified": false,
+  "checkpoint_type": "LoRA adapter plus immutable external GGUF base; not a standalone native checkpoint",
+  "checks": [
+    {
+      "detail": {
+        "bytes": 98362432,
+        "expected": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53",
+        "path": "models/swr06/SmolLM2-135M-Instruct.Q4_1.gguf",
+        "sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53"
+      },
+      "id": "original_foundation_unchanged",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bytes": 963522,
+        "path": "experiments/checkpoints/swr06-smollm2-lora-run1/adapter.pt",
+        "sha256": "df1ff49428b24bc74c15d715b132d5afa05e33f02edb43cf207efe076dff677f"
+      },
+      "id": "adapter_present_and_hashed",
+      "passed": true
+    },
+    {
+      "detail": {
+        "base_gguf_sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53",
+        "format": "swr06-lora-v1",
+        "nonzero_values": 230400,
+        "tensor_count": 120
+      },
+      "id": "adapter_lineage_and_nonzero_tensors",
+      "passed": true
+    },
+    {
+      "detail": {
+        "path": "benchmarks/swr05/training.jsonl",
+        "sha256": "b357d9876ab60b7434001b392e3f033042cb70b249e669c6d8342fae444ef020"
+      },
+      "id": "training_data_hash_unchanged",
+      "passed": true
+    },
+    {
+      "detail": {
+        "all_train": true,
+        "selected_ids": 32
+      },
+      "id": "training_split_only",
+      "passed": true
+    },
+    {
+      "detail": {
+        "expected": 32,
+        "steps_done": 32
+      },
+      "id": "fixed_final_step_report",
+      "passed": true
+    },
+    {
+      "detail": {
+        "generated_token_count": 16,
+        "raw_output": "I am a helpful AI assistant named SmolLM, trained by Hugging Face"
+      },
+      "id": "adapted_checkpoint_executed",
+      "passed": true
+    },
+    {
+      "detail": {
+        "first": "I am a helpful AI assistant named SmolLM, trained by Hugging Face",
+        "second": "I am a helpful AI assistant named SmolLM, trained by Hugging Face"
+      },
+      "id": "adapted_reload_deterministic",
+      "passed": true
+    },
+    {
+      "detail": {
+        "after": "df1ff49428b24bc74c15d715b132d5afa05e33f02edb43cf207efe076dff677f",
+        "before": "df1ff49428b24bc74c15d715b132d5afa05e33f02edb43cf207efe076dff677f"
+      },
+      "id": "adapter_hash_stable_after_reload",
+      "passed": true
+    }
+  ],
+  "checks_passed": 9,
+  "checks_total": 9,
+  "created_at": "2026-12-30T20:34:00.743832+00:00",
+  "lineage": {
+    "adaptation": "LoRA q_proj/v_proj, rank 4, alpha 8",
+    "adapter_sha256": "df1ff49428b24bc74c15d715b132d5afa05e33f02edb43cf207efe076dff677f",
+    "base_foundation": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "base_gguf_sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53",
+    "base_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "duration_seconds": 18.14441999399969,
+    "hardware": "CPU, 2 threads",
+    "native_silverwing": false,
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "quantization": "QuantFactory Q4_1 GGUF",
+    "training_data_sha256": "b357d9876ab60b7434001b392e3f033042cb70b249e669c6d8342fae444ef020",
+    "training_split": "train",
+    "validation": {
+      "mean_loss": 2.860042318701744,
+      "records": [
+        {
+          "id": "code-style-03-000",
+          "loss": 3.906240463256836
+        },
+        {
+          "id": "code-style-07-000",
+          "loss": 5.6255879402160645
+        },
+        {
+          "id": "gen-fact-algebra-19-002",
+          "loss": 1.109513282775879
+        },
+        {
+          "id": "gen-fact-numbers-16-003",
+          "loss": 1.770926594734192
+        },
+        {
+          "id": "gen-fact-water-12-001",
+          "loss": 0.8849416971206665
+        },
+        {
+          "id": "gen-fact-world-15-003",
+          "loss": 1.593680739402771
+        },
+        {
+          "id": "gen-farewell-05-000",
+          "loss": 4.1563310623168945
+        },
+        {
+          "id": "gen-farewell-05-004",
+          "loss": 3.8331167697906494
+        }
+      ],
+      "used_for_checkpoint_selection": false
+    }
+  },
+  "memory": {
+    "peak_rss_bytes": 1447739392,
+    "rss_bytes": 1207623680
+  },
+  "production_ready": false,
+  "raw_reload_responses": [
+    {
+      "finish_reason": "stop",
+      "generated_token_ids": [
+        57,
+        744,
+        253,
+        5356,
+        5646,
+        11173,
+        3365,
+        3511,
+        308,
+        34519,
+        28,
+        7018,
+        411,
+        407,
+        19712,
+        8182
+      ],
+      "raw_output": "I am a helpful AI assistant named SmolLM, trained by Hugging Face"
+    },
+    {
+      "finish_reason": "stop",
+      "generated_token_ids": [
+        57,
+        744,
+        253,
+        5356,
+        5646,
+        11173,
+        3365,
+        3511,
+        308,
+        34519,
+        28,
+        7018,
+        411,
+        407,
+        19712,
+        8182
+      ],
+      "raw_output": "I am a helpful AI assistant named SmolLM, trained by Hugging Face"
+    }
+  ],
+  "schema_version": "swr06-checkpoint-integrity-v1"
+}

@@ -1,0 +1,543 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "architecture": "llama",
+        "bytes": 98362432,
+        "context_metadata": 8192,
+        "runtime_context": 2048,
+        "sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53"
+      },
+      "name": "artifact_loaded",
+      "passed": true
+    },
+    {
+      "detail": {
+        "prompt_tokens": 37,
+        "rendered": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+        "template_sha256": "872be49dbb638044ad01b60388f48d469ff2980e5f0dccdc22ec907db54d0788"
+      },
+      "name": "actual_chat_template",
+      "passed": true
+    },
+    {
+      "detail": {
+        "model_declares_thinking_control": false,
+        "non_thinking": {
+          "decoding": {
+            "do_sample": false,
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "num_beams": 1,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "seed": 20261230,
+            "temperature": 0.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "typical_p": 1.0
+          },
+          "finish_reason": "stop",
+          "generated_text": "The capital of Kenya is Nairobi.",
+          "generated_token_count": 7,
+          "generated_token_ids": null,
+          "generated_token_texts": null,
+          "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_token_count": 37,
+          "raw_output": "The capital of Kenya is Nairobi.",
+          "timing": {
+            "generation_seconds": 0.2550943910009664
+          }
+        },
+        "renderings_identical": true,
+        "support_claim": "not_supported_by_this_GGUF_template",
+        "thinking_request": {
+          "decoding": {
+            "do_sample": false,
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "num_beams": 1,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "seed": 20261230,
+            "temperature": 0.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "typical_p": 1.0
+          },
+          "finish_reason": "stop",
+          "generated_text": "The capital of Kenya is Nairobi.",
+          "generated_token_count": 7,
+          "generated_token_ids": null,
+          "generated_token_texts": null,
+          "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_token_count": 37,
+          "raw_output": "The capital of Kenya is Nairobi.",
+          "timing": {
+            "generation_seconds": 0.09137922099944262
+          }
+        }
+      },
+      "name": "thinking_non_thinking_probe",
+      "passed": true
+    },
+    {
+      "detail": {
+        "chunk_count": 8,
+        "non_streaming": {
+          "decoding": {
+            "do_sample": false,
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "num_beams": 1,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "seed": 20261230,
+            "temperature": 0.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "typical_p": 1.0
+          },
+          "finish_reason": "stop",
+          "generated_text": "The capital of Kenya is Nairobi.",
+          "generated_token_count": 7,
+          "generated_token_ids": null,
+          "generated_token_texts": null,
+          "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_token_count": 37,
+          "raw_output": "The capital of Kenya is Nairobi.",
+          "timing": {
+            "generation_seconds": 0.2550943910009664
+          }
+        },
+        "streaming": {
+          "decoding": {
+            "do_sample": false,
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "num_beams": 1,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "seed": 20261230,
+            "temperature": 0.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "typical_p": 1.0
+          },
+          "finish_reason": "stop",
+          "generated_text": "The capital of Kenya is Nairobi.",
+          "generated_token_count": 0,
+          "generated_token_ids": null,
+          "generated_token_texts": [
+            "The",
+            " capital",
+            " of",
+            " Kenya",
+            " is",
+            " Nairobi",
+            ".",
+            ""
+          ],
+          "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_token_count": 37,
+          "raw_output": "The capital of Kenya is Nairobi.",
+          "timing": {
+            "generation_seconds": 3.232099879824091e-05
+          }
+        }
+      },
+      "name": "streaming",
+      "passed": true
+    },
+    {
+      "detail": [
+        {
+          "cap": 8,
+          "response": {
+            "decoding": {
+              "do_sample": false,
+              "frequency_penalty": 0.0,
+              "min_p": 0.0,
+              "num_beams": 1,
+              "presence_penalty": 0.0,
+              "repeat_penalty": 1.0,
+              "seed": 20261230,
+              "temperature": 0.0,
+              "top_k": 0,
+              "top_p": 1.0,
+              "typical_p": 1.0
+            },
+            "finish_reason": "stop",
+            "generated_text": "The capital of Kenya is Nairobi.",
+            "generated_token_count": 7,
+            "generated_token_ids": null,
+            "generated_token_texts": null,
+            "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+            "prompt_token_count": 37,
+            "raw_output": "The capital of Kenya is Nairobi.",
+            "timing": {
+              "generation_seconds": 0.09410238500095147
+            }
+          },
+          "within_cap": true
+        },
+        {
+          "cap": 16,
+          "response": {
+            "decoding": {
+              "do_sample": false,
+              "frequency_penalty": 0.0,
+              "min_p": 0.0,
+              "num_beams": 1,
+              "presence_penalty": 0.0,
+              "repeat_penalty": 1.0,
+              "seed": 20261230,
+              "temperature": 0.0,
+              "top_k": 0,
+              "top_p": 1.0,
+              "typical_p": 1.0
+            },
+            "finish_reason": "stop",
+            "generated_text": "The capital of Kenya is Nairobi.",
+            "generated_token_count": 7,
+            "generated_token_ids": null,
+            "generated_token_texts": null,
+            "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+            "prompt_token_count": 37,
+            "raw_output": "The capital of Kenya is Nairobi.",
+            "timing": {
+              "generation_seconds": 0.09153263500047615
+            }
+          },
+          "within_cap": true
+        },
+        {
+          "cap": 32,
+          "response": {
+            "decoding": {
+              "do_sample": false,
+              "frequency_penalty": 0.0,
+              "min_p": 0.0,
+              "num_beams": 1,
+              "presence_penalty": 0.0,
+              "repeat_penalty": 1.0,
+              "seed": 20261230,
+              "temperature": 0.0,
+              "top_k": 0,
+              "top_p": 1.0,
+              "typical_p": 1.0
+            },
+            "finish_reason": "stop",
+            "generated_text": "The capital of Kenya is Nairobi.",
+            "generated_token_count": 7,
+            "generated_token_ids": null,
+            "generated_token_texts": null,
+            "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+            "prompt_token_count": 37,
+            "raw_output": "The capital of Kenya is Nairobi.",
+            "timing": {
+              "generation_seconds": 0.09303945999999996
+            }
+          },
+          "within_cap": true
+        },
+        {
+          "cap": 64,
+          "response": {
+            "decoding": {
+              "do_sample": false,
+              "frequency_penalty": 0.0,
+              "min_p": 0.0,
+              "num_beams": 1,
+              "presence_penalty": 0.0,
+              "repeat_penalty": 1.0,
+              "seed": 20261230,
+              "temperature": 0.0,
+              "top_k": 0,
+              "top_p": 1.0,
+              "typical_p": 1.0
+            },
+            "finish_reason": "stop",
+            "generated_text": "The capital of Kenya is Nairobi.",
+            "generated_token_count": 7,
+            "generated_token_ids": null,
+            "generated_token_texts": null,
+            "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+            "prompt_token_count": 37,
+            "raw_output": "The capital of Kenya is Nairobi.",
+            "timing": {
+              "generation_seconds": 0.08925144100066973
+            }
+          },
+          "within_cap": true
+        }
+      ],
+      "name": "output_limits",
+      "passed": true
+    },
+    {
+      "detail": {
+        "note": "Both settings were applied and retained. Identical short deterministic output is recorded, not relabelled as a neural or configuration failure; no score tuning was performed.",
+        "observable_difference": false,
+        "repeat_penalty_1_0": {
+          "decoding": {
+            "do_sample": false,
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "num_beams": 1,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "seed": 20261230,
+            "temperature": 0.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "typical_p": 1.0
+          },
+          "finish_reason": "stop",
+          "generated_text": "The capital of Kenya is Nairobi.",
+          "generated_token_count": 7,
+          "generated_token_ids": null,
+          "generated_token_texts": null,
+          "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_token_count": 37,
+          "raw_output": "The capital of Kenya is Nairobi.",
+          "timing": {
+            "generation_seconds": 0.09235440799966455
+          }
+        },
+        "repeat_penalty_1_1": {
+          "decoding": {
+            "do_sample": false,
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "num_beams": 1,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.1,
+            "seed": 20261230,
+            "temperature": 0.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "typical_p": 1.0
+          },
+          "finish_reason": "stop",
+          "generated_text": "The capital of Kenya is Nairobi.",
+          "generated_token_count": 7,
+          "generated_token_ids": null,
+          "generated_token_texts": null,
+          "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_token_count": 37,
+          "raw_output": "The capital of Kenya is Nairobi.",
+          "timing": {
+            "generation_seconds": 0.09111662999930559
+          }
+        }
+      },
+      "name": "repetition_control_configuration",
+      "passed": true
+    },
+    {
+      "detail": {
+        "decoding": {
+          "do_sample": false,
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "num_beams": 1,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "seed": 20261230,
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "typical_p": 1.0
+        },
+        "finish_reason": "stop",
+        "generated_text": "The capital of Kenya is Nairobi.",
+        "generated_token_count": 7,
+        "generated_token_ids": null,
+        "generated_token_texts": null,
+        "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+        "prompt_token_count": 37,
+        "raw_output": "The capital of Kenya is Nairobi.",
+        "timing": {
+          "generation_seconds": 0.08901861899903452
+        }
+      },
+      "name": "eos_termination",
+      "passed": true
+    },
+    {
+      "detail": {
+        "after": {
+          "decoding": {
+            "do_sample": false,
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "num_beams": 1,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "seed": 20261230,
+            "temperature": 0.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "typical_p": 1.0
+          },
+          "finish_reason": "stop",
+          "generated_text": "The capital of Kenya is Nairobi.",
+          "generated_token_count": 7,
+          "generated_token_ids": null,
+          "generated_token_texts": null,
+          "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_token_count": 37,
+          "raw_output": "The capital of Kenya is Nairobi.",
+          "timing": {
+            "generation_seconds": 0.271477086998857
+          }
+        },
+        "before": {
+          "decoding": {
+            "do_sample": false,
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "num_beams": 1,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "seed": 20261230,
+            "temperature": 0.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "typical_p": 1.0
+          },
+          "finish_reason": "stop",
+          "generated_text": "The capital of Kenya is Nairobi.",
+          "generated_token_count": 7,
+          "generated_token_ids": null,
+          "generated_token_texts": null,
+          "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_token_count": 37,
+          "raw_output": "The capital of Kenya is Nairobi.",
+          "timing": {
+            "generation_seconds": 0.08901861899903452
+          }
+        }
+      },
+      "name": "restart_reload",
+      "passed": true
+    },
+    {
+      "detail": {
+        "error": "context failure: 3031 prompt tokens plus 64 generation tokens exceeds 2048",
+        "rejected": true
+      },
+      "name": "context_limit_enforced",
+      "passed": true
+    },
+    {
+      "detail": {
+        "generated_token_ids_present": true,
+        "included": true,
+        "matches_direct_gguf": true,
+        "response": {
+          "decoding": {
+            "do_sample": false,
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "num_beams": 1,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "seed": 20261230,
+            "temperature": 0.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "typical_p": 1.0
+          },
+          "finish_reason": "stop",
+          "generated_text": "The capital of Kenya is Nairobi.",
+          "generated_token_count": 7,
+          "generated_token_ids": [
+            504,
+            3575,
+            282,
+            14792,
+            314,
+            44710,
+            30
+          ],
+          "generated_token_texts": null,
+          "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_token_count": 37,
+          "raw_output": "The capital of Kenya is Nairobi.",
+          "timing": {
+            "generation_seconds": 0.4884622820009099
+          }
+        }
+      },
+      "name": "native_gguf_loader_reload",
+      "passed": true
+    }
+  ],
+  "created_at": "2026-12-30T20:07:04.821784+00:00",
+  "duration_seconds": 21.187548879999667,
+  "hf_loader": {
+    "generated_token_ids_present": true,
+    "included": true,
+    "matches_direct_gguf": true,
+    "response": {
+      "decoding": {
+        "do_sample": false,
+        "frequency_penalty": 0.0,
+        "min_p": 0.0,
+        "num_beams": 1,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 20261230,
+        "temperature": 0.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "typical_p": 1.0
+      },
+      "finish_reason": "stop",
+      "generated_text": "The capital of Kenya is Nairobi.",
+      "generated_token_count": 7,
+      "generated_token_ids": [
+        504,
+        3575,
+        282,
+        14792,
+        314,
+        44710,
+        30
+      ],
+      "generated_token_texts": null,
+      "prompt_text": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nWhat is the capital of Kenya?<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_token_count": 37,
+      "raw_output": "The capital of Kenya is Nairobi.",
+      "timing": {
+        "generation_seconds": 0.4884622820009099
+      }
+    }
+  },
+  "memory": {
+    "peak_rss_bytes": 1433559040,
+    "rss_bytes": 1198522368
+  },
+  "model": {
+    "bytes": 98362432,
+    "path": "models/swr06/SmolLM2-135M-Instruct.Q4_1.gguf",
+    "sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53"
+  },
+  "overall_status": "completed_with_qualifications",
+  "production_ready": false,
+  "protocol_sha256": "6bfe904c8007e2d9d4bfb6d66912d5a7c8e252d13cec8646ce2501958abd9913",
+  "runtime": {
+    "llama_cpp_python": "0.3.38",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "torch": "2.5.1+cu124",
+    "transformers": "4.57.6"
+  },
+  "runtime_execution_verified": true,
+  "schema_version": "swr06-runtime-qualification-v1",
+  "thinking_mode": {
+    "reason": "The acquired SmolLM2 GGUF template has no thinking-mode control; both template kwargs were probed without claiming support.",
+    "supported": false
+  }
+}

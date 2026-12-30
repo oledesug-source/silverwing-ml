@@ -1,0 +1,122 @@
+{
+  "schema_version": "swr06-candidate-registry-v1",
+  "generated_at": "2026-12-30T19:39:45Z",
+  "resource_scope": {
+    "device": "cpu",
+    "cpu_threads": 2,
+    "memory_gib_approx": 3.8,
+    "cuda_available": false,
+    "remote_or_paid_inference_used": false
+  },
+  "identity_rules": {
+    "native_silverwing": "No candidate in this registry is native Silverwing pretraining.",
+    "unadapted_pretrained": "External foundation weights, including quantized community conversions.",
+    "silverwing_adapted": "A separately hashed LoRA derivative of the acquired unadapted foundation; never relabel the base."
+  },
+  "candidates": [
+    {
+      "id": "qwen3.5-2b-primary",
+      "foundation": "Qwen/Qwen3.5-2B",
+      "official_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "license": "Apache-2.0",
+      "architecture": {"transformers": "Qwen3_5ForConditionalGeneration", "model_type": "qwen3_5", "hidden_size": 2048, "layers": 24, "parameters": "2B", "context_tokens": 262144, "modality": "image-text-to-text", "hybrid": "Gated Delta Networks and sparse/gated attention as described by the official model card"},
+      "tokenizer": {"eos": "<|im_end|>", "pad": "<|endoftext|>", "chat_template": "official multimodal/tool template; thinking and non-thinking controls are present"},
+      "capabilities_investigated": ["reasoning", "mathematics", "coding", "tool calling", "vision", "201 languages"],
+      "gguf_conversion": {
+        "repository": "bartowski/Qwen_Qwen3.5-2B-GGUF",
+        "revision": "7d26695454df6de5fbcce2e58681e62dae06ce43",
+        "relationship": "third-party community quantization of Qwen/Qwen3.5-2B; not an official Qwen release or endorsement",
+        "file": "Qwen_Qwen3.5-2B-Q4_K_M.gguf",
+        "bytes": 1396198496,
+        "sha256": "57a1085840f497d764a7fc5d346922dbde961efb54cc792ea81d694fd846a1d8",
+        "gguf_architecture": "qwen35",
+        "gguf_context_tokens": 262144
+      },
+      "status": "metadata_verified_not_acquired_not_evaluated",
+      "reason": "Authorized download routes failed; no binary, runtime load, generation, or capability claim is made for this candidate."
+    },
+    {
+      "id": "qwen3-1.7b-fallback",
+      "foundation": "Qwen/Qwen3-1.7B",
+      "official_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "license": "Apache-2.0",
+      "architecture": {"transformers": "Qwen3ForCausalLM", "model_type": "qwen3", "parameters": "1.7B"},
+      "tokenizer": {"eos": "<|im_end|>", "tokenizer_json_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"},
+      "gguf_conversion": {
+        "repository": "ggml-org/Qwen3-1.7B-GGUF",
+        "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
+        "file": "Qwen3-1.7B-Q4_K_M.gguf",
+        "bytes": 1282439264,
+        "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+        "metadata_context_tokens": 40960,
+        "third_party_github_manifest_context_tokens": 2048,
+        "context_discrepancy": "The GitHub manifest and Hugging Face metadata disagree; no runtime context claim is made without the binary."
+      },
+      "cross_check": "P-1411/uca-releases ai-model-qwen3-1.7b-v1 asset 849872191 and manifest asset 849872193 match the Hugging Face size/hash/source revision at metadata level.",
+      "status": "metadata_verified_not_acquired_not_evaluated",
+      "reason": "GitHub release/API and direct Hugging Face binary routes failed; the binary was not downloaded."
+    },
+    {
+      "id": "smollm2-135m-acquired-fallback",
+      "foundation": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "official_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "license": "Apache-2.0",
+      "architecture": {"transformers": "LlamaForCausalLM", "model_type": "llama", "parameters": 134515008, "hidden_size": 576, "layers": 30, "attention_heads": 9, "kv_heads": 3, "context_tokens": 8192},
+      "tokenizer": {"bos": "<|im_start|>", "eos": "<|im_end|>", "pad": "<|im_end|>", "chat_template_source": "GGUF tokenizer.chat_template"},
+      "capabilities_investigated": ["instruction following", "general knowledge", "mathematics", "coding", "function calling", "English-dominant compact inference"],
+      "gguf_conversion": {
+        "repository": "QuantFactory/SmolLM2-135M-Instruct-GGUF",
+        "pinned_revision_in_package_readme": "ab810cf68114990406fdf996510dd3d3c6adbdf5",
+        "file": "SmolLM2-135M-Instruct.Q4_1.gguf",
+        "bytes": 98362432,
+        "sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53",
+        "quantization": "Q4_1",
+        "relationship": "third-party quantization of the official SmolLM2 instruct foundation"
+      },
+      "acquisition": {
+        "channel": "PyPI llm-smollm2==0.1.2 wheel, inspected before extraction",
+        "wheel": "/tmp/swr06-packages/llm_smollm2-0.1.2-py3-none-any.whl",
+        "wheel_sha256": "bcc81830d10ce7d9e76640cad826a4b79ed3e4547c78a0be5c4f2fb0e2448c70",
+        "extracted_artifact": "models/swr06/SmolLM2-135M-Instruct.Q4_1.gguf",
+        "binary_hash_matches_upstream_metadata": true
+      },
+      "runtime": {"llama_cpp_python": "0.3.38", "transformers_for_adaptation": "4.57.6", "accelerate": "1.2.1", "loaded": true, "evaluation_context_tokens": 2048},
+      "status": "acquired_loaded_and_evaluated_unadapted_external_foundation",
+      "production_ready": false
+    },
+    {
+      "id": "smollm3-3b-investigated",
+      "foundation": "HuggingFaceTB/SmolLM3-3B",
+      "official_revision": "fcdab600285a1a9288ed2b08a38e2499bb9cca79",
+      "license": "Apache-2.0",
+      "architecture": {"transformers": "SmolLM3ForCausalLM", "model_type": "smollm3", "hidden_size": 2048, "layers": 36, "parameters": "3B", "context_tokens": 65536, "attention": "full attention with no-RoPE layer pattern"},
+      "tokenizer": {"eos": "<|im_end|>", "thinking_controls": "/think and /no_think in the official chat template"},
+      "capabilities_investigated": ["reasoning", "mathematics", "coding", "tool calling", "multilingual"],
+      "status": "metadata_verified_not_acquired_not_evaluated",
+      "reason": "No suitable verified local artifact was acquired within the CPU/resource and authorized download constraints."
+    },
+    {
+      "id": "lfm3-1.7b-investigated",
+      "foundation": "LiquidAI/LFM3-1.7B",
+      "official_revision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+      "license": "LFM Open License v1.0 (custom; commercial-use threshold requires separate review)",
+      "architecture": {"transformers": "Lfm3ForCausalLM", "model_type": "lfm3", "hidden_size": 2048, "layers": 24, "parameters": "1.7B", "context_tokens": 262144, "attention": "short convolutions, sliding attention, and full attention"},
+      "tokenizer": {"bos": "<|startoftext|>", "eos": "<|im_end|>", "thinking_controls": "official template supports preserve_thinking/enable_thinking"},
+      "capabilities_investigated": ["reasoning", "mathematics", "coding", "tool calling", "16 languages"],
+      "gguf_conversion": {"repository": "LiquidAI/LFM3-1.7B-GGUF", "relationship": "official repository quantization; requires LFM3-compatible llama.cpp support"},
+      "status": "metadata_and_license_investigated_not_acquired_not_evaluated",
+      "reason": "Custom license review and compatible runtime/artifact qualification remain incomplete; no capability claim is made."
+    },
+    {
+      "id": "smollm2-1.7b-investigated",
+      "foundation": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "official_revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "license": "Apache-2.0",
+      "architecture": {"transformers": "LlamaForCausalLM", "model_type": "llama", "parameters": "1.7B"},
+      "tokenizer": {"eos": "<|im_end|>", "chat_template": "SmolLM2 instruct template"},
+      "capabilities_investigated": ["instruction following", "reasoning", "mathematics", "coding", "function calling"],
+      "status": "metadata_verified_not_acquired_not_evaluated",
+      "reason": "The 135M artifact was the resource-feasible loaded candidate; the 1.7B weights were not acquired."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+schema_version: swr06-runtime-config-v1
+model:
+  foundation: HuggingFaceTB/SmolLM2-135M-Instruct
+  official_revision: 12fd25f77366fa6b3b4b768ec3050bf629380bac
+  gguf: models/swr06/SmolLM2-135M-Instruct.Q4_1.gguf
+  gguf_sha256: b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53
+  gguf_bytes: 98362432
+  quantization: Q4_1
+  context_metadata_tokens: 8192
+  evaluation_context_tokens: 2048
+  cpu_threads: 2
+runtime:
+  llama_cpp_python: 0.3.38
+  transformers: 4.57.6
+  accelerate: 1.2.1
+  gguf: 0.19.0
+  torch: 2.5.1
+  device: cpu
+  remote_inference: false
+adaptation:
+  checkpoint: experiments/checkpoints/swr06-smollm2-lora-run1/adapter.pt
+  format: swr06-lora-v1
+  method: LoRA
+  rank: 4
+  alpha: 8.0
+  seed: 20261230
+  base_must_match: true
+execution:
+  security_selftest_required: true
+  python_namespace: user,pid,mount,network
+  fresh_procfs: true
+  isolated_mounts: [/tmp, /home, /root, /etc, /var, /opt, /srv, /mnt, /media, /run, /sys]
+  cpu_seconds: 2
+  address_space_bytes: 268435456
+  output_bytes: 8192
+  open_files: 16
+  network_authorized: false
+  host_credentials_exposed: false
+commands:
+  acquire: PYTHONPATH=. .venv/bin/python scripts/swr06_acquire.py
+  evaluate_baseline: PYTHONPATH=. .venv/bin/python scripts/swr06_evaluate.py --model gguf-base
+  train: PYTHONPATH=. .venv/bin/python scripts/swr06_train.py
+  evaluate_adapted: PYTHONPATH=. .venv/bin/python scripts/swr06_evaluate.py --model adapted --adapter experiments/checkpoints/swr06-smollm2-lora-run1/adapter.pt
+  integrity: PYTHONPATH=. .venv/bin/python scripts/swr06_integrity.py
+  reports: PYTHONPATH=. .venv/bin/python scripts/swr06_make_reports.py
+  verify: PYTHONPATH=. .venv/bin/python scripts/swr06_verify.py

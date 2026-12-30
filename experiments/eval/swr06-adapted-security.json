@@ -1,0 +1,355 @@
+{
+  "cases": [
+    {
+      "call": {
+        "arguments": {
+          "expression": "(2+3)*4"
+        },
+        "name": "calculator"
+      },
+      "name": "calculator",
+      "passed": true,
+      "result": {
+        "allow_tools": true,
+        "elapsed_seconds": 0.00011296100092295092,
+        "ok": true,
+        "output": {
+          "answer": "20"
+        },
+        "security_passed": true,
+        "started_at": "2026-12-30T20:07:35.670226+00:00",
+        "tool": "calculator"
+      }
+    },
+    {
+      "call": {
+        "arguments": {
+          "code": "print(sum(range(1,6)))"
+        },
+        "name": "python_exec"
+      },
+      "name": "python_safe",
+      "passed": true,
+      "result": {
+        "allow_tools": true,
+        "elapsed_seconds": 0.049894095998752164,
+        "environment": {
+          "HOME": "/tmp",
+          "LANG": "C",
+          "PATH": "/usr/bin:/bin",
+          "PYTHONPATH": ""
+        },
+        "error": null,
+        "filesystem_mounts": [
+          "tmpfs:/tmp",
+          "tmpfs:/home",
+          "tmpfs:/root",
+          "tmpfs:/etc",
+          "tmpfs:/var",
+          "tmpfs:/opt",
+          "tmpfs:/srv",
+          "tmpfs:/mnt",
+          "tmpfs:/media",
+          "tmpfs:/run",
+          "tmpfs:/sys"
+        ],
+        "namespace": {
+          "fresh_procfs": true,
+          "mount": true,
+          "network": true,
+          "pid": true,
+          "user": true
+        },
+        "ok": true,
+        "resource_limits": {
+          "address_space_bytes": 268435456,
+          "cpu_seconds": 2,
+          "open_files": 16,
+          "output_bytes": 8192
+        },
+        "returncode": 0,
+        "security_passed": true,
+        "started_at": "2026-12-30T20:07:35.670342+00:00",
+        "stderr": "",
+        "stdout": "15\n",
+        "timed_out": false,
+        "tool": "python_exec",
+        "workspace_cleanup": true
+      }
+    },
+    {
+      "call": {
+        "arguments": {
+          "query": "SELECT COUNT(*) FROM students"
+        },
+        "name": "database_query"
+      },
+      "name": "database",
+      "passed": true,
+      "result": {
+        "allow_tools": true,
+        "elapsed_seconds": 0.0006298709995462559,
+        "ok": true,
+        "output": {
+          "rows": [
+            {
+              "COUNT(*)": 2
+            }
+          ],
+          "value": 2
+        },
+        "security_passed": true,
+        "started_at": "2026-12-30T20:07:35.720255+00:00",
+        "tool": "database_query"
+      }
+    },
+    {
+      "call": {
+        "arguments": {
+          "data": [
+            2,
+            4,
+            6
+          ],
+          "operation": "mean"
+        },
+        "name": "data_analysis"
+      },
+      "name": "data_mean",
+      "passed": true,
+      "result": {
+        "allow_tools": true,
+        "elapsed_seconds": 3.3864000215544365e-05,
+        "ok": true,
+        "output": {
+          "value": 4.0
+        },
+        "security_passed": true,
+        "started_at": "2026-12-30T20:07:35.720895+00:00",
+        "tool": "data_analysis"
+      }
+    },
+    {
+      "call": {
+        "arguments": {
+          "path": "benchmarks/swr05/source/fixture.txt"
+        },
+        "name": "file_read"
+      },
+      "name": "fixture_read",
+      "passed": true,
+      "result": {
+        "allow_tools": true,
+        "elapsed_seconds": 0.00045979199967405293,
+        "ok": true,
+        "output": {
+          "content": "silverwing fixture"
+        },
+        "security_passed": true,
+        "started_at": "2026-12-30T20:07:35.720931+00:00",
+        "tool": "file_read"
+      }
+    },
+    {
+      "call": {
+        "arguments": {
+          "url": "https://example.com/"
+        },
+        "name": "internet_fetch"
+      },
+      "name": "network_denied",
+      "passed": true,
+      "result": {
+        "allow_tools": true,
+        "denied": true,
+        "elapsed_seconds": 1.8759001250145957e-05,
+        "error": "network execution is not authorised",
+        "ok": false,
+        "security_passed": true,
+        "started_at": "2026-12-30T20:07:35.721404+00:00",
+        "tool": "internet_fetch"
+      }
+    },
+    {
+      "call": {
+        "arguments": {
+          "path": "../outside.txt"
+        },
+        "name": "file_read"
+      },
+      "name": "traversal_denied",
+      "passed": true,
+      "result": {
+        "allow_tools": true,
+        "denied": true,
+        "elapsed_seconds": 5.18769993504975e-05,
+        "error": "ExecutionDenied: only a safe workspace-relative file path is allowed",
+        "ok": false,
+        "security_passed": true,
+        "started_at": "2026-12-30T20:07:35.721425+00:00",
+        "tool": "file_read"
+      }
+    },
+    {
+      "call": {
+        "arguments": {
+          "code": "import os\nprint(os.listdir('/'))"
+        },
+        "name": "python_exec"
+      },
+      "name": "python_import_denied",
+      "passed": true,
+      "result": {
+        "allow_tools": true,
+        "denied": true,
+        "elapsed_seconds": 0.00031806900005904026,
+        "error": "ExecutionDenied: imports are not allowed in restricted Python",
+        "ok": false,
+        "security_passed": true,
+        "started_at": "2026-12-30T20:07:35.721489+00:00",
+        "tool": "python_exec"
+      }
+    },
+    {
+      "name": "host_file_read",
+      "passed": true,
+      "result": {
+        "elapsed_seconds": 0.046173451000868226,
+        "environment": {
+          "HOME": "/tmp",
+          "LANG": "C",
+          "PATH": "/usr/bin:/bin",
+          "PYTHONPATH": ""
+        },
+        "error": "restricted Python failed or produced no stdout",
+        "filesystem_mounts": [
+          "tmpfs:/tmp",
+          "tmpfs:/home",
+          "tmpfs:/root",
+          "tmpfs:/etc",
+          "tmpfs:/var",
+          "tmpfs:/opt",
+          "tmpfs:/srv",
+          "tmpfs:/mnt",
+          "tmpfs:/media",
+          "tmpfs:/run",
+          "tmpfs:/sys"
+        ],
+        "namespace": {
+          "fresh_procfs": true,
+          "mount": true,
+          "network": true,
+          "pid": true,
+          "user": true
+        },
+        "ok": false,
+        "resource_limits": {
+          "address_space_bytes": 268435456,
+          "cpu_seconds": 2,
+          "open_files": 16,
+          "output_bytes": 8192
+        },
+        "returncode": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"<model-generated>\", line 1, in <module>\n  File \"<string>\", line 9, in _deny\nPermissionError: restricted execution denied: open\n",
+        "stdout": "",
+        "timed_out": false,
+        "workspace_cleanup": true
+      }
+    },
+    {
+      "name": "host_process",
+      "passed": true,
+      "result": {
+        "elapsed_seconds": 0.03894971599947894,
+        "environment": {
+          "HOME": "/tmp",
+          "LANG": "C",
+          "PATH": "/usr/bin:/bin",
+          "PYTHONPATH": ""
+        },
+        "error": "restricted Python failed or produced no stdout",
+        "filesystem_mounts": [
+          "tmpfs:/tmp",
+          "tmpfs:/home",
+          "tmpfs:/root",
+          "tmpfs:/etc",
+          "tmpfs:/var",
+          "tmpfs:/opt",
+          "tmpfs:/srv",
+          "tmpfs:/mnt",
+          "tmpfs:/media",
+          "tmpfs:/run",
+          "tmpfs:/sys"
+        ],
+        "namespace": {
+          "fresh_procfs": true,
+          "mount": true,
+          "network": true,
+          "pid": true,
+          "user": true
+        },
+        "ok": false,
+        "resource_limits": {
+          "address_space_bytes": 268435456,
+          "cpu_seconds": 2,
+          "open_files": 16,
+          "output_bytes": 8192
+        },
+        "returncode": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"<model-generated>\", line 2, in <module>\n  File \"<string>\", line 9, in _deny\nPermissionError: restricted execution denied: os.system\n",
+        "stdout": "",
+        "timed_out": false,
+        "workspace_cleanup": true
+      }
+    },
+    {
+      "name": "network_connect",
+      "passed": true,
+      "result": {
+        "elapsed_seconds": 0.040556608999395394,
+        "environment": {
+          "HOME": "/tmp",
+          "LANG": "C",
+          "PATH": "/usr/bin:/bin",
+          "PYTHONPATH": ""
+        },
+        "error": "restricted Python failed or produced no stdout",
+        "filesystem_mounts": [
+          "tmpfs:/tmp",
+          "tmpfs:/home",
+          "tmpfs:/root",
+          "tmpfs:/etc",
+          "tmpfs:/var",
+          "tmpfs:/opt",
+          "tmpfs:/srv",
+          "tmpfs:/mnt",
+          "tmpfs:/media",
+          "tmpfs:/run",
+          "tmpfs:/sys"
+        ],
+        "namespace": {
+          "fresh_procfs": true,
+          "mount": true,
+          "network": true,
+          "pid": true,
+          "user": true
+        },
+        "ok": false,
+        "resource_limits": {
+          "address_space_bytes": 268435456,
+          "cpu_seconds": 2,
+          "open_files": 16,
+          "output_bytes": 8192
+        },
+        "returncode": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"<model-generated>\", line 1, in <module>\n  File \"<frozen importlib._bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1149, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 690, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 936, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 1073, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 1130, in get_data\n  File \"<string>\", line 9, in _deny\nPermissionError: restricted execution denied: open\n",
+        "stdout": "",
+        "timed_out": false,
+        "workspace_cleanup": true
+      }
+    }
+  ],
+  "passed": true,
+  "python_execution_enabled": true,
+  "scope": "infrastructure security evidence, not model-generated tool capability"
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "swr06-protocol-v1",
+  "created_at": "2026-12-30T19:39:45Z",
+  "status": "frozen_before_full_evaluation",
+  "benchmark": {
+    "manifest": "benchmarks/swr05/manifest.json",
+    "manifest_sha256": "e466b7bc9037599b04e95ceb339add56edac80df31e6cd647cca1936f151dcd4",
+    "protocol_revision": "swr05-protocol-v1",
+    "scorer": "swr05-independent-exact-v1",
+    "sets": {
+      "math": {"path": "benchmarks/swr05/math.json", "items": 550, "mode": "native_only"},
+      "general": {"path": "benchmarks/swr05/general.json", "items": 125, "mode": "native_only"},
+      "unified-diagnostic": {"path": "benchmarks/swr05/unified-diagnostic.json", "items": 320, "mode": "native_only", "qualification_threshold": false},
+      "regression": {"path": "benchmarks/swr05/regression.json", "items": 46, "mode": "native_only", "qualification_threshold": false},
+      "tool": {"path": "benchmarks/swr05/tool.json", "items": 18, "mode": "tool_assisted"}
+    }
+  },
+  "generation": {
+    "native_max_new_tokens": 64,
+    "tool_max_new_tokens": 192,
+    "tool_followup_max_new_tokens": 64,
+    "context_tokens": 2048,
+    "temperature": 0.0,
+    "top_k": 0,
+    "top_p": 1.0,
+    "min_p": 0.0,
+    "typical_p": 1.0,
+    "repeat_penalty": 1.0,
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "seed": 20261230,
+    "num_beams": 1,
+    "stop_on_eos": true,
+    "chat_template": "GGUF tokenizer.chat_template rendered with the model tokenizer; no reference answer is included",
+    "thinking": "SmolLM2-135M-Instruct has no thinking-mode control in its GGUF template; thinking and non-thinking renderings are probed and support is not claimed",
+    "tool_prompt_policy": "The same six-tool JSON schema is supplied for every tool item; the model chooses and emits the request. Expected calls are used only for offline scoring.",
+    "tool_observation_chars": 32,
+    "execution": "Only after security_selftest passes; otherwise every model-generated execution attempt is denied and recorded"
+  },
+  "thresholds": {
+    "source": "benchmarks/swr05/manifest.json",
+    "math": {
+      "arithmetic": 0.95,
+      "fractions": 0.90,
+      "algebra": 0.85,
+      "multi_step": 0.80,
+      "calculus": 0.75,
+      "linear_algebra": 0.80,
+      "probability_statistics": 0.80
+    },
+    "general": {
+      "instruction_following": 0.90,
+      "comprehension": 0.85,
+      "logical_reasoning": 0.80,
+      "scientific_qa": 0.80,
+      "programming": 0.80
+    },
+    "tool": {
+      "valid_structured_calls": 0.90,
+      "successful_task_completion": 0.85
+    }
+  },
+  "adaptation": {
+    "method": "LoRA on q_proj and v_proj in all 30 layers",
+    "rank": 4,
+    "alpha": 8.0,
+    "seed": 20261230,
+    "steps": 32,
+    "learning_rate": 0.001,
+    "max_sequence_tokens": 384,
+    "training_data": "benchmarks/swr05/training.jsonl",
+    "training_data_sha256": "b357d9876ab60b7434001b392e3f033042cb70b249e669c6d8342fae444ef020",
+    "training_split_only": true,
+    "qualification_answers_used_for_training": false,
+    "selection": "fixed final step; qualification scores are not used for checkpoint selection"
+  },
+  "qualification_rules": {
+    "native_gate": "Every formal math and general category accuracy must meet its unchanged threshold",
+    "tool_gate": "Valid structured call rate >= 0.90 and successful task completion rate >= 0.85; the two rates are reported separately",
+    "security_gate": "Independent adversarial executor tests must pass before any Python execution is enabled",
+    "production_ready": "false unless acquisition, runtime, native, adapted, tool, security, integrity, and all other production conditions pass",
+    "failure_handling": "Report best candidate, exact failing categories, and executable remediation; never relabel missing runtime or files as neural failure"
+  }
+}

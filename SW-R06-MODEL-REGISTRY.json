@@ -1,0 +1,534 @@
+{
+  "external_candidates": [
+    {
+      "architecture": {
+        "context_tokens": 262144,
+        "hidden_size": 2048,
+        "hybrid": "Gated Delta Networks and sparse/gated attention as described by the official model card",
+        "layers": 24,
+        "modality": "image-text-to-text",
+        "model_type": "qwen3_5",
+        "parameters": "2B",
+        "transformers": "Qwen3_5ForConditionalGeneration"
+      },
+      "capabilities_investigated": [
+        "reasoning",
+        "mathematics",
+        "coding",
+        "tool calling",
+        "vision",
+        "201 languages"
+      ],
+      "foundation": "Qwen/Qwen3.5-2B",
+      "gguf_conversion": {
+        "bytes": 1396198496,
+        "file": "Qwen_Qwen3.5-2B-Q4_K_M.gguf",
+        "gguf_architecture": "qwen35",
+        "gguf_context_tokens": 262144,
+        "relationship": "third-party community quantization of Qwen/Qwen3.5-2B; not an official Qwen release or endorsement",
+        "repository": "bartowski/Qwen_Qwen3.5-2B-GGUF",
+        "revision": "7d26695454df6de5fbcce2e58681e62dae06ce43",
+        "sha256": "57a1085840f497d764a7fc5d346922dbde961efb54cc792ea81d694fd846a1d8"
+      },
+      "id": "qwen3.5-2b-primary",
+      "license": "Apache-2.0",
+      "official_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "reason": "Authorized download routes failed; no binary, runtime load, generation, or capability claim is made for this candidate.",
+      "status": "metadata_verified_not_acquired_not_evaluated",
+      "tokenizer": {
+        "chat_template": "official multimodal/tool template; thinking and non-thinking controls are present",
+        "eos": "<|im_end|>",
+        "pad": "<|endoftext|>"
+      }
+    },
+    {
+      "architecture": {
+        "model_type": "qwen3",
+        "parameters": "1.7B",
+        "transformers": "Qwen3ForCausalLM"
+      },
+      "cross_check": "P-1411/uca-releases ai-model-qwen3-1.7b-v1 asset 849872191 and manifest asset 849872193 match the Hugging Face size/hash/source revision at metadata level.",
+      "foundation": "Qwen/Qwen3-1.7B",
+      "gguf_conversion": {
+        "bytes": 1282439264,
+        "context_discrepancy": "The GitHub manifest and Hugging Face metadata disagree; no runtime context claim is made without the binary.",
+        "file": "Qwen3-1.7B-Q4_K_M.gguf",
+        "metadata_context_tokens": 40960,
+        "repository": "ggml-org/Qwen3-1.7B-GGUF",
+        "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
+        "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+        "third_party_github_manifest_context_tokens": 2048
+      },
+      "id": "qwen3-1.7b-fallback",
+      "license": "Apache-2.0",
+      "official_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "reason": "GitHub release/API and direct Hugging Face binary routes failed; the binary was not downloaded.",
+      "status": "metadata_verified_not_acquired_not_evaluated",
+      "tokenizer": {
+        "eos": "<|im_end|>",
+        "tokenizer_json_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      }
+    },
+    {
+      "acquisition": {
+        "binary_hash_matches_upstream_metadata": true,
+        "channel": "PyPI llm-smollm2==0.1.2 wheel, inspected before extraction",
+        "extracted_artifact": "models/swr06/SmolLM2-135M-Instruct.Q4_1.gguf",
+        "wheel": "/tmp/swr06-packages/llm_smollm2-0.1.2-py3-none-any.whl",
+        "wheel_sha256": "bcc81830d10ce7d9e76640cad826a4b79ed3e4547c78a0be5c4f2fb0e2448c70"
+      },
+      "architecture": {
+        "attention_heads": 9,
+        "context_tokens": 8192,
+        "hidden_size": 576,
+        "kv_heads": 3,
+        "layers": 30,
+        "model_type": "llama",
+        "parameters": 134515008,
+        "transformers": "LlamaForCausalLM"
+      },
+      "capabilities_investigated": [
+        "instruction following",
+        "general knowledge",
+        "mathematics",
+        "coding",
+        "function calling",
+        "English-dominant compact inference"
+      ],
+      "foundation": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "gguf_conversion": {
+        "bytes": 98362432,
+        "file": "SmolLM2-135M-Instruct.Q4_1.gguf",
+        "pinned_revision_in_package_readme": "ab810cf68114990406fdf996510dd3d3c6adbdf5",
+        "quantization": "Q4_1",
+        "relationship": "third-party quantization of the official SmolLM2 instruct foundation",
+        "repository": "QuantFactory/SmolLM2-135M-Instruct-GGUF",
+        "sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53"
+      },
+      "id": "smollm2-135m-acquired-fallback",
+      "license": "Apache-2.0",
+      "official_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "production_ready": false,
+      "runtime": {
+        "accelerate": "1.2.1",
+        "evaluation_context_tokens": 2048,
+        "llama_cpp_python": "0.3.38",
+        "loaded": true,
+        "transformers_for_adaptation": "4.57.6"
+      },
+      "status": "acquired_loaded_and_evaluated_unadapted_external_foundation",
+      "tokenizer": {
+        "bos": "<|im_start|>",
+        "chat_template_source": "GGUF tokenizer.chat_template",
+        "eos": "<|im_end|>",
+        "pad": "<|im_end|>"
+      }
+    },
+    {
+      "architecture": {
+        "attention": "full attention with no-RoPE layer pattern",
+        "context_tokens": 65536,
+        "hidden_size": 2048,
+        "layers": 36,
+        "model_type": "smollm3",
+        "parameters": "3B",
+        "transformers": "SmolLM3ForCausalLM"
+      },
+      "capabilities_investigated": [
+        "reasoning",
+        "mathematics",
+        "coding",
+        "tool calling",
+        "multilingual"
+      ],
+      "foundation": "HuggingFaceTB/SmolLM3-3B",
+      "id": "smollm3-3b-investigated",
+      "license": "Apache-2.0",
+      "official_revision": "fcdab600285a1a9288ed2b08a38e2499bb9cca79",
+      "reason": "No suitable verified local artifact was acquired within the CPU/resource and authorized download constraints.",
+      "status": "metadata_verified_not_acquired_not_evaluated",
+      "tokenizer": {
+        "eos": "<|im_end|>",
+        "thinking_controls": "/think and /no_think in the official chat template"
+      }
+    },
+    {
+      "architecture": {
+        "attention": "short convolutions, sliding attention, and full attention",
+        "context_tokens": 262144,
+        "hidden_size": 2048,
+        "layers": 24,
+        "model_type": "lfm3",
+        "parameters": "1.7B",
+        "transformers": "Lfm3ForCausalLM"
+      },
+      "capabilities_investigated": [
+        "reasoning",
+        "mathematics",
+        "coding",
+        "tool calling",
+        "16 languages"
+      ],
+      "foundation": "LiquidAI/LFM3-1.7B",
+      "gguf_conversion": {
+        "relationship": "official repository quantization; requires LFM3-compatible llama.cpp support",
+        "repository": "LiquidAI/LFM3-1.7B-GGUF"
+      },
+      "id": "lfm3-1.7b-investigated",
+      "license": "LFM Open License v1.0 (custom; commercial-use threshold requires separate review)",
+      "official_revision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+      "reason": "Custom license review and compatible runtime/artifact qualification remain incomplete; no capability claim is made.",
+      "status": "metadata_and_license_investigated_not_acquired_not_evaluated",
+      "tokenizer": {
+        "bos": "<|startoftext|>",
+        "eos": "<|im_end|>",
+        "thinking_controls": "official template supports preserve_thinking/enable_thinking"
+      }
+    },
+    {
+      "architecture": {
+        "model_type": "llama",
+        "parameters": "1.7B",
+        "transformers": "LlamaForCausalLM"
+      },
+      "capabilities_investigated": [
+        "instruction following",
+        "reasoning",
+        "mathematics",
+        "coding",
+        "function calling"
+      ],
+      "foundation": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "id": "smollm2-1.7b-investigated",
+      "license": "Apache-2.0",
+      "official_revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "reason": "The 135M artifact was the resource-feasible loaded candidate; the 1.7B weights were not acquired.",
+      "status": "metadata_verified_not_acquired_not_evaluated",
+      "tokenizer": {
+        "chat_template": "SmolLM2 instruct template",
+        "eos": "<|im_end|>"
+      }
+    }
+  ],
+  "generated_at": "2026-12-30T20:39:51.421860+00:00",
+  "models": {
+    "native-silverwing-swr05-run1": {
+      "checkpoint": "experiments/checkpoints/swr05-compact-sft-run1/final.pt",
+      "class": "native_silverwing",
+      "production_ready": false,
+      "sha256": "f764929b87c196f3ae085c112f551cffbbbb3773849b57d3ea2c34d6e9d187f0",
+      "status": "preserved_failed_capability"
+    },
+    "native-silverwing-swr05-run2": {
+      "checkpoint": "experiments/checkpoints/swr05-compact-sft-run2/final.pt",
+      "class": "native_silverwing",
+      "production_ready": false,
+      "sha256": "85ef4d668ed5c32d119a68f662ebab24eee0ecd4efa44431296e5ffae9e647cb",
+      "status": "preserved_failed_capability"
+    },
+    "silverwing-adapted-smollm2-lora-run1": {
+      "adapter": {
+        "bytes": 963522,
+        "path": "/home/user/silverwing-ml/experiments/checkpoints/swr06-smollm2-lora-run1/adapter.pt",
+        "sha256": "df1ff49428b24bc74c15d715b132d5afa05e33f02edb43cf207efe076dff677f"
+      },
+      "base_sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53",
+      "capability": {
+        "failures": [
+          {
+            "actual": 0.0,
+            "category": "arithmetic",
+            "correct": 0,
+            "n": 100,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.95
+          },
+          {
+            "actual": 0.0,
+            "category": "fractions",
+            "correct": 0,
+            "n": 100,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.9
+          },
+          {
+            "actual": 0.0,
+            "category": "algebra",
+            "correct": 0,
+            "n": 100,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.85
+          },
+          {
+            "actual": 0.0,
+            "category": "multi_step",
+            "correct": 0,
+            "n": 100,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.8
+          },
+          {
+            "actual": 0.0,
+            "category": "calculus",
+            "correct": 0,
+            "n": 50,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.75
+          },
+          {
+            "actual": 0.0,
+            "category": "linear_algebra",
+            "correct": 0,
+            "n": 50,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.8
+          },
+          {
+            "actual": 0.0,
+            "category": "probability_statistics",
+            "correct": 0,
+            "n": 50,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.8
+          },
+          {
+            "actual": 0.4,
+            "category": "instruction_following",
+            "correct": 10,
+            "n": 25,
+            "set": "general",
+            "status": "failed",
+            "threshold": 0.9
+          },
+          {
+            "actual": 0.0,
+            "category": "comprehension",
+            "correct": 0,
+            "n": 25,
+            "set": "general",
+            "status": "failed",
+            "threshold": 0.85
+          },
+          {
+            "actual": 0.4,
+            "category": "logical_reasoning",
+            "correct": 10,
+            "n": 25,
+            "set": "general",
+            "status": "failed",
+            "threshold": 0.8
+          },
+          {
+            "actual": 0.08,
+            "category": "scientific_qa",
+            "correct": 2,
+            "n": 25,
+            "set": "general",
+            "status": "failed",
+            "threshold": 0.8
+          },
+          {
+            "actual": 0.04,
+            "category": "programming",
+            "correct": 1,
+            "n": 25,
+            "set": "general",
+            "status": "failed",
+            "threshold": 0.8
+          },
+          {
+            "actual": 0.0,
+            "category": "valid_structured_calls",
+            "correct": 0,
+            "n": 18,
+            "set": "tool",
+            "status": "failed",
+            "threshold": 0.9
+          },
+          {
+            "actual": 0.0,
+            "category": "successful_task_completion",
+            "correct": 0,
+            "n": 18,
+            "set": "tool",
+            "status": "failed",
+            "threshold": 0.85
+          }
+        ],
+        "formal_categories_passed": 0,
+        "formal_categories_total": 12,
+        "mean_formal_accuracy": 0.07666666666666667,
+        "model": "adapted",
+        "native_capability_qualified": false,
+        "tool_capability_qualified": false,
+        "tool_completion_rate": 0.0
+      },
+      "class": "silverwing_adapted",
+      "production_ready": false,
+      "runtime": "transformers-native-gguf with LoRA",
+      "status": "adapted_evaluated",
+      "training_report": "experiments/eval/swr06-adapted-training-report.json"
+    },
+    "unadapted-smollm2-135m-q4_1": {
+      "artifact": "models/swr06/SmolLM2-135M-Instruct.Q4_1.gguf",
+      "capability": {
+        "failures": [
+          {
+            "actual": 0.0,
+            "category": "arithmetic",
+            "correct": 0,
+            "n": 100,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.95
+          },
+          {
+            "actual": 0.0,
+            "category": "fractions",
+            "correct": 0,
+            "n": 100,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.9
+          },
+          {
+            "actual": 0.0,
+            "category": "algebra",
+            "correct": 0,
+            "n": 100,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.85
+          },
+          {
+            "actual": 0.0,
+            "category": "multi_step",
+            "correct": 0,
+            "n": 100,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.8
+          },
+          {
+            "actual": 0.0,
+            "category": "calculus",
+            "correct": 0,
+            "n": 50,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.75
+          },
+          {
+            "actual": 0.0,
+            "category": "linear_algebra",
+            "correct": 0,
+            "n": 50,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.8
+          },
+          {
+            "actual": 0.0,
+            "category": "probability_statistics",
+            "correct": 0,
+            "n": 50,
+            "set": "math",
+            "status": "failed",
+            "threshold": 0.8
+          },
+          {
+            "actual": 0.12,
+            "category": "instruction_following",
+            "correct": 3,
+            "n": 25,
+            "set": "general",
+            "status": "failed",
+            "threshold": 0.9
+          },
+          {
+            "actual": 0.0,
+            "category": "comprehension",
+            "correct": 0,
+            "n": 25,
+            "set": "general",
+            "status": "failed",
+            "threshold": 0.85
+          },
+          {
+            "actual": 0.4,
+            "category": "logical_reasoning",
+            "correct": 10,
+            "n": 25,
+            "set": "general",
+            "status": "failed",
+            "threshold": 0.8
+          },
+          {
+            "actual": 0.0,
+            "category": "scientific_qa",
+            "correct": 0,
+            "n": 25,
+            "set": "general",
+            "status": "failed",
+            "threshold": 0.8
+          },
+          {
+            "actual": 0.0,
+            "category": "programming",
+            "correct": 0,
+            "n": 25,
+            "set": "general",
+            "status": "failed",
+            "threshold": 0.8
+          },
+          {
+            "actual": 0.0,
+            "category": "valid_structured_calls",
+            "correct": 0,
+            "n": 18,
+            "set": "tool",
+            "status": "failed",
+            "threshold": 0.9
+          },
+          {
+            "actual": 0.0,
+            "category": "successful_task_completion",
+            "correct": 0,
+            "n": 18,
+            "set": "tool",
+            "status": "failed",
+            "threshold": 0.85
+          }
+        ],
+        "formal_categories_passed": 0,
+        "formal_categories_total": 12,
+        "mean_formal_accuracy": 0.043333333333333335,
+        "model": "gguf-base",
+        "native_capability_qualified": false,
+        "tool_capability_qualified": false,
+        "tool_completion_rate": 0.0
+      },
+      "class": "unadapted_pretrained_foundation",
+      "foundation": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "production_ready": false,
+      "runtime": "llama-cpp-python direct GGUF",
+      "sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53",
+      "status": "loaded_executed_evaluated"
+    }
+  },
+  "previous_records_preserved": {
+    "overwrite": false,
+    "registry": "configs/swr05_registry.json",
+    "registry_sha256": "bc80c2bc37c02e031fa7c149b5635d8f93298cc1bc24441e84cc8f473643bb98"
+  },
+  "production_models": [],
+  "production_ready": false,
+  "schema_version": "swr06-model-registry-v1"
+}

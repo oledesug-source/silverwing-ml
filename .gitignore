@@ -71,3 +71,17 @@ experiments/tokenizer/
 # provenance (dataset_hash) is recorded in experiments/README.md.
 experiments/sft/
 *.zip
+
+# SW-R06 external foundation artifacts and adapted weights stay out of Git.
+# Small JSON/Markdown evidence remains trackable; raw binary weights do not.
+models/
+*.gguf
+*.safetensors
+experiments/checkpoints/swr06-*/
+
+# SW-R06 raw generations and independent evaluation evidence are small JSON/
+# JSONL artifacts and are intentionally retained for reproducibility.
+!experiments/eval/swr06-*.json
+!experiments/eval/swr06-*.jsonl
+!experiments/eval/swr06-*.log
+experiments/eval/swr06-smoke-*

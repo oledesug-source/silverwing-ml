@@ -1,0 +1,95 @@
+{
+  "schema_version": "swr05-benchmark-manifest-v1",
+  "protocol_revision": "swr05-protocol-v1",
+  "generated_by": "scripts/swr05_prepare.py",
+  "seed": 20261230,
+  "source_remote_commit": "890857c2890804c397dbad822af73eef728d7a91",
+  "math_counts": {
+    "arithmetic": 100,
+    "fractions": 100,
+    "algebra": 100,
+    "multi_step": 100,
+    "calculus": 50,
+    "linear_algebra": 50,
+    "probability_statistics": 50
+  },
+  "math_thresholds": {
+    "arithmetic": 0.95,
+    "fractions": 0.9,
+    "algebra": 0.85,
+    "multi_step": 0.8,
+    "calculus": 0.75,
+    "linear_algebra": 0.8,
+    "probability_statistics": 0.8
+  },
+  "general_counts": {
+    "instruction_following": 25,
+    "comprehension": 25,
+    "logical_reasoning": 25,
+    "scientific_qa": 25,
+    "programming": 25
+  },
+  "general_thresholds": {
+    "instruction_following": 0.9,
+    "comprehension": 0.85,
+    "logical_reasoning": 0.8,
+    "scientific_qa": 0.8,
+    "programming": 0.8
+  },
+  "tool_thresholds": {
+    "valid_structured_calls": 0.9,
+    "successful_task_completion": 0.85
+  },
+  "files": {
+    "benchmarks/swr05/contamination-audit.json": {
+      "sha256": "2556325728e41ee649c785beb5a02d496eb8b1175580843b0d302b3f34a001dd",
+      "bytes": 2114
+    },
+    "benchmarks/swr05/fixture.txt": {
+      "sha256": "0cac642035447271b937fafd843d697f6e9a16547e096ae2ed60da825cfff54b",
+      "bytes": 19
+    },
+    "benchmarks/swr05/general.json": {
+      "sha256": "e5e0cb67d94df00906070888bb89bae284760af2b468889bfcc98e1a6eff2d1d",
+      "bytes": 56098
+    },
+    "benchmarks/swr05/math.json": {
+      "sha256": "7b7aee77908ceee22412168921bc173ee311e2eda8b6c22e14fbe208f3c774fd",
+      "bytes": 302123
+    },
+    "benchmarks/swr05/regression.json": {
+      "sha256": "18af7182a23a41811a341024de47b44bf5247e527bafabb626eaf0332c5a2046",
+      "bytes": 27970
+    },
+    "benchmarks/swr05/source/fixture.txt": {
+      "sha256": "0cac642035447271b937fafd843d697f6e9a16547e096ae2ed60da825cfff54b",
+      "bytes": 19
+    },
+    "benchmarks/swr05/source/sft-v3-all.jsonl": {
+      "sha256": "cab6b4a8aa1ce0d38fb246b2d7489a6bedee8e9b88a40968e7bbdfab431b224e",
+      "bytes": 1770006
+    },
+    "benchmarks/swr05/source/unified-v2.jsonl": {
+      "sha256": "be6d8b9fe68d43e574df69f7797c1f90cc0229834a0717345471a8689ee865da",
+      "bytes": 58393
+    },
+    "benchmarks/swr05/tool.json": {
+      "sha256": "47414c2484fabb3f040a97654119995fc9df8760fbff97447d38513a1d247a82",
+      "bytes": 11700
+    },
+    "benchmarks/swr05/training.jsonl": {
+      "sha256": "b357d9876ab60b7434001b392e3f033042cb70b249e669c6d8342fae444ef020",
+      "bytes": 1068702
+    },
+    "benchmarks/swr05/unified-diagnostic.json": {
+      "sha256": "0fa1a27b02eb5256788a2a59ac7e50ae00034ba16ba3190136fa1cabf22b5940",
+      "bytes": 177715
+    }
+  },
+  "contamination_audit": "benchmarks/swr05/contamination-audit.json",
+  "notes": [
+    "Formal math references are generated and independently checked before freezing.",
+    "The remote unified set and preserved SW-R02-SW-R04 sets are diagnostic/regression evidence, not retroactively added to formal thresholds.",
+    "No model output was used to construct, filter, or score these sets."
+  ]
+}

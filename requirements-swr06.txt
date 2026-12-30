@@ -1,0 +1,12 @@
+# SW-R06 local CPU qualification environment (existing .venv is ignored).
+# Build tools are needed only when compiling llama-cpp-python from source.
+cmake==4.5.2
+ninja==1.13.2
+llama-cpp-python==0.3.38
+gguf==0.19.0
+transformers==4.57.6
+accelerate==1.2.1
+safetensors==0.8.0
+torch==2.5.1
+numpy==2.4.6
+jinja2==3.1.6

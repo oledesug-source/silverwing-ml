@@ -1,0 +1,1342 @@
+{
+  "schema_version": "swr05-evidence-registry-v1",
+  "release": {
+    "manifest": {
+      "path": "benchmarks/swr05/manifest.json",
+      "sha256": "e466b7bc9037599b04e95ceb339add56edac80df31e6cd647cca1936f151dcd4"
+    },
+    "protocol_revision": "swr05-protocol-v1",
+    "scorer": "swr05-independent-exact-v1",
+    "datasets": {
+      "math": {
+        "path": "benchmarks/swr05/math.json",
+        "sha256": "7b7aee77908ceee22412168921bc173ee311e2eda8b6c22e14fbe208f3c774fd",
+        "items": 550,
+        "native_only_items": 550,
+        "tool_assisted_items": 0
+      },
+      "general": {
+        "path": "benchmarks/swr05/general.json",
+        "sha256": "e5e0cb67d94df00906070888bb89bae284760af2b468889bfcc98e1a6eff2d1d",
+        "items": 125,
+        "native_only_items": 125,
+        "tool_assisted_items": 0
+      },
+      "tool": {
+        "path": "benchmarks/swr05/tool.json",
+        "sha256": "47414c2484fabb3f040a97654119995fc9df8760fbff97447d38513a1d247a82",
+        "items": 18,
+        "native_only_items": 0,
+        "tool_assisted_items": 18
+      },
+      "unified-diagnostic": {
+        "path": "benchmarks/swr05/unified-diagnostic.json",
+        "sha256": "0fa1a27b02eb5256788a2a59ac7e50ae00034ba16ba3190136fa1cabf22b5940",
+        "items": 320,
+        "native_only_items": 320,
+        "tool_assisted_items": 0
+      },
+      "regression": {
+        "path": "benchmarks/swr05/regression.json",
+        "sha256": "18af7182a23a41811a341024de47b44bf5247e527bafabb626eaf0332c5a2046",
+        "items": 49,
+        "native_only_items": 46,
+        "tool_assisted_items": 3
+      }
+    }
+  },
+  "training_dataset": {
+    "path": "benchmarks/swr05/training.jsonl",
+    "sha256": "b357d9876ab60b7434001b392e3f033042cb70b249e669c6d8342fae444ef020",
+    "records": 3916,
+    "train_records": 3551,
+    "validation_records": 365
+  },
+  "development": {
+    "models": {
+      "swr05-run1-final": {
+        "checkpoint_path": "experiments/checkpoints/swr05-compact-sft-run1/final.pt",
+        "checkpoint_sha256": "f764929b87c196f3ae085c112f551cffbbbb3773849b57d3ea2c34d6e9d187f0",
+        "model_config_path": "configs/swr05_model.yaml",
+        "tokenizer_dir": "experiments/tokenizer",
+        "dataset_hash": "b357d9876ab60b7434001b392e3f033042cb70b249e669c6d8342fae444ef020",
+        "run_id": "20261230T185528Z",
+        "evidence": {
+          "native_math": {
+            "path": "experiments/eval/swr05-run1-final-math-native.json",
+            "sha256": "de7fea4490e375a00e8dcf490334ece63c5dc392cd15de9f966e4819ca01c070",
+            "metrics": {
+              "n": 550,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 550,
+              "failed_items": 0,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": null,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": null,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.02316676203819952
+            }
+          },
+          "native_general": {
+            "path": "experiments/eval/swr05-run1-final-general-native.json",
+            "sha256": "ea20471eceddff206ea41f23e4e0ac4786ea1ccf7f17bb3f96663c3ba3ba3c8a",
+            "metrics": {
+              "n": 125,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 31,
+              "parse_rate": 0.248,
+              "unparsed": 94,
+              "failed_items": 0,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": null,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": null,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.03132328646397218
+            }
+          },
+          "native_unified_diagnostic": {
+            "path": "experiments/eval/swr05-run1-final-unified-native.json",
+            "sha256": "2fffb45e26052de02a385ca7cddd2e38ed74f0c6055aececbe9b2ac77a26f03f",
+            "metrics": {
+              "n": 320,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 320,
+              "failed_items": 0,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": null,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": null,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.041248154384408056
+            }
+          },
+          "native_regression": {
+            "path": "experiments/eval/swr05-run1-final-regression-native-v2.json",
+            "sha256": "9b451d94c3dee42c365cd681a7446c312774fc35bdf6aea04fd912bc88978247",
+            "metrics": {
+              "n": 46,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 24,
+              "parse_rate": 0.5217391304347826,
+              "unparsed": 22,
+              "failed_items": 0,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": null,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": null,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.02071579739138384
+            }
+          },
+          "tool_assisted": {
+            "path": "experiments/eval/swr05-run1-final-tool.json",
+            "sha256": "bf1fdf4c4f2079603590d45cabaecb16af8b7d2678a762df8ecfa237c425ba45",
+            "metrics": {
+              "n": 18,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 18,
+              "failed_items": 18,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": 0.0,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": 0.0,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.058571180888773396
+            }
+          },
+          "integrity": {
+            "path": "experiments/eval/swr05-run1-final-integrity.json",
+            "sha256": "527a02e69ac9abce1763a3cb679e7a0098afd1bc87724308144d9541e0d18ba9",
+            "integrity": {
+              "all_checks_passed": true,
+              "checks_passed": 9,
+              "checks_total": 9
+            }
+          },
+          "full_validation": {
+            "path": "experiments/eval/swr05-run1-final-full-validation.json",
+            "sha256": "7a13e1ef3c3480f4874d28f9fad9ca48e0391b9357e0e965f5ac5b92b2d30a80",
+            "evaluation": {
+              "loss": 3.3710650459938227,
+              "perplexity": 29.10951352462337,
+              "targets": 9862,
+              "blocks": 365
+            }
+          }
+        },
+        "environment": "development",
+        "native_capability_qualified": false,
+        "tool_capability_qualified": false,
+        "production_ready": false
+      },
+      "swr05-run2-final": {
+        "checkpoint_path": "experiments/checkpoints/swr05-compact-sft-run2/final.pt",
+        "checkpoint_sha256": "85ef4d668ed5c32d119a68f662ebab24eee0ecd4efa44431296e5ffae9e647cb",
+        "model_config_path": "configs/swr05_model.yaml",
+        "tokenizer_dir": "experiments/tokenizer",
+        "dataset_hash": "b357d9876ab60b7434001b392e3f033042cb70b249e669c6d8342fae444ef020",
+        "run_id": "20261230T190047Z",
+        "evidence": {
+          "native_math": {
+            "path": "experiments/eval/swr05-run2-final-math-native.json",
+            "sha256": "4c52d6d969b41a08a2f86b98177bf35b57f2ee2cc95272177714e747d9d1fdc6",
+            "metrics": {
+              "n": 550,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 550,
+              "failed_items": 0,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": null,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": null,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.023359138599963362
+            }
+          },
+          "native_general": {
+            "path": "experiments/eval/swr05-run2-final-general-native.json",
+            "sha256": "d5b4fe7cbef8b963a4778021ba2b8a593a30b186e7adc15f7bfb9cd704fd12ad",
+            "metrics": {
+              "n": 125,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 31,
+              "parse_rate": 0.248,
+              "unparsed": 94,
+              "failed_items": 0,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": null,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": null,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.026636975767964033
+            }
+          },
+          "native_unified_diagnostic": {
+            "path": "experiments/eval/swr05-run2-final-unified-diagnostic-native.json",
+            "sha256": "8185a5c89369fd277a597a66802b8afaf0e70dd06ae986eea65941641f26337e",
+            "metrics": {
+              "n": 320,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 320,
+              "failed_items": 0,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": null,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": null,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.026411999156198362
+            }
+          },
+          "native_regression": {
+            "path": "experiments/eval/swr05-run2-final-regression-native.json",
+            "sha256": "71866244b34bb740274c6d67ac8546c5b2c3796446653cf1e3ee4617083fed41",
+            "metrics": {
+              "n": 46,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 29,
+              "parse_rate": 0.6304347826086957,
+              "unparsed": 17,
+              "failed_items": 0,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": null,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": null,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.024126507630527434
+            }
+          },
+          "tool_assisted": {
+            "path": "experiments/eval/swr05-run2-final-tool.json",
+            "sha256": "640bcb33cf60d7c9adfa1f0ecb752f200a70df2844ed4131e9f216869ec97b79",
+            "metrics": {
+              "n": 18,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 18,
+              "failed_items": 18,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": 0.0,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": 0.0,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.04875947655576359
+            }
+          },
+          "integrity": {
+            "path": "experiments/eval/swr05-run2-final-integrity.json",
+            "sha256": "ac6751ba1107473ff7189263ce08007fa13b7b68e426af1fdc28d230c0bb07b8",
+            "integrity": {
+              "all_checks_passed": true,
+              "checks_passed": 9,
+              "checks_total": 9
+            }
+          },
+          "full_validation": {
+            "path": "experiments/eval/swr05-run2-final-full-validation.json",
+            "sha256": "8f181de073ec48c891fe44605b1e941a13cb8a59f3915ad4c5f1b2eb702b2e0e",
+            "evaluation": {
+              "loss": 3.015537862965312,
+              "perplexity": 20.400060427238373,
+              "targets": 9862,
+              "blocks": 365
+            }
+          },
+          "raw_math": {
+            "path": "experiments/eval/swr05-run2-final-math-raw.json",
+            "sha256": "c20cea05c46ed462f5119913a8984b865c39f04d9ccc54070f1094c28e88756c",
+            "metrics": {
+              "n": 550,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 550,
+              "failed_items": 0,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": null,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": null,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.025975287885405783
+            }
+          },
+          "raw_general": {
+            "path": "experiments/eval/swr05-run2-final-general-raw.json",
+            "sha256": "aa6f64276476b08836612a8fa933fd15aef027e335e69127c93567feec2f417b",
+            "metrics": {
+              "n": 125,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 21,
+              "parse_rate": 0.168,
+              "unparsed": 104,
+              "failed_items": 0,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": null,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": null,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.03029611691190803
+            }
+          },
+          "raw_unified_diagnostic": {
+            "path": "experiments/eval/swr05-run2-final-unified-diagnostic-raw.json",
+            "sha256": "5674d3dc09d62645150d9d92925e51f9d349c10f165b465cc1545043fbdb83c1",
+            "metrics": {
+              "n": 320,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 320,
+              "failed_items": 0,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": null,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": null,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.02435659139383688
+            }
+          },
+          "raw_regression": {
+            "path": "experiments/eval/swr05-run2-final-regression-raw.json",
+            "sha256": "eb8ebedfc3e5d02a98ac5c7ec08a201a051d7116ac7361dabc98cd5488849a40",
+            "metrics": {
+              "n": 46,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 14,
+              "parse_rate": 0.30434782608695654,
+              "unparsed": 32,
+              "failed_items": 0,
+              "context_failures": 0,
+              "valid_structured_calls": 0,
+              "valid_structured_call_rate": null,
+              "successful_task_completion": 0,
+              "successful_task_completion_rate": null,
+              "tool_calls_executed": 0,
+              "secure_denials": 0,
+              "mean_item_seconds": 0.02300504289130755
+            }
+          }
+        },
+        "environment": "development",
+        "native_capability_qualified": false,
+        "tool_capability_qualified": false,
+        "production_ready": false
+      }
+    }
+  },
+  "regression_evidence": {
+    "swr02": {
+      "math": {
+        "path": "experiments/eval/swr05-swr02-final-math-native.json",
+        "sha256": "fa4df5d2d862ab6e71f6892c20e6d12e8103e28c28728e74d5fd2d4274f80ab6",
+        "metrics": {
+          "n": 550,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 550,
+          "failed_items": 0,
+          "context_failures": 0,
+          "valid_structured_calls": 0,
+          "valid_structured_call_rate": null,
+          "successful_task_completion": 0,
+          "successful_task_completion_rate": null,
+          "tool_calls_executed": 0,
+          "secure_denials": 0,
+          "mean_item_seconds": 0.04371042328184558
+        }
+      },
+      "general": {
+        "path": "experiments/eval/swr05-swr02-final-general-native.json",
+        "sha256": "f30699b6ef3343fc3768e9d8a7927ccf6aefece98c63b565abaaf465ad6c525e",
+        "metrics": {
+          "n": 125,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 125,
+          "failed_items": 0,
+          "context_failures": 0,
+          "valid_structured_calls": 0,
+          "valid_structured_call_rate": null,
+          "successful_task_completion": 0,
+          "successful_task_completion_rate": null,
+          "tool_calls_executed": 0,
+          "secure_denials": 0,
+          "mean_item_seconds": 0.07056133536806737
+        }
+      },
+      "integrity": {
+        "path": "experiments/eval/swr05-swr02-final-integrity.json",
+        "sha256": "bf6da91a8db8ce1de99794903fd800c39347a51634b77073a50ad8087ca5ef9d",
+        "integrity": {
+          "all_checks_passed": true,
+          "checks_passed": 9,
+          "checks_total": 9
+        }
+      }
+    },
+    "swr02_full_validation": {
+      "path": "experiments/eval/swr05-swr02-final-full-validation.json",
+      "sha256": "08ec3395d725ca4757138e587cf52eff165aeba311beb29c19ad404d2f3a5323",
+      "evaluation": {
+        "loss": 7.614625030007765,
+        "perplexity": 2027.634314195602,
+        "targets": 9862,
+        "blocks": 365
+      }
+    },
+    "swr03": [
+      {
+        "path": "experiments/eval/swr05-swr03-final-canonical.json",
+        "sha256": "77c2db48cf2f0da771202c6eb6aaa9271fef6698c41376541ff91d5d92f4d7b0",
+        "metrics": {
+          "n": 12,
+          "parsed": 1,
+          "correct": 0,
+          "unparsed": 11,
+          "accuracy": 0.0,
+          "parse_rate": 0.08333333333333333,
+          "failed_items": 0,
+          "mean_item_seconds": 0.0411324660833543
+        }
+      },
+      {
+        "path": "experiments/eval/swr05-swr03-final-raw.json",
+        "sha256": "7e7211e1102e8d8d553ab4e48ebdc71f32c8d502c04808b8bf2c489358b2bced",
+        "metrics": {
+          "n": 12,
+          "parsed": 1,
+          "correct": 0,
+          "unparsed": 11,
+          "accuracy": 0.0,
+          "parse_rate": 0.08333333333333333,
+          "failed_items": 0,
+          "mean_item_seconds": 0.03946626566653322
+        }
+      },
+      {
+        "path": "experiments/eval/swr05-swr03-best-canonical.json",
+        "sha256": "40054563d25470ffd3b6257c24092089b98156d0f5cfce5a8d129926654fd3d6",
+        "metrics": {
+          "n": 12,
+          "parsed": 1,
+          "correct": 0,
+          "unparsed": 11,
+          "accuracy": 0.0,
+          "parse_rate": 0.08333333333333333,
+          "failed_items": 0,
+          "mean_item_seconds": 0.038420813750008165
+        }
+      },
+      {
+        "path": "experiments/eval/swr05-swr03-best-raw.json",
+        "sha256": "c268dffc67a7bfddd15c8ba8dd435834a38a4a1b0955a45063465f4800114632",
+        "metrics": {
+          "n": 12,
+          "parsed": 1,
+          "correct": 0,
+          "unparsed": 11,
+          "accuracy": 0.0,
+          "parse_rate": 0.08333333333333333,
+          "failed_items": 0,
+          "mean_item_seconds": 0.03477830258331475
+        }
+      }
+    ],
+    "swr04": {
+      "release_items": 49,
+      "native_items_evaluated": 46,
+      "legacy_tool_items_preserved_not_run_under_sw_r05": [
+        "regression-swr04-items-0015",
+        "regression-swr04-items-0016",
+        "regression-swr04-items-0017"
+      ],
+      "reason": "The three legacy rows require swr04_arithmetic/swr04_python, which are not registered by the SW-R05 per-request tool protocol. The runner rejects that mismatch; original SW-R04 evidence is retained separately.",
+      "swr04_evaluation": {
+        "path": "SW-R04-EVALUATION.json",
+        "sha256": "1406cf34d66fffacf60fb606679ce849d96b9b22d432c79166a6c82266bd287a"
+      },
+      "swr04_completion_gate": {
+        "path": "SW-R04-COMPLETION-GATE.json",
+        "sha256": "46e6b32951872e24c7e6ac82db7fe6cd01467fa6954dd3ad61ed461448de0e94"
+      },
+      "swr04_native_matrix": [
+        {
+          "checkpoint": "swr02-final",
+          "mode": "native_only",
+          "metrics": {
+            "n": 17,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 17,
+            "failed_items": 0,
+            "mean_item_seconds": 0.10275499282349354,
+            "total_generated_tokens": 816,
+            "generated_tokens_known_sum": 816,
+            "total_prompt_tokens": 737,
+            "generated_token_measurements": 17,
+            "mean_generated_tokens": 48.0,
+            "prompt_token_measurements": 17,
+            "mean_prompt_tokens": 43.35294117647059,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": null
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-swr02-final-native_only-final.json",
+            "sha256": "0d22ce237f32e56ac2490fa1220bbc9cc12253ab405e382a244df07dc6b1f79b",
+            "metrics": {
+              "n": 17,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 17,
+              "failed_items": 0,
+              "mean_item_seconds": 0.10275499282349354,
+              "total_generated_tokens": 816,
+              "generated_tokens_known_sum": 816,
+              "total_prompt_tokens": 737,
+              "generated_token_measurements": 17,
+              "mean_generated_tokens": 48.0,
+              "prompt_token_measurements": 17,
+              "mean_prompt_tokens": 43.35294117647059,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": null
+            }
+          }
+        },
+        {
+          "checkpoint": "swr02-best",
+          "mode": "native_only",
+          "metrics": {
+            "n": 17,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 17,
+            "failed_items": 0,
+            "mean_item_seconds": 0.11368854917653902,
+            "total_generated_tokens": 816,
+            "generated_tokens_known_sum": 816,
+            "total_prompt_tokens": 737,
+            "generated_token_measurements": 17,
+            "mean_generated_tokens": 48.0,
+            "prompt_token_measurements": 17,
+            "mean_prompt_tokens": 43.35294117647059,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": null
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-swr02-best-native_only-final.json",
+            "sha256": "110cc43fd66f5f4a8b8c3b1d95ad96377c1d87b82dc4bc066e0e57b608461da3",
+            "metrics": {
+              "n": 17,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 17,
+              "failed_items": 0,
+              "mean_item_seconds": 0.11368854917653902,
+              "total_generated_tokens": 816,
+              "generated_tokens_known_sum": 816,
+              "total_prompt_tokens": 737,
+              "generated_token_measurements": 17,
+              "mean_generated_tokens": 48.0,
+              "prompt_token_measurements": 17,
+              "mean_prompt_tokens": 43.35294117647059,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": null
+            }
+          }
+        },
+        {
+          "checkpoint": "swr03-final",
+          "mode": "native_only",
+          "metrics": {
+            "n": 17,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 17,
+            "failed_items": 0,
+            "mean_item_seconds": 0.08072276252946989,
+            "total_generated_tokens": 816,
+            "generated_tokens_known_sum": 816,
+            "total_prompt_tokens": 737,
+            "generated_token_measurements": 17,
+            "mean_generated_tokens": 48.0,
+            "prompt_token_measurements": 17,
+            "mean_prompt_tokens": 43.35294117647059,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": null
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-swr03-final-native_only-final.json",
+            "sha256": "acbfc1bc1a5e0d52663c1595985e2a27110035c51b95942620de029c045c0a7c",
+            "metrics": {
+              "n": 17,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 17,
+              "failed_items": 0,
+              "mean_item_seconds": 0.08072276252946989,
+              "total_generated_tokens": 816,
+              "generated_tokens_known_sum": 816,
+              "total_prompt_tokens": 737,
+              "generated_token_measurements": 17,
+              "mean_generated_tokens": 48.0,
+              "prompt_token_measurements": 17,
+              "mean_prompt_tokens": 43.35294117647059,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": null
+            }
+          }
+        },
+        {
+          "checkpoint": "swr03-best",
+          "mode": "native_only",
+          "metrics": {
+            "n": 17,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 17,
+            "failed_items": 0,
+            "mean_item_seconds": 0.09762420394123611,
+            "total_generated_tokens": 816,
+            "generated_tokens_known_sum": 816,
+            "total_prompt_tokens": 737,
+            "generated_token_measurements": 17,
+            "mean_generated_tokens": 48.0,
+            "prompt_token_measurements": 17,
+            "mean_prompt_tokens": 43.35294117647059,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": null
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-swr03-best-native_only-final.json",
+            "sha256": "ff5f13d38c612298430ca67df6848e64158d7e864ccd13a5e220dfb0085d3d96",
+            "metrics": {
+              "n": 17,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 17,
+              "failed_items": 0,
+              "mean_item_seconds": 0.09762420394123611,
+              "total_generated_tokens": 816,
+              "generated_tokens_known_sum": 816,
+              "total_prompt_tokens": 737,
+              "generated_token_measurements": 17,
+              "mean_generated_tokens": 48.0,
+              "prompt_token_measurements": 17,
+              "mean_prompt_tokens": 43.35294117647059,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": null
+            }
+          }
+        },
+        {
+          "checkpoint": "trained300-final",
+          "mode": "native_only",
+          "metrics": {
+            "n": 17,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 17,
+            "failed_items": 0,
+            "mean_item_seconds": 0.5932398282941316,
+            "total_generated_tokens": 299,
+            "generated_tokens_known_sum": 299,
+            "total_prompt_tokens": 737,
+            "generated_token_measurements": 17,
+            "mean_generated_tokens": 17.58823529411765,
+            "prompt_token_measurements": 17,
+            "mean_prompt_tokens": 43.35294117647059,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": null
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-trained300-final-native_only-final.json",
+            "sha256": "6a76e85202a1fb7d7982c45f4c8187d660435bc59d000d0c6ced65458fc0eef7",
+            "metrics": {
+              "n": 17,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 17,
+              "failed_items": 0,
+              "mean_item_seconds": 0.5932398282941316,
+              "total_generated_tokens": 299,
+              "generated_tokens_known_sum": 299,
+              "total_prompt_tokens": 737,
+              "generated_token_measurements": 17,
+              "mean_generated_tokens": 17.58823529411765,
+              "prompt_token_measurements": 17,
+              "mean_prompt_tokens": 43.35294117647059,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": null
+            }
+          }
+        },
+        {
+          "checkpoint": "trained300-best",
+          "mode": "native_only",
+          "metrics": {
+            "n": 17,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 17,
+            "failed_items": 0,
+            "mean_item_seconds": 0.5928149868234814,
+            "total_generated_tokens": 299,
+            "generated_tokens_known_sum": 299,
+            "total_prompt_tokens": 737,
+            "generated_token_measurements": 17,
+            "mean_generated_tokens": 17.58823529411765,
+            "prompt_token_measurements": 17,
+            "mean_prompt_tokens": 43.35294117647059,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": null
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-trained300-best-native_only-final.json",
+            "sha256": "fcd199d93b0bba7a31ac88f98863664feee7603013efd84d676df4884b8e50c4",
+            "metrics": {
+              "n": 17,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 17,
+              "failed_items": 0,
+              "mean_item_seconds": 0.5928149868234814,
+              "total_generated_tokens": 299,
+              "generated_tokens_known_sum": 299,
+              "total_prompt_tokens": 737,
+              "generated_token_measurements": 17,
+              "mean_generated_tokens": 17.58823529411765,
+              "prompt_token_measurements": 17,
+              "mean_prompt_tokens": 43.35294117647059,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": null
+            }
+          }
+        },
+        {
+          "checkpoint": "smoke-full-final",
+          "mode": "native_only",
+          "metrics": {
+            "n": 17,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 2,
+            "parse_rate": 0.11764705882352941,
+            "unparsed": 15,
+            "failed_items": 0,
+            "mean_item_seconds": 1.604946308882384,
+            "total_generated_tokens": 816,
+            "generated_tokens_known_sum": 816,
+            "total_prompt_tokens": 737,
+            "generated_token_measurements": 17,
+            "mean_generated_tokens": 48.0,
+            "prompt_token_measurements": 17,
+            "mean_prompt_tokens": 43.35294117647059,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": null
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-smoke-full-final-native_only-final.json",
+            "sha256": "a6e99525f0a46a677d71f19a22177530861d510c370ac83b8aa01149b8b196c9",
+            "metrics": {
+              "n": 17,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 2,
+              "parse_rate": 0.11764705882352941,
+              "unparsed": 15,
+              "failed_items": 0,
+              "mean_item_seconds": 1.604946308882384,
+              "total_generated_tokens": 816,
+              "generated_tokens_known_sum": 816,
+              "total_prompt_tokens": 737,
+              "generated_token_measurements": 17,
+              "mean_generated_tokens": 48.0,
+              "prompt_token_measurements": 17,
+              "mean_prompt_tokens": 43.35294117647059,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": null
+            }
+          }
+        },
+        {
+          "checkpoint": "smoke-full-best",
+          "mode": "native_only",
+          "metrics": {
+            "n": 17,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 2,
+            "parse_rate": 0.11764705882352941,
+            "unparsed": 15,
+            "failed_items": 0,
+            "mean_item_seconds": 1.5746473083529375,
+            "total_generated_tokens": 816,
+            "generated_tokens_known_sum": 816,
+            "total_prompt_tokens": 737,
+            "generated_token_measurements": 17,
+            "mean_generated_tokens": 48.0,
+            "prompt_token_measurements": 17,
+            "mean_prompt_tokens": 43.35294117647059,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": null
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-smoke-full-best-native_only-final.json",
+            "sha256": "6ee778b3cbc92976dc8b6b8acb6548b0a7bc5bd3567cc1c5516a67d47bd39743",
+            "metrics": {
+              "n": 17,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 2,
+              "parse_rate": 0.11764705882352941,
+              "unparsed": 15,
+              "failed_items": 0,
+              "mean_item_seconds": 1.5746473083529375,
+              "total_generated_tokens": 816,
+              "generated_tokens_known_sum": 816,
+              "total_prompt_tokens": 737,
+              "generated_token_measurements": 17,
+              "mean_generated_tokens": 48.0,
+              "prompt_token_measurements": 17,
+              "mean_prompt_tokens": 43.35294117647059,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": null
+            }
+          }
+        }
+      ],
+      "swr04_tool_assisted_matrix": [
+        {
+          "checkpoint": "swr02-final",
+          "mode": "tool_assisted",
+          "metrics": {
+            "n": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 3,
+            "failed_items": 3,
+            "mean_item_seconds": 0.07472899100018064,
+            "total_generated_tokens": 144,
+            "generated_tokens_known_sum": 144,
+            "total_prompt_tokens": 217,
+            "generated_token_measurements": 3,
+            "mean_generated_tokens": 48.0,
+            "prompt_token_measurements": 3,
+            "mean_prompt_tokens": 72.33333333333333,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": 0.0
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-swr02-final-tool_assisted-final.json",
+            "sha256": "08c0478ad37e22698cbbd03ccaf8cecddc3e2ed7dbbf8b09f5f494c48f372ee7",
+            "metrics": {
+              "n": 3,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 3,
+              "failed_items": 3,
+              "mean_item_seconds": 0.07472899100018064,
+              "total_generated_tokens": 144,
+              "generated_tokens_known_sum": 144,
+              "total_prompt_tokens": 217,
+              "generated_token_measurements": 3,
+              "mean_generated_tokens": 48.0,
+              "prompt_token_measurements": 3,
+              "mean_prompt_tokens": 72.33333333333333,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": 0.0
+            }
+          }
+        },
+        {
+          "checkpoint": "swr02-best",
+          "mode": "tool_assisted",
+          "metrics": {
+            "n": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 3,
+            "failed_items": 3,
+            "mean_item_seconds": 0.10514521400000376,
+            "total_generated_tokens": 144,
+            "generated_tokens_known_sum": 144,
+            "total_prompt_tokens": 217,
+            "generated_token_measurements": 3,
+            "mean_generated_tokens": 48.0,
+            "prompt_token_measurements": 3,
+            "mean_prompt_tokens": 72.33333333333333,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": 0.0
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-swr02-best-tool_assisted-final.json",
+            "sha256": "902a32c19abd905b7bab3243d70c2a0aa9a94b0f0d4bd2ddc705ca31d5c6903c",
+            "metrics": {
+              "n": 3,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 3,
+              "failed_items": 3,
+              "mean_item_seconds": 0.10514521400000376,
+              "total_generated_tokens": 144,
+              "generated_tokens_known_sum": 144,
+              "total_prompt_tokens": 217,
+              "generated_token_measurements": 3,
+              "mean_generated_tokens": 48.0,
+              "prompt_token_measurements": 3,
+              "mean_prompt_tokens": 72.33333333333333,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": 0.0
+            }
+          }
+        },
+        {
+          "checkpoint": "swr03-final",
+          "mode": "tool_assisted",
+          "metrics": {
+            "n": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 3,
+            "failed_items": 3,
+            "mean_item_seconds": 0.08880471433318841,
+            "total_generated_tokens": 144,
+            "generated_tokens_known_sum": 144,
+            "total_prompt_tokens": 217,
+            "generated_token_measurements": 3,
+            "mean_generated_tokens": 48.0,
+            "prompt_token_measurements": 3,
+            "mean_prompt_tokens": 72.33333333333333,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": 0.0
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-swr03-final-tool_assisted-final.json",
+            "sha256": "e48520ff06c7ba166376c2d71437ab700fe86806c5ad9731ce1059f7df935373",
+            "metrics": {
+              "n": 3,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 3,
+              "failed_items": 3,
+              "mean_item_seconds": 0.08880471433318841,
+              "total_generated_tokens": 144,
+              "generated_tokens_known_sum": 144,
+              "total_prompt_tokens": 217,
+              "generated_token_measurements": 3,
+              "mean_generated_tokens": 48.0,
+              "prompt_token_measurements": 3,
+              "mean_prompt_tokens": 72.33333333333333,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": 0.0
+            }
+          }
+        },
+        {
+          "checkpoint": "swr03-best",
+          "mode": "tool_assisted",
+          "metrics": {
+            "n": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 3,
+            "failed_items": 3,
+            "mean_item_seconds": 0.07679857400004646,
+            "total_generated_tokens": 144,
+            "generated_tokens_known_sum": 144,
+            "total_prompt_tokens": 217,
+            "generated_token_measurements": 3,
+            "mean_generated_tokens": 48.0,
+            "prompt_token_measurements": 3,
+            "mean_prompt_tokens": 72.33333333333333,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": 0.0
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-swr03-best-tool_assisted-final.json",
+            "sha256": "f445c951b6adf53c19cbcb7a245f1700339ba2106b7764362b239e772f467794",
+            "metrics": {
+              "n": 3,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 3,
+              "failed_items": 3,
+              "mean_item_seconds": 0.07679857400004646,
+              "total_generated_tokens": 144,
+              "generated_tokens_known_sum": 144,
+              "total_prompt_tokens": 217,
+              "generated_token_measurements": 3,
+              "mean_generated_tokens": 48.0,
+              "prompt_token_measurements": 3,
+              "mean_prompt_tokens": 72.33333333333333,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": 0.0
+            }
+          }
+        },
+        {
+          "checkpoint": "trained300-final",
+          "mode": "tool_assisted",
+          "metrics": {
+            "n": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 3,
+            "failed_items": 3,
+            "mean_item_seconds": 0.1242518906665282,
+            "total_generated_tokens": 0,
+            "generated_tokens_known_sum": 0,
+            "total_prompt_tokens": 217,
+            "generated_token_measurements": 3,
+            "mean_generated_tokens": 0.0,
+            "prompt_token_measurements": 3,
+            "mean_prompt_tokens": 72.33333333333333,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": 0.0
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-trained300-final-tool_assisted-final.json",
+            "sha256": "243a8482fe3eb1187ee9968be25ba8c1402e5de4c2a6d0edfaabbf7c69ce041a",
+            "metrics": {
+              "n": 3,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 3,
+              "failed_items": 3,
+              "mean_item_seconds": 0.1242518906665282,
+              "total_generated_tokens": 0,
+              "generated_tokens_known_sum": 0,
+              "total_prompt_tokens": 217,
+              "generated_token_measurements": 3,
+              "mean_generated_tokens": 0.0,
+              "prompt_token_measurements": 3,
+              "mean_prompt_tokens": 72.33333333333333,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": 0.0
+            }
+          }
+        },
+        {
+          "checkpoint": "trained300-best",
+          "mode": "tool_assisted",
+          "metrics": {
+            "n": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 3,
+            "failed_items": 3,
+            "mean_item_seconds": 0.131751627999923,
+            "total_generated_tokens": 0,
+            "generated_tokens_known_sum": 0,
+            "total_prompt_tokens": 217,
+            "generated_token_measurements": 3,
+            "mean_generated_tokens": 0.0,
+            "prompt_token_measurements": 3,
+            "mean_prompt_tokens": 72.33333333333333,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": 0.0
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-trained300-best-tool_assisted-final.json",
+            "sha256": "fad58bad69f9fbb3da7ff747c13a2e52ee8389822f9e90278180e5e7b1e224b1",
+            "metrics": {
+              "n": 3,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 3,
+              "failed_items": 3,
+              "mean_item_seconds": 0.131751627999923,
+              "total_generated_tokens": 0,
+              "generated_tokens_known_sum": 0,
+              "total_prompt_tokens": 217,
+              "generated_token_measurements": 3,
+              "mean_generated_tokens": 0.0,
+              "prompt_token_measurements": 3,
+              "mean_prompt_tokens": 72.33333333333333,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": 0.0
+            }
+          }
+        },
+        {
+          "checkpoint": "smoke-full-final",
+          "mode": "tool_assisted",
+          "metrics": {
+            "n": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 3,
+            "failed_items": 3,
+            "mean_item_seconds": 1.726476702000279,
+            "total_generated_tokens": 144,
+            "generated_tokens_known_sum": 144,
+            "total_prompt_tokens": 217,
+            "generated_token_measurements": 3,
+            "mean_generated_tokens": 48.0,
+            "prompt_token_measurements": 3,
+            "mean_prompt_tokens": 72.33333333333333,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": 0.0
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-smoke-full-final-tool_assisted-final.json",
+            "sha256": "71ac297b852f66eb3969e705c9c48e490b519fb13b3def9d2c9a417572ded2cb",
+            "metrics": {
+              "n": 3,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 3,
+              "failed_items": 3,
+              "mean_item_seconds": 1.726476702000279,
+              "total_generated_tokens": 144,
+              "generated_tokens_known_sum": 144,
+              "total_prompt_tokens": 217,
+              "generated_token_measurements": 3,
+              "mean_generated_tokens": 48.0,
+              "prompt_token_measurements": 3,
+              "mean_prompt_tokens": 72.33333333333333,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": 0.0
+            }
+          }
+        },
+        {
+          "checkpoint": "smoke-full-best",
+          "mode": "tool_assisted",
+          "metrics": {
+            "n": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "parsed": 0,
+            "parse_rate": 0.0,
+            "unparsed": 3,
+            "failed_items": 3,
+            "mean_item_seconds": 1.6478429599998587,
+            "total_generated_tokens": 144,
+            "generated_tokens_known_sum": 144,
+            "total_prompt_tokens": 217,
+            "generated_token_measurements": 3,
+            "mean_generated_tokens": 48.0,
+            "prompt_token_measurements": 3,
+            "mean_prompt_tokens": 72.33333333333333,
+            "tool_calls_parsed": 0,
+            "tool_calls_executed": 0,
+            "tool_call_accuracy": 0.0
+          },
+          "evidence": {
+            "path": "experiments/eval/swr04-smoke-full-best-tool_assisted-final.json",
+            "sha256": "92970b03d25d4da44fc766568a8074b242c6eff1cca18b165d90c0ab7dcc3388",
+            "metrics": {
+              "n": 3,
+              "correct": 0,
+              "accuracy": 0.0,
+              "parsed": 0,
+              "parse_rate": 0.0,
+              "unparsed": 3,
+              "failed_items": 3,
+              "mean_item_seconds": 1.6478429599998587,
+              "total_generated_tokens": 144,
+              "generated_tokens_known_sum": 144,
+              "total_prompt_tokens": 217,
+              "generated_token_measurements": 3,
+              "mean_generated_tokens": 48.0,
+              "prompt_token_measurements": 3,
+              "mean_prompt_tokens": 72.33333333333333,
+              "tool_calls_parsed": 0,
+              "tool_calls_executed": 0,
+              "tool_call_accuracy": 0.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "pretrained_candidates": {
+    "path": "configs/pretrained_candidates.json",
+    "status": "pinned_metadata_only_not_evaluated"
+  },
+  "production": {
+    "models": {}
+  },
+  "native_capability_qualified": false,
+  "tool_capability_qualified": false,
+  "production_ready": false
+}

@@ -1,0 +1,421 @@
+{
+  "assessment": "SW-R06 pretrained foundation acquisition, execution, adaptation, and independent qualification",
+  "checks": [
+    {
+      "detail": "Actual hashed GGUF loaded and generated responses; primary candidates remain unacquired.",
+      "evidence": [
+        "configs/swr06_candidates.json",
+        "experiments/eval/swr06-runtime-qualification.json"
+      ],
+      "id": "pretrained_acquisition_and_load",
+      "status": "passed"
+    },
+    {
+      "detail": "Template, streaming, limits, repetition configuration, termination, restart/reload, and context probes retained; thinking support is not claimed.",
+      "evidence": [
+        "experiments/eval/swr06-runtime-qualification.json"
+      ],
+      "id": "runtime_protocol",
+      "status": "passed"
+    },
+    {
+      "detail": "All frozen baseline sets and raw generations are present.",
+      "evidence": [
+        "experiments/eval/swr06-gguf-base-math.json",
+        "experiments/eval/swr06-gguf-base-general.json",
+        "experiments/eval/swr06-gguf-base-unified-diagnostic.json",
+        "experiments/eval/swr06-gguf-base-regression.json",
+        "experiments/eval/swr06-gguf-base-tool.json"
+      ],
+      "id": "baseline_evaluation_execution",
+      "status": "passed"
+    },
+    {
+      "detail": "Fixed-seed LoRA training and independent adapter reload/integrity checks.",
+      "evidence": [
+        "experiments/eval/swr06-adapted-training-report.json",
+        "SW-R06-CHECKPOINT-INTEGRITY.json"
+      ],
+      "id": "adaptation_execution",
+      "status": "passed"
+    },
+    {
+      "detail": "All frozen adapted sets and raw generations are present.",
+      "evidence": [
+        "experiments/eval/swr06-adapted-math.json",
+        "experiments/eval/swr06-adapted-general.json",
+        "experiments/eval/swr06-adapted-unified-diagnostic.json",
+        "experiments/eval/swr06-adapted-regression.json",
+        "experiments/eval/swr06-adapted-tool.json"
+      ],
+      "id": "adapted_evaluation_execution",
+      "status": "passed"
+    },
+    {
+      "detail": "0/12 formal categories passed; exact failures are in SW-R06-MODEL-COMPARISON.md.",
+      "evidence": [
+        "SW-R06-BASELINE-EVALUATION.json"
+      ],
+      "id": "baseline_native_capability",
+      "status": "failed"
+    },
+    {
+      "detail": "0/12 formal categories passed; exact failures are in SW-R06-MODEL-COMPARISON.md.",
+      "evidence": [
+        "SW-R06-MODEL-COMPARISON.md"
+      ],
+      "id": "adapted_native_capability",
+      "status": "failed"
+    },
+    {
+      "detail": "Baseline model-generated tool requests and separate valid-call/completion metrics retained.",
+      "evidence": [
+        "SW-R06-TOOL-USE-RESULTS.json"
+      ],
+      "id": "baseline_tool_evidence",
+      "status": "passed"
+    },
+    {
+      "detail": "Valid-call rate 0.0; task completion rate 0.0.",
+      "evidence": [
+        "SW-R06-TOOL-USE-RESULTS.json"
+      ],
+      "id": "adapted_tool_capability",
+      "status": "failed"
+    },
+    {
+      "detail": "Namespace, audit-hook, resource-limit, adversarial file/process/network tests passed for both evaluated models; fixed calls are infrastructure evidence only.",
+      "evidence": [
+        "foundation/swr06/execution.py",
+        "experiments/eval/swr06-gguf-base-security.json",
+        "experiments/eval/swr06-adapted-security.json"
+      ],
+      "id": "restricted_tool_engine_security",
+      "status": "passed"
+    },
+    {
+      "detail": "Original base unchanged, adapter lineage nonzero, training split bound, and reload deterministic.",
+      "evidence": [
+        "SW-R06-CHECKPOINT-INTEGRITY.json"
+      ],
+      "id": "checkpoint_integrity",
+      "status": "passed"
+    },
+    {
+      "detail": "Independent hashes and native rescoring.",
+      "evidence": [
+        "SW-R06-INDEPENDENT-VERIFICATION.json"
+      ],
+      "id": "independent_verification",
+      "status": "passed"
+    },
+    {
+      "detail": "Integration and regression test log: 329 passed.",
+      "evidence": [
+        "experiments/eval/swr06-pytest-final.log"
+      ],
+      "id": "full_test_suite",
+      "status": "passed"
+    },
+    {
+      "detail": "Prior exact-overlap audit is preserved; heuristic review does not prove semantic independence.",
+      "evidence": [
+        "benchmarks/swr05/contamination-audit.json"
+      ],
+      "id": "semantic_contamination_independence",
+      "status": "blocked"
+    },
+    {
+      "detail": "Restricted evaluation namespace passed self-tests, but no production deployment isolation is claimed.",
+      "evidence": [
+        "foundation/swr06/execution.py"
+      ],
+      "id": "production_filesystem_isolation",
+      "status": "blocked"
+    },
+    {
+      "detail": "Capability, acquisition, semantic-independence, and production-isolation conditions are not all satisfied.",
+      "evidence": [
+        "SW-R06-MODEL-REGISTRY.json"
+      ],
+      "id": "production_promotion",
+      "status": "blocked"
+    }
+  ],
+  "generated_at": "2026-12-30T20:39:51.430925+00:00",
+  "overall_gate": {
+    "best_candidate": "adapted",
+    "comparison_control": "observational_not_runtime_controlled",
+    "evidence_infrastructure": "passed",
+    "exact_failures": {
+      "adapted": [
+        {
+          "actual": 0.0,
+          "category": "arithmetic",
+          "correct": 0,
+          "n": 100,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.95
+        },
+        {
+          "actual": 0.0,
+          "category": "fractions",
+          "correct": 0,
+          "n": 100,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.9
+        },
+        {
+          "actual": 0.0,
+          "category": "algebra",
+          "correct": 0,
+          "n": 100,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.85
+        },
+        {
+          "actual": 0.0,
+          "category": "multi_step",
+          "correct": 0,
+          "n": 100,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.8
+        },
+        {
+          "actual": 0.0,
+          "category": "calculus",
+          "correct": 0,
+          "n": 50,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.75
+        },
+        {
+          "actual": 0.0,
+          "category": "linear_algebra",
+          "correct": 0,
+          "n": 50,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.8
+        },
+        {
+          "actual": 0.0,
+          "category": "probability_statistics",
+          "correct": 0,
+          "n": 50,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.8
+        },
+        {
+          "actual": 0.4,
+          "category": "instruction_following",
+          "correct": 10,
+          "n": 25,
+          "set": "general",
+          "status": "failed",
+          "threshold": 0.9
+        },
+        {
+          "actual": 0.0,
+          "category": "comprehension",
+          "correct": 0,
+          "n": 25,
+          "set": "general",
+          "status": "failed",
+          "threshold": 0.85
+        },
+        {
+          "actual": 0.4,
+          "category": "logical_reasoning",
+          "correct": 10,
+          "n": 25,
+          "set": "general",
+          "status": "failed",
+          "threshold": 0.8
+        },
+        {
+          "actual": 0.08,
+          "category": "scientific_qa",
+          "correct": 2,
+          "n": 25,
+          "set": "general",
+          "status": "failed",
+          "threshold": 0.8
+        },
+        {
+          "actual": 0.04,
+          "category": "programming",
+          "correct": 1,
+          "n": 25,
+          "set": "general",
+          "status": "failed",
+          "threshold": 0.8
+        },
+        {
+          "actual": 0.0,
+          "category": "valid_structured_calls",
+          "correct": 0,
+          "n": 18,
+          "set": "tool",
+          "status": "failed",
+          "threshold": 0.9
+        },
+        {
+          "actual": 0.0,
+          "category": "successful_task_completion",
+          "correct": 0,
+          "n": 18,
+          "set": "tool",
+          "status": "failed",
+          "threshold": 0.85
+        }
+      ],
+      "baseline": [
+        {
+          "actual": 0.0,
+          "category": "arithmetic",
+          "correct": 0,
+          "n": 100,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.95
+        },
+        {
+          "actual": 0.0,
+          "category": "fractions",
+          "correct": 0,
+          "n": 100,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.9
+        },
+        {
+          "actual": 0.0,
+          "category": "algebra",
+          "correct": 0,
+          "n": 100,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.85
+        },
+        {
+          "actual": 0.0,
+          "category": "multi_step",
+          "correct": 0,
+          "n": 100,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.8
+        },
+        {
+          "actual": 0.0,
+          "category": "calculus",
+          "correct": 0,
+          "n": 50,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.75
+        },
+        {
+          "actual": 0.0,
+          "category": "linear_algebra",
+          "correct": 0,
+          "n": 50,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.8
+        },
+        {
+          "actual": 0.0,
+          "category": "probability_statistics",
+          "correct": 0,
+          "n": 50,
+          "set": "math",
+          "status": "failed",
+          "threshold": 0.8
+        },
+        {
+          "actual": 0.12,
+          "category": "instruction_following",
+          "correct": 3,
+          "n": 25,
+          "set": "general",
+          "status": "failed",
+          "threshold": 0.9
+        },
+        {
+          "actual": 0.0,
+          "category": "comprehension",
+          "correct": 0,
+          "n": 25,
+          "set": "general",
+          "status": "failed",
+          "threshold": 0.85
+        },
+        {
+          "actual": 0.4,
+          "category": "logical_reasoning",
+          "correct": 10,
+          "n": 25,
+          "set": "general",
+          "status": "failed",
+          "threshold": 0.8
+        },
+        {
+          "actual": 0.0,
+          "category": "scientific_qa",
+          "correct": 0,
+          "n": 25,
+          "set": "general",
+          "status": "failed",
+          "threshold": 0.8
+        },
+        {
+          "actual": 0.0,
+          "category": "programming",
+          "correct": 0,
+          "n": 25,
+          "set": "general",
+          "status": "failed",
+          "threshold": 0.8
+        },
+        {
+          "actual": 0.0,
+          "category": "valid_structured_calls",
+          "correct": 0,
+          "n": 18,
+          "set": "tool",
+          "status": "failed",
+          "threshold": 0.9
+        },
+        {
+          "actual": 0.0,
+          "category": "successful_task_completion",
+          "correct": 0,
+          "n": 18,
+          "set": "tool",
+          "status": "failed",
+          "threshold": 0.85
+        }
+      ]
+    },
+    "native_capability": "failed",
+    "pretrained_candidates": "partial: SmolLM2-135M acquired; requested primary/fallback not acquired",
+    "production_filesystem_isolation": "unqualified",
+    "production_ready": false,
+    "reason": "Actual pretrained execution and adaptation evidence are reported separately from capability. No checkpoint is promoted unless every predefined threshold and production condition passes.",
+    "semantic_contamination_independence": "unqualified",
+    "status": "completed_with_failed_capability_gates",
+    "tool_model_capability": "failed"
+  },
+  "production_models": [],
+  "production_ready": false,
+  "required_followup": "Acquire the requested primary or fallback through an authorized channel with binary hash verification and a compatible runtime; improve native answer generation and model-generated structured tool calls; rerun the unchanged frozen sets and security/adaptation gates. For a controlled runtime ablation, also evaluate the unadapted checkpoint through the same Transformers native-GGUF path as the adapter. Do not provision paid or remote compute without explicit approval.",
+  "schema_version": "swr06-completion-gate-v1"
+}

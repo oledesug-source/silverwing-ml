@@ -1,0 +1,794 @@
+{
+  "adapter": {
+    "bytes": 963522,
+    "path": "/home/user/silverwing-ml/experiments/checkpoints/swr06-smollm2-lora-run1/adapter.pt",
+    "sha256": "df1ff49428b24bc74c15d715b132d5afa05e33f02edb43cf207efe076dff677f"
+  },
+  "config": {
+    "alpha": 8.0,
+    "base_gguf_sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53",
+    "checkpoint_selection": "fixed final step; no qualification score used",
+    "learning_rate": 0.001,
+    "max_sequence_tokens": 384,
+    "method": "LoRA",
+    "qualification_answers_used_for_training": false,
+    "rank": 4,
+    "seed": 20261230,
+    "selected_training_ids": [
+      "stage2-intermediate-linear_equations-0182",
+      "sft-v1-functions-0165",
+      "stage1-basic-arithmetic-0219",
+      "tool-v1-percent-0048",
+      "sft-v2-quadratic-01037",
+      "tool-v1-average-0062",
+      "stage2-intermediate-linear_equations-0000",
+      "sft-v1-linear_equations-0069",
+      "stage2-intermediate-functions-0187",
+      "sft-v1-functions-0041",
+      "stage3-advanced-differentiation-0010",
+      "stage2-intermediate-linear_equations-0075",
+      "sft-v2-arithmetic-00240",
+      "sft-v2-quadratic-00934",
+      "tool-v1-average-0003",
+      "sft-v1-functions-0176",
+      "sft-v2-probability-01713",
+      "reasoning-v1-number_theory-0064",
+      "sft-v1-integration-0080",
+      "sft-v2-algebra-00577",
+      "stage3-advanced-differentiation-0127",
+      "sft-v2-quadratic-01002",
+      "tool-v1-average-0030",
+      "stage2-intermediate-number_theory-0245",
+      "stage1-basic-geometry-0116",
+      "sft-v2-arithmetic-00241",
+      "sft-v2-algebra-00665",
+      "stage2-intermediate-linear_equations-0194",
+      "stage2-intermediate-functions-0053",
+      "sft-v1-linear_equations-0131",
+      "sft-v2-algebra-00558",
+      "stage2-intermediate-linear_equations-0094"
+    ],
+    "steps": 32,
+    "targets": [
+      "model.layers.0.self_attn.q_proj",
+      "model.layers.0.self_attn.v_proj",
+      "model.layers.1.self_attn.q_proj",
+      "model.layers.1.self_attn.v_proj",
+      "model.layers.2.self_attn.q_proj",
+      "model.layers.2.self_attn.v_proj",
+      "model.layers.3.self_attn.q_proj",
+      "model.layers.3.self_attn.v_proj",
+      "model.layers.4.self_attn.q_proj",
+      "model.layers.4.self_attn.v_proj",
+      "model.layers.5.self_attn.q_proj",
+      "model.layers.5.self_attn.v_proj",
+      "model.layers.6.self_attn.q_proj",
+      "model.layers.6.self_attn.v_proj",
+      "model.layers.7.self_attn.q_proj",
+      "model.layers.7.self_attn.v_proj",
+      "model.layers.8.self_attn.q_proj",
+      "model.layers.8.self_attn.v_proj",
+      "model.layers.9.self_attn.q_proj",
+      "model.layers.9.self_attn.v_proj",
+      "model.layers.10.self_attn.q_proj",
+      "model.layers.10.self_attn.v_proj",
+      "model.layers.11.self_attn.q_proj",
+      "model.layers.11.self_attn.v_proj",
+      "model.layers.12.self_attn.q_proj",
+      "model.layers.12.self_attn.v_proj",
+      "model.layers.13.self_attn.q_proj",
+      "model.layers.13.self_attn.v_proj",
+      "model.layers.14.self_attn.q_proj",
+      "model.layers.14.self_attn.v_proj",
+      "model.layers.15.self_attn.q_proj",
+      "model.layers.15.self_attn.v_proj",
+      "model.layers.16.self_attn.q_proj",
+      "model.layers.16.self_attn.v_proj",
+      "model.layers.17.self_attn.q_proj",
+      "model.layers.17.self_attn.v_proj",
+      "model.layers.18.self_attn.q_proj",
+      "model.layers.18.self_attn.v_proj",
+      "model.layers.19.self_attn.q_proj",
+      "model.layers.19.self_attn.v_proj",
+      "model.layers.20.self_attn.q_proj",
+      "model.layers.20.self_attn.v_proj",
+      "model.layers.21.self_attn.q_proj",
+      "model.layers.21.self_attn.v_proj",
+      "model.layers.22.self_attn.q_proj",
+      "model.layers.22.self_attn.v_proj",
+      "model.layers.23.self_attn.q_proj",
+      "model.layers.23.self_attn.v_proj",
+      "model.layers.24.self_attn.q_proj",
+      "model.layers.24.self_attn.v_proj",
+      "model.layers.25.self_attn.q_proj",
+      "model.layers.25.self_attn.v_proj",
+      "model.layers.26.self_attn.q_proj",
+      "model.layers.26.self_attn.v_proj",
+      "model.layers.27.self_attn.q_proj",
+      "model.layers.27.self_attn.v_proj",
+      "model.layers.28.self_attn.q_proj",
+      "model.layers.28.self_attn.v_proj",
+      "model.layers.29.self_attn.q_proj",
+      "model.layers.29.self_attn.v_proj"
+    ],
+    "training_data": "benchmarks/swr05/training.jsonl",
+    "training_data_sha256": "b357d9876ab60b7434001b392e3f033042cb70b249e669c6d8342fae444ef020",
+    "training_split": "train",
+    "validation_split": "validation"
+  },
+  "created_at": "2026-12-30T20:00:43.294969+00:00",
+  "duration_seconds": 18.14441999399969,
+  "foundation": {
+    "path": "models/swr06/SmolLM2-135M-Instruct.Q4_1.gguf",
+    "sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53",
+    "unchanged": true
+  },
+  "hardware": {
+    "device": "cpu",
+    "memory": {
+      "peak_rss_bytes": 1944735744,
+      "rss_bytes": 1879330816
+    },
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "torch_threads": 2
+  },
+  "history": [
+    {
+      "input_tokens": 56,
+      "loss": 1.778091549873352,
+      "memory": {
+        "peak_rss_bytes": 1510821888,
+        "rss_bytes": 1482702848
+      },
+      "prompt_tokens": 50,
+      "seconds": 0.45878074299980653,
+      "step": 1,
+      "supervised_tokens": 6,
+      "training_id": "stage2-intermediate-linear_equations-0182",
+      "truncated": false
+    },
+    {
+      "input_tokens": 67,
+      "loss": 3.960639476776123,
+      "memory": {
+        "peak_rss_bytes": 1597145088,
+        "rss_bytes": 1557913600
+      },
+      "prompt_tokens": 62,
+      "seconds": 0.5260853789986868,
+      "step": 2,
+      "supervised_tokens": 5,
+      "training_id": "sft-v1-functions-0165",
+      "truncated": false
+    },
+    {
+      "input_tokens": 43,
+      "loss": 3.0990216732025146,
+      "memory": {
+        "peak_rss_bytes": 1597145088,
+        "rss_bytes": 1576751104
+      },
+      "prompt_tokens": 39,
+      "seconds": 0.4032571520001511,
+      "step": 3,
+      "supervised_tokens": 4,
+      "training_id": "stage1-basic-arithmetic-0219",
+      "truncated": false
+    },
+    {
+      "input_tokens": 119,
+      "loss": 2.1278223991394043,
+      "memory": {
+        "peak_rss_bytes": 1713676288,
+        "rss_bytes": 1643626496
+      },
+      "prompt_tokens": 42,
+      "seconds": 0.575702457999796,
+      "step": 4,
+      "supervised_tokens": 77,
+      "training_id": "tool-v1-percent-0048",
+      "truncated": false
+    },
+    {
+      "input_tokens": 152,
+      "loss": 1.2073107957839966,
+      "memory": {
+        "peak_rss_bytes": 1877446656,
+        "rss_bytes": 1787932672
+      },
+      "prompt_tokens": 51,
+      "seconds": 0.7806063720017846,
+      "step": 5,
+      "supervised_tokens": 101,
+      "training_id": "sft-v2-quadratic-01037",
+      "truncated": false
+    },
+    {
+      "input_tokens": 124,
+      "loss": 2.312541961669922,
+      "memory": {
+        "peak_rss_bytes": 1877446656,
+        "rss_bytes": 1855410176
+      },
+      "prompt_tokens": 54,
+      "seconds": 0.5710554350007442,
+      "step": 6,
+      "supervised_tokens": 70,
+      "training_id": "tool-v1-average-0062",
+      "truncated": false
+    },
+    {
+      "input_tokens": 57,
+      "loss": 1.187364935874939,
+      "memory": {
+        "peak_rss_bytes": 1877446656,
+        "rss_bytes": 1855410176
+      },
+      "prompt_tokens": 51,
+      "seconds": 0.3964115300004778,
+      "step": 7,
+      "supervised_tokens": 6,
+      "training_id": "stage2-intermediate-linear_equations-0000",
+      "truncated": false
+    },
+    {
+      "input_tokens": 56,
+      "loss": 1.1652138233184814,
+      "memory": {
+        "peak_rss_bytes": 1877446656,
+        "rss_bytes": 1782456320
+      },
+      "prompt_tokens": 50,
+      "seconds": 0.4499838899992028,
+      "step": 8,
+      "supervised_tokens": 6,
+      "training_id": "sft-v1-linear_equations-0069",
+      "truncated": false
+    },
+    {
+      "input_tokens": 54,
+      "loss": 3.8403894901275635,
+      "memory": {
+        "peak_rss_bytes": 1877446656,
+        "rss_bytes": 1782456320
+      },
+      "prompt_tokens": 50,
+      "seconds": 0.4126659720004682,
+      "step": 9,
+      "supervised_tokens": 4,
+      "training_id": "stage2-intermediate-functions-0187",
+      "truncated": false
+    },
+    {
+      "input_tokens": 68,
+      "loss": 3.2718803882598877,
+      "memory": {
+        "peak_rss_bytes": 1877446656,
+        "rss_bytes": 1795702784
+      },
+      "prompt_tokens": 62,
+      "seconds": 0.502431371000057,
+      "step": 10,
+      "supervised_tokens": 6,
+      "training_id": "sft-v1-functions-0041",
+      "truncated": false
+    },
+    {
+      "input_tokens": 67,
+      "loss": 0.9469183087348938,
+      "memory": {
+        "peak_rss_bytes": 1877446656,
+        "rss_bytes": 1795702784
+      },
+      "prompt_tokens": 52,
+      "seconds": 0.42304779500045697,
+      "step": 11,
+      "supervised_tokens": 15,
+      "training_id": "stage3-advanced-differentiation-0010",
+      "truncated": false
+    },
+    {
+      "input_tokens": 55,
+      "loss": 0.6368826031684875,
+      "memory": {
+        "peak_rss_bytes": 1877446656,
+        "rss_bytes": 1795702784
+      },
+      "prompt_tokens": 49,
+      "seconds": 0.421811305999654,
+      "step": 12,
+      "supervised_tokens": 6,
+      "training_id": "stage2-intermediate-linear_equations-0075",
+      "truncated": false
+    },
+    {
+      "input_tokens": 87,
+      "loss": 1.293928623199463,
+      "memory": {
+        "peak_rss_bytes": 1877446656,
+        "rss_bytes": 1800372224
+      },
+      "prompt_tokens": 48,
+      "seconds": 0.5336575620003714,
+      "step": 13,
+      "supervised_tokens": 39,
+      "training_id": "sft-v2-arithmetic-00240",
+      "truncated": false
+    },
+    {
+      "input_tokens": 153,
+      "loss": 1.2180086374282837,
+      "memory": {
+        "peak_rss_bytes": 1920602112,
+        "rss_bytes": 1830555648
+      },
+      "prompt_tokens": 51,
+      "seconds": 0.7780545299992809,
+      "step": 14,
+      "supervised_tokens": 102,
+      "training_id": "sft-v2-quadratic-00934",
+      "truncated": false
+    },
+    {
+      "input_tokens": 121,
+      "loss": 2.2173149585723877,
+      "memory": {
+        "peak_rss_bytes": 1920602112,
+        "rss_bytes": 1870917632
+      },
+      "prompt_tokens": 51,
+      "seconds": 0.563677555999675,
+      "step": 15,
+      "supervised_tokens": 70,
+      "training_id": "tool-v1-average-0003",
+      "truncated": false
+    },
+    {
+      "input_tokens": 54,
+      "loss": 2.710827112197876,
+      "memory": {
+        "peak_rss_bytes": 1920602112,
+        "rss_bytes": 1870917632
+      },
+      "prompt_tokens": 49,
+      "seconds": 0.40859796299992013,
+      "step": 16,
+      "supervised_tokens": 5,
+      "training_id": "sft-v1-functions-0176",
+      "truncated": false
+    },
+    {
+      "input_tokens": 147,
+      "loss": 1.4564744234085083,
+      "memory": {
+        "peak_rss_bytes": 1939042304,
+        "rss_bytes": 1852653568
+      },
+      "prompt_tokens": 50,
+      "seconds": 0.7252044230008323,
+      "step": 17,
+      "supervised_tokens": 97,
+      "training_id": "sft-v2-probability-01713",
+      "truncated": false
+    },
+    {
+      "input_tokens": 64,
+      "loss": 1.6218267679214478,
+      "memory": {
+        "peak_rss_bytes": 1939042304,
+        "rss_bytes": 1852653568
+      },
+      "prompt_tokens": 38,
+      "seconds": 0.34613057499882416,
+      "step": 18,
+      "supervised_tokens": 26,
+      "training_id": "reasoning-v1-number_theory-0064",
+      "truncated": false
+    },
+    {
+      "input_tokens": 58,
+      "loss": 3.286092758178711,
+      "memory": {
+        "peak_rss_bytes": 1939042304,
+        "rss_bytes": 1852653568
+      },
+      "prompt_tokens": 51,
+      "seconds": 0.4065536849993805,
+      "step": 19,
+      "supervised_tokens": 7,
+      "training_id": "sft-v1-integration-0080",
+      "truncated": false
+    },
+    {
+      "input_tokens": 136,
+      "loss": 1.0760306119918823,
+      "memory": {
+        "peak_rss_bytes": 1939042304,
+        "rss_bytes": 1850392576
+      },
+      "prompt_tokens": 50,
+      "seconds": 0.639498023001579,
+      "step": 20,
+      "supervised_tokens": 86,
+      "training_id": "sft-v2-algebra-00577",
+      "truncated": false
+    },
+    {
+      "input_tokens": 75,
+      "loss": 0.7177870869636536,
+      "memory": {
+        "peak_rss_bytes": 1939042304,
+        "rss_bytes": 1850392576
+      },
+      "prompt_tokens": 56,
+      "seconds": 0.4070602270003292,
+      "step": 21,
+      "supervised_tokens": 19,
+      "training_id": "stage3-advanced-differentiation-0127",
+      "truncated": false
+    },
+    {
+      "input_tokens": 160,
+      "loss": 0.9711101055145264,
+      "memory": {
+        "peak_rss_bytes": 1944735744,
+        "rss_bytes": 1850503168
+      },
+      "prompt_tokens": 53,
+      "seconds": 0.7751572710003529,
+      "step": 22,
+      "supervised_tokens": 107,
+      "training_id": "sft-v2-quadratic-01002",
+      "truncated": false
+    },
+    {
+      "input_tokens": 126,
+      "loss": 1.9610722064971924,
+      "memory": {
+        "peak_rss_bytes": 1944735744,
+        "rss_bytes": 1822834688
+      },
+      "prompt_tokens": 55,
+      "seconds": 0.5961526179999055,
+      "step": 23,
+      "supervised_tokens": 71,
+      "training_id": "tool-v1-average-0030",
+      "truncated": false
+    },
+    {
+      "input_tokens": 47,
+      "loss": 2.690380096435547,
+      "memory": {
+        "peak_rss_bytes": 1944735744,
+        "rss_bytes": 1822834688
+      },
+      "prompt_tokens": 41,
+      "seconds": 0.4771097480006574,
+      "step": 24,
+      "supervised_tokens": 6,
+      "training_id": "stage2-intermediate-number_theory-0245",
+      "truncated": false
+    },
+    {
+      "input_tokens": 61,
+      "loss": 1.7438106536865234,
+      "memory": {
+        "peak_rss_bytes": 1944735744,
+        "rss_bytes": 1822834688
+      },
+      "prompt_tokens": 48,
+      "seconds": 0.35782263500004774,
+      "step": 25,
+      "supervised_tokens": 13,
+      "training_id": "stage1-basic-geometry-0116",
+      "truncated": false
+    },
+    {
+      "input_tokens": 106,
+      "loss": 1.5516830682754517,
+      "memory": {
+        "peak_rss_bytes": 1944735744,
+        "rss_bytes": 1822834688
+      },
+      "prompt_tokens": 48,
+      "seconds": 0.5370870620008645,
+      "step": 26,
+      "supervised_tokens": 58,
+      "training_id": "sft-v2-arithmetic-00241",
+      "truncated": false
+    },
+    {
+      "input_tokens": 145,
+      "loss": 0.8589989542961121,
+      "memory": {
+        "peak_rss_bytes": 1944735744,
+        "rss_bytes": 1851215872
+      },
+      "prompt_tokens": 52,
+      "seconds": 0.7212917130000278,
+      "step": 27,
+      "supervised_tokens": 93,
+      "training_id": "sft-v2-algebra-00665",
+      "truncated": false
+    },
+    {
+      "input_tokens": 56,
+      "loss": 0.7815358638763428,
+      "memory": {
+        "peak_rss_bytes": 1944735744,
+        "rss_bytes": 1851215872
+      },
+      "prompt_tokens": 50,
+      "seconds": 0.43891641900154355,
+      "step": 28,
+      "supervised_tokens": 6,
+      "training_id": "stage2-intermediate-linear_equations-0194",
+      "truncated": false
+    },
+    {
+      "input_tokens": 55,
+      "loss": 1.6915817260742188,
+      "memory": {
+        "peak_rss_bytes": 1944735744,
+        "rss_bytes": 1851215872
+      },
+      "prompt_tokens": 50,
+      "seconds": 0.4619054700015113,
+      "step": 29,
+      "supervised_tokens": 5,
+      "training_id": "stage2-intermediate-functions-0053",
+      "truncated": false
+    },
+    {
+      "input_tokens": 56,
+      "loss": 0.6761919856071472,
+      "memory": {
+        "peak_rss_bytes": 1944735744,
+        "rss_bytes": 1851215872
+      },
+      "prompt_tokens": 50,
+      "seconds": 0.38748120499985816,
+      "step": 30,
+      "supervised_tokens": 6,
+      "training_id": "sft-v1-linear_equations-0131",
+      "truncated": false
+    },
+    {
+      "input_tokens": 144,
+      "loss": 0.7881621718406677,
+      "memory": {
+        "peak_rss_bytes": 1944735744,
+        "rss_bytes": 1879330816
+      },
+      "prompt_tokens": 51,
+      "seconds": 0.6750193039988517,
+      "step": 31,
+      "supervised_tokens": 93,
+      "training_id": "sft-v2-algebra-00558",
+      "truncated": false
+    },
+    {
+      "input_tokens": 57,
+      "loss": 1.1865135431289673,
+      "memory": {
+        "peak_rss_bytes": 1944735744,
+        "rss_bytes": 1879330816
+      },
+      "prompt_tokens": 51,
+      "seconds": 0.33608395400005975,
+      "step": 32,
+      "supervised_tokens": 6,
+      "training_id": "stage2-intermediate-linear_equations-0094",
+      "truncated": false
+    }
+  ],
+  "limitations": "LoRA adapter plus immutable external GGUF base; not native Silverwing pretraining and not production-qualified by training completion alone.",
+  "qualification_prompt_exact_overlap": [],
+  "runtime": {
+    "torch": "2.5.1+cu124",
+    "transformers": "4.57.6"
+  },
+  "schema_version": "swr06-adaptation-report-v1",
+  "status": "completed_fixed_final_step",
+  "steps_done": 32,
+  "training_examples": [
+    {
+      "id": "stage2-intermediate-linear_equations-0182",
+      "source": "experiments/curriculum/stage2-intermediate.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v1-functions-0165",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "stage1-basic-arithmetic-0219",
+      "source": "experiments/curriculum/stage1-basic.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "tool-v1-percent-0048",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v2-quadratic-01037",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "tool-v1-average-0062",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "stage2-intermediate-linear_equations-0000",
+      "source": "experiments/curriculum/stage2-intermediate.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v1-linear_equations-0069",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "stage2-intermediate-functions-0187",
+      "source": "experiments/curriculum/stage2-intermediate.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v1-functions-0041",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "stage3-advanced-differentiation-0010",
+      "source": "experiments/curriculum/stage3-advanced.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "stage2-intermediate-linear_equations-0075",
+      "source": "experiments/curriculum/stage2-intermediate.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v2-arithmetic-00240",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v2-quadratic-00934",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "tool-v1-average-0003",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v1-functions-0176",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v2-probability-01713",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "reasoning-v1-number_theory-0064",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v1-integration-0080",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v2-algebra-00577",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "stage3-advanced-differentiation-0127",
+      "source": "experiments/curriculum/stage3-advanced.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v2-quadratic-01002",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "tool-v1-average-0030",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "stage2-intermediate-number_theory-0245",
+      "source": "experiments/curriculum/stage2-intermediate.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "stage1-basic-geometry-0116",
+      "source": "experiments/curriculum/stage1-basic.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v2-arithmetic-00241",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v2-algebra-00665",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "stage2-intermediate-linear_equations-0194",
+      "source": "experiments/curriculum/stage2-intermediate.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "stage2-intermediate-functions-0053",
+      "source": "experiments/curriculum/stage2-intermediate.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v1-linear_equations-0131",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "sft-v2-algebra-00558",
+      "source": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "split": "train"
+    },
+    {
+      "id": "stage2-intermediate-linear_equations-0094",
+      "source": "experiments/curriculum/stage2-intermediate.jsonl",
+      "split": "train"
+    }
+  ],
+  "validation": {
+    "mean_loss": 2.860042318701744,
+    "records": [
+      {
+        "id": "code-style-03-000",
+        "loss": 3.906240463256836
+      },
+      {
+        "id": "code-style-07-000",
+        "loss": 5.6255879402160645
+      },
+      {
+        "id": "gen-fact-algebra-19-002",
+        "loss": 1.109513282775879
+      },
+      {
+        "id": "gen-fact-numbers-16-003",
+        "loss": 1.770926594734192
+      },
+      {
+        "id": "gen-fact-water-12-001",
+        "loss": 0.8849416971206665
+      },
+      {
+        "id": "gen-fact-world-15-003",
+        "loss": 1.593680739402771
+      },
+      {
+        "id": "gen-farewell-05-000",
+        "loss": 4.1563310623168945
+      },
+      {
+        "id": "gen-farewell-05-004",
+        "loss": 3.8331167697906494
+      }
+    ],
+    "used_for_checkpoint_selection": false
+  }
+}

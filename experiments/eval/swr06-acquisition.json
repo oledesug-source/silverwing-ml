@@ -1,0 +1,26 @@
+{
+  "artifact": {
+    "bytes": 98362432,
+    "path": "models/swr06/SmolLM2-135M-Instruct.Q4_1.gguf",
+    "sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53",
+    "upstream_hash_match": true
+  },
+  "conversion": "QuantFactory/SmolLM2-135M-Instruct-GGUF Q4_1",
+  "foundation": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "large_candidates_acquired": false,
+  "official_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "pinned_conversion_revision": "ab810cf68114990406fdf996510dd3d3c6adbdf5",
+  "remote_inference": false,
+  "schema_version": "swr06-acquisition-v1",
+  "source_metadata": [
+    "https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true",
+    "https://huggingface.co/api/models/QuantFactory/SmolLM2-135M-Instruct-GGUF?blobs=true",
+    "https://pypi.org/pypi/llm-smollm2/0.1.2/json"
+  ],
+  "wheel": {
+    "inspected": true,
+    "path": "/tmp/swr06-packages/llm_smollm2-0.1.2-py3-none-any.whl",
+    "plugin_installed": false,
+    "sha256": "bcc81830d10ce7d9e76640cad826a4b79ed3e4547c78a0be5c4f2fb0e2448c70"
+  }
+}

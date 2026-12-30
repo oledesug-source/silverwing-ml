@@ -1,0 +1,58 @@
+{
+  "schema_version": "swr05-contamination-audit-v1",
+  "held_out_prompt_count": 932,
+  "source_records": 15809,
+  "unique_examples": 11809,
+  "eligible_before_context_filter": 4747,
+  "emitted_records": 3916,
+  "train_records": 3551,
+  "validation_records": 365,
+  "train_validation_id_overlap": [],
+  "emitted_held_out_prompt_overlap": [],
+  "excluded": {
+    "conflicting_duplicate_prompt": 5781,
+    "exceeds_128_token_block": 831,
+    "held_out_prompt_overlap": 303
+  },
+  "sources": [
+    {
+      "path": "benchmarks/swr05/source/sft-v3-all.jsonl",
+      "sha256": "cab6b4a8aa1ce0d38fb246b2d7489a6bedee8e9b88a40968e7bbdfab431b224e",
+      "records": 8780
+    },
+    {
+      "path": "experiments/sft/sft-v1-combined.jsonl",
+      "sha256": "e2c5e02599b6ce63e7cbd92e316f0355a87484b8154f1f01b0cd413870865448",
+      "records": 3000
+    },
+    {
+      "path": "experiments/reasoning/reasoning-v1-sft.jsonl",
+      "sha256": "2e4673d5ea56de8a40f64950da383631b323a900c5cfb7290091c743e2569444",
+      "records": 1000
+    },
+    {
+      "path": "experiments/curriculum/stage1-basic.jsonl",
+      "sha256": "e95fcdc9ffa9975a2f6093719d0a6723c662323122d863d2aa136d88e7cd2692",
+      "records": 1002
+    },
+    {
+      "path": "experiments/curriculum/stage2-intermediate.jsonl",
+      "sha256": "12b0641add5937bc95b315d8ddc1fbd9b90ccd5feb185a2b56dc3c1c30470777",
+      "records": 1000
+    },
+    {
+      "path": "experiments/curriculum/stage3-advanced.jsonl",
+      "sha256": "9046458caf6643d2f287945638be0231e34b72be02459d8e66d3b9efeb5ae780",
+      "records": 1002
+    },
+    {
+      "path": "benchmarks/swr03/training.jsonl",
+      "sha256": "9a0391bd1a8518eda86b55638211f558a557b94896cfd12868102f335ffc2125",
+      "records": 35
+    }
+  ],
+  "source_remote_commit": "890857c2890804c397dbad822af73eef728d7a91",
+  "dataset_path": "benchmarks/swr05/training.jsonl",
+  "dataset_sha256": "b357d9876ab60b7434001b392e3f033042cb70b249e669c6d8342fae444ef020",
+  "method": "normalized NFKC/casefold/whitespace prompt equality; conflicting duplicate prompts excluded; disjoint stable-ID split; actual tokenizer context check"
+}

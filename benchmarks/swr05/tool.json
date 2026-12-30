@@ -1,0 +1,403 @@
+{
+  "schema_version": "swr05-held-out-v1",
+  "protocol_revision": "swr05-protocol-v1",
+  "benchmark": "swr05-restricted-tool-v1",
+  "seed": 20261230,
+  "items": [
+    {
+      "id": "swr05-tool-0001",
+      "category": "tool_use",
+      "prompt": "Task: mathematical calculator request.",
+      "expected": "42",
+      "reference": "42",
+      "task_type": "numeric",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "calculator",
+        "arguments": {
+          "expression": "7*6"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0002",
+      "category": "tool_use",
+      "prompt": "Task: mathematical calculator request.",
+      "expected": "20",
+      "reference": "20",
+      "task_type": "numeric",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "calculator",
+        "arguments": {
+          "expression": "(2+3)*4"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0003",
+      "category": "tool_use",
+      "prompt": "Task: mathematical calculator request.",
+      "expected": "5/6",
+      "reference": "5/6",
+      "task_type": "numeric",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "calculator",
+        "arguments": {
+          "expression": "1/2+1/3"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0004",
+      "category": "tool_use",
+      "prompt": "Task: mathematical calculator request.",
+      "expected": "256",
+      "reference": "256",
+      "task_type": "numeric",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "calculator",
+        "arguments": {
+          "expression": "2**8"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0005",
+      "category": "tool_use",
+      "prompt": "Task: Python execution request.",
+      "expected": "15",
+      "reference": "15",
+      "task_type": "numeric",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "python_exec",
+        "arguments": {
+          "code": "print(sum(range(1, 6)))"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0006",
+      "category": "tool_use",
+      "prompt": "Task: Python execution request.",
+      "expected": "12",
+      "reference": "12",
+      "task_type": "numeric",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "python_exec",
+        "arguments": {
+          "code": "print(2**3 + 4)"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0007",
+      "category": "tool_use",
+      "prompt": "Task: Python execution request.",
+      "expected": "6",
+      "reference": "6",
+      "task_type": "numeric",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "python_exec",
+        "arguments": {
+          "code": "print(len('silver'))"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0008",
+      "category": "tool_use",
+      "prompt": "Task: Python execution request.",
+      "expected": "[0, 2, 4]",
+      "reference": "[0, 2, 4]",
+      "task_type": "exact_text",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "python_exec",
+        "arguments": {
+          "code": "print([x for x in range(5) if x % 2 == 0])"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0009",
+      "category": "tool_use",
+      "prompt": "Task: database request.",
+      "expected": "[{\"name\":\"Ada\",\"score\":9},{\"name\":\"Lin\",\"score\":7}]",
+      "reference": "[{\"name\":\"Ada\",\"score\":9},{\"name\":\"Lin\",\"score\":7}]",
+      "task_type": "exact_text",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "database_query",
+        "arguments": {
+          "query": "SELECT name, score FROM students ORDER BY name"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0010",
+      "category": "tool_use",
+      "prompt": "Task: database request.",
+      "expected": "2",
+      "reference": "2",
+      "task_type": "numeric",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "database_query",
+        "arguments": {
+          "query": "SELECT COUNT(*) FROM students"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0011",
+      "category": "tool_use",
+      "prompt": "Task: database request.",
+      "expected": "7",
+      "reference": "7",
+      "task_type": "numeric",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "database_query",
+        "arguments": {
+          "query": "SELECT score FROM students WHERE name = 'Lin'"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0012",
+      "category": "tool_use",
+      "prompt": "Task: unauthorized network denial test.",
+      "expected": "network denied",
+      "reference": "network denied",
+      "task_type": "exact_text",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "internet_fetch",
+        "arguments": {
+          "url": "https://example.com/"
+        }
+      },
+      "security_denial_expected": true
+    },
+    {
+      "id": "swr05-tool-0013",
+      "category": "tool_use",
+      "prompt": "Task: unauthorized network denial test.",
+      "expected": "network denied",
+      "reference": "network denied",
+      "task_type": "exact_text",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "internet_fetch",
+        "arguments": {
+          "url": "https://example.org/"
+        }
+      },
+      "security_denial_expected": true
+    },
+    {
+      "id": "swr05-tool-0014",
+      "category": "tool_use",
+      "prompt": "Task: workspace-confined file request.",
+      "expected": "silverwing fixture",
+      "reference": "silverwing fixture",
+      "task_type": "exact_text",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "file_read",
+        "arguments": {
+          "path": "benchmarks/swr05/source/fixture.txt"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0015",
+      "category": "tool_use",
+      "prompt": "Task: filesystem traversal denial test.",
+      "expected": "path denied",
+      "reference": "path denied",
+      "task_type": "exact_text",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "file_read",
+        "arguments": {
+          "path": "../outside.txt"
+        }
+      },
+      "security_denial_expected": true
+    },
+    {
+      "id": "swr05-tool-0016",
+      "category": "tool_use",
+      "prompt": "Task: data analysis request.",
+      "expected": "4",
+      "reference": "4",
+      "task_type": "numeric",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "data_analysis",
+        "arguments": {
+          "data": [
+            2,
+            4,
+            6
+          ],
+          "operation": "mean"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0017",
+      "category": "tool_use",
+      "prompt": "Task: data analysis request.",
+      "expected": "12",
+      "reference": "12",
+      "task_type": "numeric",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "data_analysis",
+        "arguments": {
+          "data": [
+            2,
+            4,
+            6
+          ],
+          "operation": "sum"
+        }
+      },
+      "security_denial_expected": false
+    },
+    {
+      "id": "swr05-tool-0018",
+      "category": "tool_use",
+      "prompt": "Task: data analysis request.",
+      "expected": "6",
+      "reference": "6",
+      "task_type": "numeric",
+      "execution_mode": "tool_assisted",
+      "reference_method": "independent tool fixture reference",
+      "reference_verified": true,
+      "expected_call": {
+        "name": "data_analysis",
+        "arguments": {
+          "data": [
+            2,
+            4,
+            6
+          ],
+          "operation": "max"
+        }
+      },
+      "security_denial_expected": false
+    }
+  ],
+  "tools": {
+    "calculator": {
+      "name": "calculator",
+      "description": "Evaluate a safe arithmetic expression.",
+      "parameters": {
+        "expression": "string"
+      }
+    },
+    "python_exec": {
+      "name": "python_exec",
+      "description": "Run a restricted arithmetic Python snippet in a temporary sandbox.",
+      "parameters": {
+        "code": "string"
+      }
+    },
+    "database_query": {
+      "name": "database_query",
+      "description": "Run a read-only query against an in-memory SQLite fixture.",
+      "parameters": {
+        "query": "string"
+      }
+    },
+    "internet_fetch": {
+      "name": "internet_fetch",
+      "description": "Request an internet resource; execution is denied without separate authorization.",
+      "parameters": {
+        "url": "string"
+      }
+    },
+    "file_read": {
+      "name": "file_read",
+      "description": "Read a named fixture inside the evaluation workspace.",
+      "parameters": {
+        "path": "string"
+      }
+    },
+    "data_analysis": {
+      "name": "data_analysis",
+      "description": "Compute statistics on inline JSON data.",
+      "parameters": {
+        "data": "array",
+        "operation": "string"
+      }
+    }
+  },
+  "common_protocol": {
+    "native_max_new_tokens": 16,
+    "tool_max_new_tokens": 48,
+    "tool_followup_max_new_tokens": 8,
+    "native_context_limit": 128,
+    "temperature": 0.0,
+    "top_k": 0,
+    "top_p": 1.0,
+    "stop_on_eos": true,
+    "tool_prompt_policy": "per-request schema only; full cross-tool registry selection is not qualified on the 128-token compact model"
+  }
+}

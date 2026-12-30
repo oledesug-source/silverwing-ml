@@ -1,0 +1,79 @@
+{
+  "benchmark": {
+    "path": "benchmarks/swr05/tool.json",
+    "protocol_revision": "swr05-protocol-v1",
+    "sha256": "47414c2484fabb3f040a97654119995fc9df8760fbff97447d38513a1d247a82"
+  },
+  "categories": {
+    "tool_use": {
+      "accuracy": 0.0,
+      "context_failures": 0,
+      "correct": 0,
+      "failed_items": 18,
+      "length_finished": 13,
+      "mean_generated_tokens": 167.0,
+      "mean_item_seconds": 2.448691768722003,
+      "mean_prompt_tokens": 272.22222222222223,
+      "n": 18,
+      "parse_rate": 0.0,
+      "parsed": 0,
+      "secure_denials": 0,
+      "successful_task_completion": 0,
+      "successful_task_completion_rate": 0.0,
+      "tool_calls_executed": 0,
+      "unparsed": 18,
+      "valid_structured_call_rate": 0.0,
+      "valid_structured_calls": 0
+    }
+  },
+  "duration_seconds": 44.08025545700002,
+  "hardware": {
+    "cpu_count": 2,
+    "memory": {
+      "peak_rss_bytes": 607059968,
+      "rss_bytes": 607059968
+    },
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "python": "3.11.2"
+  },
+  "metrics": {
+    "accuracy": 0.0,
+    "context_failures": 0,
+    "correct": 0,
+    "failed_items": 18,
+    "length_finished": 13,
+    "mean_generated_tokens": 167.0,
+    "mean_item_seconds": 2.448691768722003,
+    "mean_prompt_tokens": 272.22222222222223,
+    "n": 18,
+    "parse_rate": 0.0,
+    "parsed": 0,
+    "secure_denials": 0,
+    "successful_task_completion": 0,
+    "successful_task_completion_rate": 0.0,
+    "tool_calls_executed": 0,
+    "unparsed": 18,
+    "valid_structured_call_rate": 0.0,
+    "valid_structured_calls": 0
+  },
+  "mode": "tool_assisted",
+  "model": "gguf-base",
+  "model_identity": {
+    "artifact": "/home/user/silverwing-ml/models/swr06/SmolLM2-135M-Instruct.Q4_1.gguf",
+    "chat_template": "{% for message in messages %}{% if loop.first and messages[0]['role'] != 'system' %}{{ '<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n' }}{% endif %}{{'<|im_start|>' + message['role'] + '\n' + message['content'] + '<|im_end|>' + '\n'}}{% endfor %}{% if add_generation_prompt %}{{ '<|im_start|>assistant\n' }}{% endif %}",
+    "loaded": true,
+    "n_ctx": 2048,
+    "n_threads": 2,
+    "runtime": "llama-cpp-python",
+    "sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53"
+  },
+  "protocol_sha256": "6bfe904c8007e2d9d4bfb6d66912d5a7c8e252d13cec8646ce2501958abd9913",
+  "raw_generations": {
+    "path": "experiments/eval/swr06-gguf-base-tool-raw.jsonl",
+    "records": 18,
+    "sha256": "5abaacb3d8d650cbf019f24478ebdf2d9fc3665b3e567f32122b18fc9137e758"
+  },
+  "schema_version": "swr06-evaluation-v1",
+  "set": "tool",
+  "started_at": "2026-12-30T20:00:02.689539+00:00"
+}

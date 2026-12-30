@@ -1,0 +1,350 @@
+{
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "detail": {
+        "files": [
+          {
+            "path": "benchmarks/swr05/contamination-audit.json",
+            "sha256": "2556325728e41ee649c785beb5a02d496eb8b1175580843b0d302b3f34a001dd"
+          },
+          {
+            "path": "benchmarks/swr05/fixture.txt",
+            "sha256": "0cac642035447271b937fafd843d697f6e9a16547e096ae2ed60da825cfff54b"
+          },
+          {
+            "path": "benchmarks/swr05/general.json",
+            "sha256": "e5e0cb67d94df00906070888bb89bae284760af2b468889bfcc98e1a6eff2d1d"
+          },
+          {
+            "path": "benchmarks/swr05/math.json",
+            "sha256": "7b7aee77908ceee22412168921bc173ee311e2eda8b6c22e14fbe208f3c774fd"
+          },
+          {
+            "path": "benchmarks/swr05/regression.json",
+            "sha256": "18af7182a23a41811a341024de47b44bf5247e527bafabb626eaf0332c5a2046"
+          },
+          {
+            "path": "benchmarks/swr05/source/fixture.txt",
+            "sha256": "0cac642035447271b937fafd843d697f6e9a16547e096ae2ed60da825cfff54b"
+          },
+          {
+            "path": "benchmarks/swr05/source/sft-v3-all.jsonl",
+            "sha256": "cab6b4a8aa1ce0d38fb246b2d7489a6bedee8e9b88a40968e7bbdfab431b224e"
+          },
+          {
+            "path": "benchmarks/swr05/source/unified-v2.jsonl",
+            "sha256": "be6d8b9fe68d43e574df69f7797c1f90cc0229834a0717345471a8689ee865da"
+          },
+          {
+            "path": "benchmarks/swr05/tool.json",
+            "sha256": "47414c2484fabb3f040a97654119995fc9df8760fbff97447d38513a1d247a82"
+          },
+          {
+            "path": "benchmarks/swr05/training.jsonl",
+            "sha256": "b357d9876ab60b7434001b392e3f033042cb70b249e669c6d8342fae444ef020"
+          },
+          {
+            "path": "benchmarks/swr05/unified-diagnostic.json",
+            "sha256": "0fa1a27b02eb5256788a2a59ac7e50ae00034ba16ba3190136fa1cabf22b5940"
+          }
+        ],
+        "manifest_sha256": "e466b7bc9037599b04e95ceb339add56edac80df31e6cd647cca1936f151dcd4"
+      },
+      "id": "frozen_manifest_and_files",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bytes": 98362432,
+        "path": "models/swr06/SmolLM2-135M-Instruct.Q4_1.gguf",
+        "sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53"
+      },
+      "id": "acquired_foundation_hash_and_provenance",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bytes": 4629,
+        "path": "SW-R06-FOUNDATION-ACQUISITION.md"
+      },
+      "id": "deliverable_SW-R06-FOUNDATION-ACQUISITION.md",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bytes": 2203,
+        "path": "SW-R06-RUNTIME-QUALIFICATION.md"
+      },
+      "id": "deliverable_SW-R06-RUNTIME-QUALIFICATION.md",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bytes": 47711,
+        "path": "SW-R06-BASELINE-EVALUATION.json"
+      },
+      "id": "deliverable_SW-R06-BASELINE-EVALUATION.json",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bytes": 4243,
+        "path": "SW-R06-MODEL-COMPARISON.md"
+      },
+      "id": "deliverable_SW-R06-MODEL-COMPARISON.md",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bytes": 4118,
+        "path": "SW-R06-CAPABILITY-EVIDENCE.md"
+      },
+      "id": "deliverable_SW-R06-CAPABILITY-EVIDENCE.md",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bytes": 4789,
+        "path": "SW-R06-ADAPTATION-REPORT.md"
+      },
+      "id": "deliverable_SW-R06-ADAPTATION-REPORT.md",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bytes": 83818,
+        "path": "SW-R06-TOOL-USE-RESULTS.json"
+      },
+      "id": "deliverable_SW-R06-TOOL-USE-RESULTS.json",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bytes": 5191,
+        "path": "SW-R06-CHECKPOINT-INTEGRITY.json"
+      },
+      "id": "deliverable_SW-R06-CHECKPOINT-INTEGRITY.json",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bytes": 17570,
+        "path": "SW-R06-MODEL-REGISTRY.json"
+      },
+      "id": "deliverable_SW-R06-MODEL-REGISTRY.json",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bytes": 1588,
+        "path": "SW-R06-COMPUTE-REPORT.md"
+      },
+      "id": "deliverable_SW-R06-COMPUTE-REPORT.md",
+      "passed": true
+    },
+    {
+      "detail": {
+        "bytes": 12422,
+        "path": "SW-R06-COMPLETION-GATE.json"
+      },
+      "id": "deliverable_SW-R06-COMPLETION-GATE.json",
+      "passed": true
+    },
+    {
+      "detail": {
+        "items": 550,
+        "path": "benchmarks/swr05/math.json",
+        "sha256": "7b7aee77908ceee22412168921bc173ee311e2eda8b6c22e14fbe208f3c774fd"
+      },
+      "id": "release_math",
+      "passed": true
+    },
+    {
+      "detail": {
+        "items": 125,
+        "path": "benchmarks/swr05/general.json",
+        "sha256": "e5e0cb67d94df00906070888bb89bae284760af2b468889bfcc98e1a6eff2d1d"
+      },
+      "id": "release_general",
+      "passed": true
+    },
+    {
+      "detail": {
+        "items": 320,
+        "path": "benchmarks/swr05/unified-diagnostic.json",
+        "sha256": "0fa1a27b02eb5256788a2a59ac7e50ae00034ba16ba3190136fa1cabf22b5940"
+      },
+      "id": "release_unified-diagnostic",
+      "passed": true
+    },
+    {
+      "detail": {
+        "items": 49,
+        "path": "benchmarks/swr05/regression.json",
+        "sha256": "18af7182a23a41811a341024de47b44bf5247e527bafabb626eaf0332c5a2046"
+      },
+      "id": "release_regression",
+      "passed": true
+    },
+    {
+      "detail": {
+        "items": 18,
+        "path": "benchmarks/swr05/tool.json",
+        "sha256": "47414c2484fabb3f040a97654119995fc9df8760fbff97447d38513a1d247a82"
+      },
+      "id": "release_tool",
+      "passed": true
+    },
+    {
+      "detail": {
+        "metrics_match": true,
+        "raw_sha256": "5d952122c727848c49e2299ecfbab9407f930e458419a20e9db3458b0d15dea4",
+        "records": 550,
+        "rescore_ok": true
+      },
+      "id": "evidence_gguf-base_math",
+      "passed": true
+    },
+    {
+      "detail": {
+        "metrics_match": true,
+        "raw_sha256": "87686111b90e3e41179fe21e2f166bb7e9a12d9f0057c179b64d387db4bb262d",
+        "records": 125,
+        "rescore_ok": true
+      },
+      "id": "evidence_gguf-base_general",
+      "passed": true
+    },
+    {
+      "detail": {
+        "metrics_match": true,
+        "raw_sha256": "1f874934cb631324a42b848f6d083fd407b290386689fd103836a407b7bb5be6",
+        "records": 320,
+        "rescore_ok": true
+      },
+      "id": "evidence_gguf-base_unified-diagnostic",
+      "passed": true
+    },
+    {
+      "detail": {
+        "metrics_match": true,
+        "raw_sha256": "061806d6a26a77225e1f0ae4f17cd0e4ea44d426d35e7ccd055b96e7534384e3",
+        "records": 46,
+        "rescore_ok": true
+      },
+      "id": "evidence_gguf-base_regression",
+      "passed": true
+    },
+    {
+      "detail": {
+        "metrics_match": true,
+        "raw_sha256": "5abaacb3d8d650cbf019f24478ebdf2d9fc3665b3e567f32122b18fc9137e758",
+        "records": 18,
+        "rescore_ok": true
+      },
+      "id": "evidence_gguf-base_tool",
+      "passed": true
+    },
+    {
+      "detail": {
+        "metrics_match": true,
+        "raw_sha256": "7202885a534224180348be54514d23c0e45a3472161497e51dad16ac9aafa490",
+        "records": 550,
+        "rescore_ok": true
+      },
+      "id": "evidence_adapted_math",
+      "passed": true
+    },
+    {
+      "detail": {
+        "metrics_match": true,
+        "raw_sha256": "143c7949311b1958a158760cc700541d7d4a057eb4e7e47ae59a5ac43b56f83b",
+        "records": 125,
+        "rescore_ok": true
+      },
+      "id": "evidence_adapted_general",
+      "passed": true
+    },
+    {
+      "detail": {
+        "metrics_match": true,
+        "raw_sha256": "6b4b68f7c5bc773b5126f75f5777cc92227951664d45b644c633660dc49abb39",
+        "records": 320,
+        "rescore_ok": true
+      },
+      "id": "evidence_adapted_unified-diagnostic",
+      "passed": true
+    },
+    {
+      "detail": {
+        "metrics_match": true,
+        "raw_sha256": "b0011c078b13a00191e46cf9b8efb75be62fa04f85fc3b65f0e4b2b8bd0d4898",
+        "records": 46,
+        "rescore_ok": true
+      },
+      "id": "evidence_adapted_regression",
+      "passed": true
+    },
+    {
+      "detail": {
+        "metrics_match": true,
+        "raw_sha256": "4595d9f31a2e9eeef723316b66a4803294dff45e1c42ba6eb916708f22b30a50",
+        "records": 18,
+        "rescore_ok": true
+      },
+      "id": "evidence_adapted_tool",
+      "passed": true
+    },
+    {
+      "detail": {
+        "checks_passed": 9,
+        "checks_total": 9
+      },
+      "id": "checkpoint_integrity",
+      "passed": true
+    },
+    {
+      "detail": {
+        "checks": 10,
+        "thinking_supported": false
+      },
+      "id": "runtime_protocol",
+      "passed": true
+    },
+    {
+      "detail": {
+        "adapter_sha256": "df1ff49428b24bc74c15d715b132d5afa05e33f02edb43cf207efe076dff677f",
+        "steps": 32
+      },
+      "id": "adaptation_lineage",
+      "passed": true
+    },
+    {
+      "detail": {
+        "passed": 329,
+        "sha256": "728b5935c5ae707bab653dc1941c633bc97dbdaa150a3267c0105fee301f414e"
+      },
+      "id": "integration_test_log",
+      "passed": true
+    },
+    {
+      "detail": true,
+      "id": "no_capability_or_production_promotion_claim",
+      "passed": true
+    }
+  ],
+  "checks_passed": 33,
+  "checks_total": 33,
+  "generated_at": "2026-12-30T20:39:53.069551+00:00",
+  "method": "Recompute frozen hashes, exact item coverage, native scores, tool calls and metrics, category gates inputs, checkpoint lineage, runtime probes, and no-promotion assertions.",
+  "native_capability_qualified": false,
+  "production_ready": false,
+  "schema_version": "swr06-independent-verification-v1",
+  "scope": {
+    "branch": "arena/052e533b-silverwing-ml",
+    "head": "0f8a0a0a1681b95b3f7f005c523d83bef7fc8c7b"
+  },
+  "scope_note": "Evidence integrity and independent rescoring only; capability thresholds are evaluated separately in SW-R06-COMPLETION-GATE.json.",
+  "tool_capability_qualified": false
+}
