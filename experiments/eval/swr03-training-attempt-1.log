@@ -1,0 +1,18 @@
+step 20/120 loss 5.7048 lr 9.91e-05 grad 8.432439804077148
+step 40/120 loss 6.8384 lr 8.68e-05 grad 7.30286169052124
+step 40 validation loss 6.5372
+step 60/120 loss 5.0411 lr 6.41e-05 grad 8.072800636291504
+step 80/120 loss 5.7545 lr 3.84e-05 grad 7.677516460418701
+step 80 validation loss 6.0211
+Traceback (most recent call last):
+  File "/home/user/silverwing-ml/scripts/swr03_train.py", line 32, in <module>
+    main()
+  File "/home/user/silverwing-ml/scripts/swr03_train.py", line 17, in main
+    report = train_swr03(cfg)
+             ^^^^^^^^^^^^^^^^
+  File "/home/user/silverwing-ml/foundation/swr03/training.py", line 477, in train_swr03
+    best_path = persist(step, eval_loss=result["loss"], filename="best.pt")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/silverwing-ml/foundation/swr03/training.py", line 407, in persist
+    raise FileExistsError(destination)
+FileExistsError: experiments/checkpoints/swr03-native/best.pt

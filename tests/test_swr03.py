@@ -228,6 +228,40 @@ def test_tiny_training_and_exact_resume(tmp_path: Path):
     )
 
 
+def test_fresh_run_can_replace_its_own_best_checkpoint(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    tokenizer = _tokenizer(tmp_path)
+    source_cfg, source_path = _model_config(tmp_path, tokenizer, "tiny-source")
+    target_values = source_cfg.to_dict()
+    target_values["model_name"] = "tiny-target"
+    target_cfg = ModelConfig.from_dict(target_values)
+    target_path = tmp_path / "tiny-target.yaml"
+    target_path.write_text(yaml.safe_dump({"model": target_cfg.to_dict()}), encoding="utf-8")
+    initial = _checkpoint(tmp_path, source_cfg, tokenizer)
+    dataset = _write_records(tmp_path / "training.jsonl", _records())
+    dataset_hash = hashlib.sha256(dataset.read_bytes()).hexdigest()
+    cfg = Swr03TrainingConfig(
+        model_config_path=str(target_path), source_model_config_path=str(source_path),
+        tokenizer_dir=str(tmp_path / "tokenizer"), dataset_path=str(dataset),
+        checkpoint_dir=str(tmp_path / "output"), init_from=str(initial),
+        init_dataset_hash="init-data", expected_init_checkpoint_sha256=checkpoint_sha256(initial),
+        expected_dataset_hash=dataset_hash, batch_size=1, grad_accum_steps=1,
+        block_size=64, max_steps=2, warmup_steps=1, log_steps=0,
+        eval_steps=1, eval_sequences=1, save_steps=0, require_clean_repo=False,
+    )
+    losses = iter([2.0, 1.0, 0.5])
+
+    def fake_evaluate(*args, **kwargs):
+        loss = next(losses)
+        return {"loss": loss, "perplexity": 1.0, "targets": 1, "blocks": 1}
+
+    monkeypatch.setattr("foundation.swr03.training._evaluate", fake_evaluate)
+    report = train_swr03(cfg, log=lambda _: None)
+    assert report["steps_done"] == 2
+    assert report["best_eval_loss"] == 1.0
+    assert Path(report["best_checkpoint"]).is_file()
+    assert report["final_eval_loss"] == 0.5
+
+
 def test_registry_promotion_and_service_generation_and_streaming(tmp_path: Path):
     tokenizer = _tokenizer(tmp_path)
     cfg, config_path = _model_config(tmp_path, tokenizer)

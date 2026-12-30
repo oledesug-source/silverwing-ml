@@ -404,8 +404,13 @@ def train_swr03(cfg: Swr03TrainingConfig, log: Callable[[str], None] = print) ->
         destination = checkpoint_dir / filename
         if destination.exists():
             if not cfg.resume_from:
-                raise FileExistsError(destination)
-            destination = checkpoint_dir / f"{destination.stem}-resume-{step}{destination.suffix}"
+                # A fresh run may replace its own earlier best checkpoint when
+                # validation improves.  Other existing files are still refused;
+                # resume writes alternate names to preserve prior artifacts.
+                if filename != "best.pt":
+                    raise FileExistsError(destination)
+            else:
+                destination = checkpoint_dir / f"{destination.stem}-resume-{step}{destination.suffix}"
         return save_checkpoint(
             checkpoint_dir,
             step=step,

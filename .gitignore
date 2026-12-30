@@ -46,6 +46,9 @@ experiments/corpus/
 # remain covered by *.pt above; small JSON provenance sidecars are trackable.
 experiments/swr02/
 experiments/checkpoints/swr02-probe/
+# Preserved failed SW-R03 attempt: derived weights/telemetry stay out of Git;
+# its small hashed failure report and log are tracked under experiments/eval.
+experiments/checkpoints/swr03-native-attempt-1/
 
 # Runtime evaluation reports are derived, except for the small SW-R02 JSON
 # evidence explicitly required for raw benchmark/provenance auditing.

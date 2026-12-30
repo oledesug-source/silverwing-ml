@@ -1,0 +1,26 @@
+{
+  "schema_version": "swr03-failed-training-attempt-v1",
+  "recorded_at": "2026-12-30T18:00:18.578963+00:00",
+  "attempt_dir": "experiments/checkpoints/swr03-native-attempt-1",
+  "status": "failed_before_final_checkpoint",
+  "error": "FileExistsError: experiments/checkpoints/swr03-native/best.pt at step 80; same-run best checkpoint replacement was incorrectly rejected",
+  "last_completed_step": 80,
+  "artifacts": [
+    {
+      "path": "experiments/checkpoints/swr03-native-attempt-1/best.pt",
+      "bytes": 28742341,
+      "sha256": "55ee254e6f00a04195dcd5f21c5988db06c8d819886973d70b630b5934ddf4c4"
+    },
+    {
+      "path": "experiments/checkpoints/swr03-native-attempt-1/step-00000040.pt",
+      "bytes": 28743026,
+      "sha256": "d6b4cc529845bb386ff5fba3b290984462e2d4d37952da1caced17d3ab91be84"
+    },
+    {
+      "path": "experiments/checkpoints/swr03-native-attempt-1/telemetry.jsonl",
+      "bytes": 18910,
+      "sha256": "20fc69954aa290d9a9e48184273e04871def8fc1b06a7f70466bc5a55ab003b9"
+    }
+  ],
+  "production_ready": false
+}
