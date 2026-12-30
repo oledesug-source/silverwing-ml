@@ -1,0 +1,691 @@
+{
+  "schema_version": "swr03-checkpoint-structural-inspection-v1",
+  "method": "torch.load(weights_only=True, mmap=True), one file at a time; no optimizer restoration or model training",
+  "files": [
+    {
+      "path": "experiments/checkpoints/trained-300/final.pt",
+      "bytes": 1227187007,
+      "format_version": null,
+      "run_id": "20261230T155227Z",
+      "step": 300,
+      "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "ef67702cf3157dba482d1d4777719c57c1a50deea36db88bfba31a72a3310aca",
+      "git_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+      "model_state_tensors": 87,
+      "state_dict_elements_including_tied_duplicate": 114838272,
+      "unique_state_dict_elements_excluding_lm_head_duplicate": 102255360,
+      "optimizer_state_present": true,
+      "data_state_present": true,
+      "rng_state_present": true,
+      "shapes": {
+        "token_embedding.weight": [
+          16384,
+          768
+        ],
+        "blocks.0.ln1.weight": [
+          768
+        ],
+        "blocks.0.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.0.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.0.ln2.weight": [
+          768
+        ],
+        "blocks.0.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.0.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.0.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.1.ln1.weight": [
+          768
+        ],
+        "blocks.1.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.1.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.1.ln2.weight": [
+          768
+        ],
+        "blocks.1.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.1.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.1.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.2.ln1.weight": [
+          768
+        ],
+        "blocks.2.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.2.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.2.ln2.weight": [
+          768
+        ],
+        "blocks.2.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.2.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.2.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.3.ln1.weight": [
+          768
+        ],
+        "blocks.3.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.3.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.3.ln2.weight": [
+          768
+        ],
+        "blocks.3.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.3.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.3.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.4.ln1.weight": [
+          768
+        ],
+        "blocks.4.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.4.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.4.ln2.weight": [
+          768
+        ],
+        "blocks.4.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.4.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.4.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.5.ln1.weight": [
+          768
+        ],
+        "blocks.5.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.5.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.5.ln2.weight": [
+          768
+        ],
+        "blocks.5.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.5.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.5.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.6.ln1.weight": [
+          768
+        ],
+        "blocks.6.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.6.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.6.ln2.weight": [
+          768
+        ],
+        "blocks.6.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.6.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.6.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.7.ln1.weight": [
+          768
+        ],
+        "blocks.7.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.7.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.7.ln2.weight": [
+          768
+        ],
+        "blocks.7.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.7.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.7.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.8.ln1.weight": [
+          768
+        ],
+        "blocks.8.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.8.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.8.ln2.weight": [
+          768
+        ],
+        "blocks.8.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.8.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.8.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.9.ln1.weight": [
+          768
+        ],
+        "blocks.9.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.9.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.9.ln2.weight": [
+          768
+        ],
+        "blocks.9.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.9.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.9.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.10.ln1.weight": [
+          768
+        ],
+        "blocks.10.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.10.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.10.ln2.weight": [
+          768
+        ],
+        "blocks.10.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.10.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.10.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.11.ln1.weight": [
+          768
+        ],
+        "blocks.11.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.11.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.11.ln2.weight": [
+          768
+        ],
+        "blocks.11.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.11.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.11.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "ln_f.weight": [
+          768
+        ],
+        "lm_head.weight": [
+          16384,
+          768
+        ]
+      }
+    },
+    {
+      "path": "experiments/checkpoints/smoke-full/final.pt",
+      "bytes": 1227187007,
+      "format_version": null,
+      "run_id": "20261230T155108Z",
+      "step": 20,
+      "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "ef67702cf3157dba482d1d4777719c57c1a50deea36db88bfba31a72a3310aca",
+      "git_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+      "model_state_tensors": 87,
+      "state_dict_elements_including_tied_duplicate": 114838272,
+      "unique_state_dict_elements_excluding_lm_head_duplicate": 102255360,
+      "optimizer_state_present": true,
+      "data_state_present": true,
+      "rng_state_present": true,
+      "shapes": {
+        "token_embedding.weight": [
+          16384,
+          768
+        ],
+        "blocks.0.ln1.weight": [
+          768
+        ],
+        "blocks.0.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.0.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.0.ln2.weight": [
+          768
+        ],
+        "blocks.0.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.0.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.0.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.1.ln1.weight": [
+          768
+        ],
+        "blocks.1.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.1.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.1.ln2.weight": [
+          768
+        ],
+        "blocks.1.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.1.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.1.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.2.ln1.weight": [
+          768
+        ],
+        "blocks.2.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.2.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.2.ln2.weight": [
+          768
+        ],
+        "blocks.2.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.2.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.2.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.3.ln1.weight": [
+          768
+        ],
+        "blocks.3.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.3.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.3.ln2.weight": [
+          768
+        ],
+        "blocks.3.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.3.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.3.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.4.ln1.weight": [
+          768
+        ],
+        "blocks.4.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.4.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.4.ln2.weight": [
+          768
+        ],
+        "blocks.4.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.4.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.4.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.5.ln1.weight": [
+          768
+        ],
+        "blocks.5.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.5.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.5.ln2.weight": [
+          768
+        ],
+        "blocks.5.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.5.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.5.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.6.ln1.weight": [
+          768
+        ],
+        "blocks.6.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.6.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.6.ln2.weight": [
+          768
+        ],
+        "blocks.6.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.6.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.6.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.7.ln1.weight": [
+          768
+        ],
+        "blocks.7.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.7.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.7.ln2.weight": [
+          768
+        ],
+        "blocks.7.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.7.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.7.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.8.ln1.weight": [
+          768
+        ],
+        "blocks.8.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.8.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.8.ln2.weight": [
+          768
+        ],
+        "blocks.8.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.8.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.8.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.9.ln1.weight": [
+          768
+        ],
+        "blocks.9.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.9.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.9.ln2.weight": [
+          768
+        ],
+        "blocks.9.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.9.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.9.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.10.ln1.weight": [
+          768
+        ],
+        "blocks.10.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.10.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.10.ln2.weight": [
+          768
+        ],
+        "blocks.10.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.10.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.10.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "blocks.11.ln1.weight": [
+          768
+        ],
+        "blocks.11.attn.qkv.weight": [
+          1280,
+          768
+        ],
+        "blocks.11.attn.o_proj.weight": [
+          768,
+          768
+        ],
+        "blocks.11.ln2.weight": [
+          768
+        ],
+        "blocks.11.mlp.w1.weight": [
+          2560,
+          768
+        ],
+        "blocks.11.mlp.w3.weight": [
+          2560,
+          768
+        ],
+        "blocks.11.mlp.w2.weight": [
+          768,
+          2560
+        ],
+        "ln_f.weight": [
+          768
+        ],
+        "lm_head.weight": [
+          16384,
+          768
+        ]
+      }
+    }
+  ],
+  "max_rss_kib": 371548
+}

@@ -135,24 +135,21 @@ def dataset_hash(path: str | Path) -> str:
 def _tokenize_example(
     example: ReasoningExample, tokenizer: TokenizerV2
 ) -> tuple[list[int], list[bool]]:
-    """Tokenize an example, marking which tokens are supervised.
+    """Tokenize at the prompt/reasoning boundary with an exact mask.
 
-    Returns (tokens, supervised_mask).  The problem prompt and format markers
-    are masked (False); the reasoning steps and final answer are supervised (True).
+    BPE can merge across an arbitrary string boundary.  Encoding the canonical
+    prompt and suffix separately makes the supervision boundary explicit and
+    avoids using a prefix length computed from a different tokenization.
     """
-    full_text = example.format_text()
-    tokens = tokenizer.encode(full_text)
-
-    # Compute the token boundary offset: problem header + problem text + separators
     prompt_prefix = f"{PROBLEM_HEADER}{example.problem}\n\n{REASONING_HEADER}"
-    prompt_prefix_ids = tokenizer.encode(prompt_prefix)
-    # The answer suffix starts after all the reasoning steps; everything from
-    # the first reasoning step onwards is supervised.
-    supervised = [False] * len(tokens)
-    # Everything after the prompt prefix is supervised (reasoning + answer + eos)
-    offset = len(prompt_prefix_ids)
-    for i in range(max(offset, 0), len(tokens)):
-        supervised[i] = True
+    full_text = example.format_text()
+    if not full_text.startswith(prompt_prefix):
+        raise ValueError("reasoning example format does not start with its prompt prefix")
+    suffix = full_text[len(prompt_prefix) :]
+    prompt_ids = tokenizer.encode(prompt_prefix)
+    suffix_ids = tokenizer.encode(suffix)
+    tokens = prompt_ids + suffix_ids
+    supervised = [False] * len(prompt_ids) + [True] * len(suffix_ids)
     return tokens, supervised
 
 

@@ -67,11 +67,21 @@ def dataset_hash(path: str | Path) -> str:
 
 
 def _tokenize_example(example: SftExample, tokenizer: TokenizerV2) -> tuple[list[int], list[bool]]:
-    tokens = tokenizer.encode(example.format_text())
-    answer_start = len(tokenizer.encode(f"{QUESTION_PREFIX}{example.instruction}\n{ANSWER_PREFIX}"))
-    supervised = [False] * len(tokens)
-    for i in range(answer_start, len(tokens)):
-        supervised[i] = True
+    """Tokenize at the prompt/response boundary and return an exact mask.
+
+    BPE is allowed to merge tokens across an arbitrary string boundary.  If we
+    encode the whole example and then use the length of a separately encoded
+    prompt, a merge such as ``" " + "x"`` can make that length point into the
+    wrong token.  Encode the two canonical segments separately instead.  The
+    resulting sequence is the prompt IDs followed by the response IDs, and the
+    mask is true exactly for the response IDs.  Inference uses the same prompt
+    segment, so training and generation have an explicit, stable boundary.
+    """
+    prompt = f"{QUESTION_PREFIX}{example.instruction}\n{ANSWER_PREFIX}"
+    prompt_ids = tokenizer.encode(prompt)
+    response_ids = tokenizer.encode(example.response)
+    tokens = prompt_ids + response_ids
+    supervised = [False] * len(prompt_ids) + [True] * len(response_ids)
     return tokens, supervised
 
 

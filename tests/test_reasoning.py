@@ -22,6 +22,7 @@ from foundation.reasoning import (
     split_into_steps,
     train_reasoning,
 )
+from foundation.reasoning.dataset import _tokenize_example
 from foundation.tokenizer import TokenizerV2
 
 
@@ -113,6 +114,29 @@ def test_example_format_text():
     assert FINAL_ANSWER_HEADER in text
     assert "5" in text
     assert text.endswith(EXAMPLE_SEPARATOR)
+
+
+def test_tokenization_mask_uses_explicit_reasoning_boundary():
+    # The newline + "1" merge crosses the prompt/suffix boundary.  Encoding
+    # the complete text first would make a separately computed prefix length
+    # point at the wrong token.
+    tokenizer = TokenizerV2(merges=[("\n", "1")])
+    example = ReasoningExample(
+        example_id="boundary",
+        problem="Compute 2 + 3.",
+        reasoning_steps=["Add them."],
+        final_answer="5",
+    )
+    prompt = f"{PROBLEM_HEADER}{example.problem}\n\n{REASONING_HEADER}"
+    prompt_ids = tokenizer.encode(prompt)
+    suffix_ids = tokenizer.encode(example.format_text()[len(prompt) :])
+
+    tokens, supervised = _tokenize_example(example, tokenizer)
+
+    assert tokens == prompt_ids + suffix_ids
+    assert supervised == [False] * len(prompt_ids) + [True] * len(suffix_ids)
+    assert tokenizer.decode(tokens) == example.format_text()
+    assert tokenizer.encode(example.format_text()) != tokens
 
 
 def test_dataset_train_eval_disjoint():

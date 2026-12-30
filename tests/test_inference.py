@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
 import torch
 
 from foundation.inference import (
@@ -150,6 +151,45 @@ def test_generator_batched_matches_single():
     assert len(batched) == 3
     for s, b in zip(singles, batched):
         assert s.token_ids == b.token_ids
+
+
+def test_unequal_length_batch_uses_single_sequence_path():
+    model = build_tiny_model()
+    tokenizer = make_tokenizer()
+    gen = Generator(model, tokenizer, max_new_tokens=4, temperature=0.0, top_k=1)
+    prompts = ["a", "abcd"]
+
+    singles = [gen.generate(prompt, max_new_tokens=4) for prompt in prompts]
+    batched = gen.generate(prompts, max_new_tokens=4)
+
+    assert len({len(tokenizer.encode(prompt)) for prompt in prompts}) == 2
+    assert [result.token_ids for result in batched] == [result.token_ids for result in singles]
+
+
+def test_prompt_containing_pad_id_does_not_use_padding_mask_path():
+    model = build_tiny_model()
+    tokenizer = make_tokenizer()
+    gen = Generator(model, tokenizer, max_new_tokens=4, temperature=0.0, top_k=1)
+    prompts = ["<|pad|>", "a"]  # Deliberately equal token lengths.
+
+    assert len({len(tokenizer.encode(prompt)) for prompt in prompts}) == 1
+    singles = [gen.generate(prompt, max_new_tokens=4) for prompt in prompts]
+    batched = gen.generate(prompts, max_new_tokens=4)
+
+    assert [result.token_ids for result in batched] == [result.token_ids for result in singles]
+
+
+def test_generator_rejects_context_overflow_and_negative_budget():
+    model = build_tiny_model()
+    tokenizer = make_tokenizer()
+    gen = Generator(model, tokenizer, max_new_tokens=1, temperature=0.0)
+
+    with pytest.raises(ValueError, match="exceeds model block_size"):
+        gen.generate("a" * model.cfg.block_size, max_new_tokens=1)
+    with pytest.raises(ValueError, match="non-negative"):
+        gen.generate("a", max_new_tokens=-1)
+    with pytest.raises(ValueError, match="exceeds model block_size"):
+        gen.generate(["a", "b" * model.cfg.block_size], max_new_tokens=1)
 
 
 # --------------------------------------------------------------------------- #

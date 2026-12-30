@@ -1,0 +1,12 @@
+{"category": "arithmetic", "id": "test-arithmetic-01", "prompt": "Compute 13 + 17.", "reference": "30", "task_type": "numeric", "track": "arithmetic", "verification": "exact integer arithmetic"}
+{"category": "arithmetic", "id": "test-arithmetic-02", "prompt": "Compute 50 - 23.", "reference": "27", "task_type": "numeric", "track": "arithmetic", "verification": "exact integer arithmetic"}
+{"category": "arithmetic", "id": "test-arithmetic-03", "prompt": "Compute 6 * 11.", "reference": "66", "task_type": "numeric", "track": "arithmetic", "verification": "exact integer arithmetic"}
+{"category": "arithmetic", "id": "test-arithmetic-04", "prompt": "Compute 28 + 16.", "reference": "44", "task_type": "numeric", "track": "arithmetic", "verification": "exact integer arithmetic"}
+{"category": "arithmetic", "id": "test-arithmetic-05", "prompt": "Compute 36 - 18.", "reference": "18", "task_type": "numeric", "track": "arithmetic", "verification": "exact integer arithmetic"}
+{"category": "arithmetic", "id": "test-arithmetic-06", "prompt": "Compute 3 * 13.", "reference": "39", "task_type": "numeric", "track": "arithmetic", "verification": "exact integer arithmetic"}
+{"category": "arithmetic", "id": "test-arithmetic-07", "prompt": "Compute 45 + 27.", "reference": "72", "task_type": "numeric", "track": "arithmetic", "verification": "exact integer arithmetic"}
+{"category": "arithmetic", "id": "test-arithmetic-08", "prompt": "Compute 60 - 24.", "reference": "36", "task_type": "numeric", "track": "arithmetic", "verification": "exact integer arithmetic"}
+{"category": "sentiment", "id": "test-classification-01", "prompt": "Classify the sentiment: The explanation is accurate.", "reference": "positive", "task_type": "classification", "track": "classification", "verification": "exact normalized label"}
+{"category": "sentiment", "id": "test-classification-02", "prompt": "Classify the sentiment: The explanation is inaccurate.", "reference": "negative", "task_type": "classification", "track": "classification", "verification": "exact normalized label"}
+{"category": "copying", "id": "test-exact_text-01", "prompt": "Repeat the code word: lantern", "reference": "lantern", "task_type": "exact_match", "track": "exact_text", "verification": "exact text after NFKC/whitespace normalization"}
+{"category": "structured", "id": "test-json-01", "prompt": "Return the answer as JSON for 7 times 6.", "reference": {"answer": 42}, "task_type": "json", "track": "json", "verification": "exact decoded JSON equality"}

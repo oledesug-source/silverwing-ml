@@ -191,6 +191,22 @@ class Generator:
             return prompt
         return self._prompt_template.format(prompt=prompt)
 
+    def _check_context(self, input_ids: list[int], max_new_tokens: int) -> None:
+        """Reject requests that cannot fit in the model's position/cache budget."""
+        if max_new_tokens < 0:
+            raise ValueError("max_new_tokens must be non-negative")
+        block_size = int(self._model.cfg.block_size)
+        if len(input_ids) > block_size:
+            raise ValueError(
+                f"prompt has {len(input_ids)} tokens, exceeding model block_size {block_size}"
+            )
+        if len(input_ids) + max_new_tokens > block_size:
+            raise ValueError(
+                f"prompt ({len(input_ids)} tokens) plus requested generation "
+                f"({max_new_tokens} tokens) exceeds model block_size {block_size}; "
+                "reduce the prompt or max_new_tokens"
+            )
+
     def generate(
         self,
         prompt: str | Sequence[str],
@@ -237,6 +253,7 @@ class Generator:
         input_ids = self._tokenizer.encode(rendered)
         if len(input_ids) == 0:
             input_ids = [self._eos_id]
+        self._check_context(input_ids, max_new_tokens)
 
         prompt_tensor = torch.tensor([input_ids], dtype=torch.long, device=self._device)
         generated: list[int] = []
@@ -297,6 +314,18 @@ class Generator:
         for i in range(len(encoded)):
             if len(encoded[i]) == 0:
                 encoded[i] = [self._eos_id]
+            self._check_context(encoded[i], max_new_tokens)
+
+        # The decoder currently has no attention-mask argument.  Right-padding
+        # would therefore add pad K/V entries to the cache and can change later
+        # tokens for shorter prompts.  Use the proven single-sequence path
+        # whenever lengths differ (or a real pad ID occurs in a prompt).
+        lengths = {len(ids) for ids in encoded}
+        if len(lengths) != 1 or any(self._pad_id in ids for ids in encoded):
+            return [
+                self._generate_single(p, max_new_tokens, temperature, top_k, top_p)
+                for p in prompts
+            ]
 
         batch_size = len(encoded)
         input_ids = _pad_sequences(encoded, self._pad_id).to(self._device)

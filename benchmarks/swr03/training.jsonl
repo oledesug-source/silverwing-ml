@@ -1,0 +1,35 @@
+{"id": "train-arithmetic-01", "instruction": "Compute 7 + 5.", "response": "12", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-02", "instruction": "Add 11 and 8.", "response": "19", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-03", "instruction": "Compute 20 - 9.", "response": "11", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-04", "instruction": "Multiply 6 and 7.", "response": "42", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-05", "instruction": "Compute 14 + 13.", "response": "27", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-06", "instruction": "Subtract 4 from 18.", "response": "14", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-07", "instruction": "Compute 3 * 9.", "response": "27", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-08", "instruction": "Add 21 and 16.", "response": "37", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-09", "instruction": "Compute 30 - 12.", "response": "18", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-10", "instruction": "Multiply 4 and 8.", "response": "32", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-11", "instruction": "Compute 25 + 17.", "response": "42", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-12", "instruction": "Subtract 7 from 25.", "response": "18", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-13", "instruction": "Compute 5 * 6.", "response": "30", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-14", "instruction": "Add 32 and 19.", "response": "51", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-15", "instruction": "Compute 40 - 15.", "response": "25", "split": "train", "track": "arithmetic"}
+{"id": "train-arithmetic-16", "instruction": "Multiply 7 and 8.", "response": "56", "split": "train", "track": "arithmetic"}
+{"id": "train-classification-01", "instruction": "Classify the sentiment: The result is correct.", "response": "positive", "split": "train", "track": "classification"}
+{"id": "train-classification-02", "instruction": "Classify the sentiment: The result is wrong.", "response": "negative", "split": "train", "track": "classification"}
+{"id": "train-classification-03", "instruction": "Classify the sentiment: This answer is clear.", "response": "positive", "split": "train", "track": "classification"}
+{"id": "train-classification-04", "instruction": "Classify the sentiment: This answer is confusing.", "response": "negative", "split": "train", "track": "classification"}
+{"id": "train-exact_text-01", "instruction": "Repeat the code word: silver", "response": "silver", "split": "train", "track": "exact_text"}
+{"id": "train-exact_text-02", "instruction": "Repeat the code word: river", "response": "river", "split": "train", "track": "exact_text"}
+{"id": "train-exact_text-03", "instruction": "Repeat the code word: orbit", "response": "orbit", "split": "train", "track": "exact_text"}
+{"id": "train-json-01", "instruction": "Return the answer as JSON for 6 times 7.", "response": "{\"answer\": 42}", "split": "train", "track": "json"}
+{"id": "train-json-02", "instruction": "Return the answer as JSON for 8 times 9.", "response": "{\"answer\": 72}", "split": "train", "track": "json"}
+{"id": "validation-arithmetic-01", "instruction": "Compute 10 + 19.", "response": "29", "split": "validation", "track": "arithmetic"}
+{"id": "validation-arithmetic-02", "instruction": "Subtract 8 from 27.", "response": "19", "split": "validation", "track": "arithmetic"}
+{"id": "validation-arithmetic-03", "instruction": "Compute 5 * 7.", "response": "35", "split": "validation", "track": "arithmetic"}
+{"id": "validation-arithmetic-04", "instruction": "Add 33 and 14.", "response": "47", "split": "validation", "track": "arithmetic"}
+{"id": "validation-arithmetic-05", "instruction": "Compute 45 - 21.", "response": "24", "split": "validation", "track": "arithmetic"}
+{"id": "validation-arithmetic-06", "instruction": "Multiply 4 and 9.", "response": "36", "split": "validation", "track": "arithmetic"}
+{"id": "validation-classification-01", "instruction": "Classify the sentiment: The solution is sound.", "response": "positive", "split": "validation", "track": "classification"}
+{"id": "validation-classification-02", "instruction": "Classify the sentiment: The solution is unsound.", "response": "negative", "split": "validation", "track": "classification"}
+{"id": "validation-exact_text-01", "instruction": "Repeat the code word: compass", "response": "compass", "split": "validation", "track": "exact_text"}
+{"id": "validation-json-01", "instruction": "Return the answer as JSON for 5 times 8.", "response": "{\"answer\": 40}", "split": "validation", "track": "json"}

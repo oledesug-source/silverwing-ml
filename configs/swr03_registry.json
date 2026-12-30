@@ -1,0 +1,9 @@
+{
+  "schema_version": "swr03-model-registry-v1",
+  "development": {
+    "models": {}
+  },
+  "production": {
+    "models": {}
+  }
+}

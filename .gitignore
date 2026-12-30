@@ -51,6 +51,8 @@ experiments/checkpoints/swr02-probe/
 # evidence explicitly required for raw benchmark/provenance auditing.
 experiments/eval/*
 !experiments/eval/swr02-*.json
+!experiments/eval/swr03-*.json
+!experiments/eval/swr03-*.log
 
 # Derived tokenizer releases (reproducible in ~40s); hash pinned in registry.
 experiments/tokenizer/

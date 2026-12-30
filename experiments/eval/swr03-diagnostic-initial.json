@@ -1,0 +1,663 @@
+{
+  "checkpoint": "experiments/checkpoints/swr02-native/final.pt",
+  "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+  "metadata": {
+    "run_id": "20261230T172947Z",
+    "step": 240,
+    "model_config_digest": "4de7c3fabc1c64e977b7012d9729c641f6e7609a6f65ec35dc94a91540252e43",
+    "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+    "dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+    "git_commit": "e651d5af0c5dfabb2c196e2b65cd5e7d7ce2275a"
+  },
+  "num_parameters": 2392704,
+  "state_dict_elements": 4489856,
+  "cache_equivalence": {
+    "shape": [
+      1,
+      8,
+      16384
+    ],
+    "max_abs_diff": 2.86102294921875e-06,
+    "allclose": true
+  },
+  "gradient_flow": {
+    "loss": 10.89384651184082,
+    "finite_logits": true,
+    "parameters_with_finite_nonzero_grad": 16,
+    "parameters_total": 16,
+    "missing_or_zero": []
+  },
+  "tokenizer": {
+    "special_ids": {
+      "<|endoftext|>": 0,
+      "<|pad|>": 1,
+      "<|unk|>": 2,
+      "<|bos|>": 3
+    },
+    "vocab_size": 16384,
+    "rows": [
+      {
+        "prompt": "Compute 123 + 456.",
+        "ids": [
+          508,
+          511,
+          3331,
+          755,
+          58,
+          50
+        ],
+        "decoded": "Compute 123 + 456.",
+        "roundtrip": true,
+        "n_tokens": 6,
+        "special_ids_present": []
+      },
+      {
+        "prompt": "What is 37% of 200?",
+        "ids": [
+          504,
+          279,
+          312,
+          2282,
+          2643
+        ],
+        "decoded": "What is 37% of 200?",
+        "roundtrip": true,
+        "n_tokens": 5,
+        "special_ids_present": []
+      },
+      {
+        "prompt": "Evaluate the indefinite integral ∫ (4x^2 + 3x + 2) dx.",
+        "ids": [
+          386,
+          284,
+          534,
+          475,
+          13756,
+          2760,
+          421,
+          50
+        ],
+        "decoded": "Evaluate the indefinite integral ∫ (4x^2 + 3x + 2) dx.",
+        "roundtrip": true,
+        "n_tokens": 8,
+        "special_ids_present": []
+      },
+      {
+        "prompt": "Solve cos(x) = 1/2 for x in [0°, 360°].",
+        "ids": [
+          307,
+          295,
+          395,
+          304,
+          392,
+          605,
+          556,
+          50
+        ],
+        "decoded": "Solve cos(x) = 1/2 for x in [0°, 360°].",
+        "roundtrip": true,
+        "n_tokens": 8,
+        "special_ids_present": []
+      },
+      {
+        "prompt": "Hello, how are you?",
+        "ids": [
+          76,
+          105,
+          112,
+          1367,
+          283,
+          804,
+          36,
+          1114,
+          1257,
+          67
+        ],
+        "decoded": "Hello, how are you?",
+        "roundtrip": true,
+        "n_tokens": 10,
+        "special_ids_present": []
+      }
+    ]
+  },
+  "teacher_forced": [
+    {
+      "prompt": "Compute 123 + 456.",
+      "answer": "579",
+      "bare": {
+        "loss": 6.251184940338135,
+        "n_tokens": 10
+      },
+      "question_answer": {
+        "loss": 7.274806499481201,
+        "n_tokens": 16
+      },
+      "colon": {
+        "loss": 6.032286643981934,
+        "n_tokens": 11
+      }
+    },
+    {
+      "prompt": "What is 37% of 200?",
+      "answer": "74",
+      "bare": {
+        "loss": 7.141838550567627,
+        "n_tokens": 8
+      },
+      "question_answer": {
+        "loss": 7.891669750213623,
+        "n_tokens": 12
+      },
+      "colon": {
+        "loss": 6.78801965713501,
+        "n_tokens": 9
+      }
+    },
+    {
+      "prompt": "Solve x^2 + 7x + 12 = 0.",
+      "answer": "x = -3 or x = -4",
+      "bare": {
+        "loss": 7.184295654296875,
+        "n_tokens": 10
+      },
+      "question_answer": {
+        "loss": 7.59633207321167,
+        "n_tokens": 14
+      },
+      "colon": {
+        "loss": 6.890541076660156,
+        "n_tokens": 11
+      }
+    }
+  ],
+  "generations": [
+    {
+      "prompt": "Compute 123 + 456.",
+      "reference": "579",
+      "variant": "bare",
+      "max_new_tokens": 1,
+      "prompt_ids": [
+        508,
+        511,
+        3331,
+        755,
+        58,
+        50
+      ],
+      "generated_ids": [
+        14
+      ],
+      "raw_decoded": "\n",
+      "visible_text": "",
+      "parsed_correct": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "579"
+      }
+    },
+    {
+      "prompt": "Compute 123 + 456.",
+      "reference": "579",
+      "variant": "bare",
+      "max_new_tokens": 4,
+      "prompt_ids": [
+        508,
+        511,
+        3331,
+        755,
+        58,
+        50
+      ],
+      "generated_ids": [
+        14,
+        14,
+        14,
+        14
+      ],
+      "raw_decoded": "\n\n\n\n",
+      "visible_text": "",
+      "parsed_correct": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "579"
+      }
+    },
+    {
+      "prompt": "Compute 123 + 456.",
+      "reference": "579",
+      "variant": "bare",
+      "max_new_tokens": 16,
+      "prompt_ids": [
+        508,
+        511,
+        3331,
+        755,
+        58,
+        50
+      ],
+      "generated_ids": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "raw_decoded": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "visible_text": "",
+      "parsed_correct": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "579"
+      }
+    },
+    {
+      "prompt": "Compute 123 + 456.",
+      "reference": "579",
+      "variant": "question_answer",
+      "max_new_tokens": 16,
+      "prompt_ids": [
+        85,
+        121,
+        355,
+        340,
+        508,
+        511,
+        3331,
+        755,
+        58,
+        50,
+        96,
+        114,
+        352
+      ],
+      "generated_ids": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "raw_decoded": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "visible_text": "",
+      "parsed_correct": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "579"
+      }
+    },
+    {
+      "prompt": "Compute 123 + 456.",
+      "reference": "579",
+      "variant": "colon",
+      "max_new_tokens": 16,
+      "prompt_ids": [
+        508,
+        511,
+        3331,
+        755,
+        58,
+        50,
+        36,
+        352
+      ],
+      "generated_ids": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "raw_decoded": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "visible_text": "",
+      "parsed_correct": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "579"
+      }
+    },
+    {
+      "prompt": "Compute 123 + 456.",
+      "reference": "579",
+      "variant": "instruction",
+      "max_new_tokens": 16,
+      "prompt_ids": [
+        307,
+        295,
+        271,
+        312,
+        113,
+        101,
+        478,
+        471,
+        102,
+        112,
+        678,
+        536,
+        109,
+        295,
+        275,
+        366,
+        284,
+        106,
+        266,
+        979,
+        574,
+        50,
+        96,
+        114,
+        508,
+        511,
+        3331,
+        755,
+        58,
+        50,
+        96,
+        114,
+        352
+      ],
+      "generated_ids": [
+        50,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "raw_decoded": ".\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "visible_text": ".",
+      "parsed_correct": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "579"
+      }
+    },
+    {
+      "prompt": "What is 37% of 200?",
+      "reference": "74",
+      "variant": "bare",
+      "max_new_tokens": 1,
+      "prompt_ids": [
+        504,
+        279,
+        312,
+        2282,
+        2643
+      ],
+      "generated_ids": [
+        50
+      ],
+      "raw_decoded": ".",
+      "visible_text": ".",
+      "parsed_correct": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "74"
+      }
+    },
+    {
+      "prompt": "What is 37% of 200?",
+      "reference": "74",
+      "variant": "bare",
+      "max_new_tokens": 4,
+      "prompt_ids": [
+        504,
+        279,
+        312,
+        2282,
+        2643
+      ],
+      "generated_ids": [
+        50,
+        14,
+        14,
+        14
+      ],
+      "raw_decoded": ".\n\n\n",
+      "visible_text": ".",
+      "parsed_correct": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "74"
+      }
+    },
+    {
+      "prompt": "What is 37% of 200?",
+      "reference": "74",
+      "variant": "bare",
+      "max_new_tokens": 16,
+      "prompt_ids": [
+        504,
+        279,
+        312,
+        2282,
+        2643
+      ],
+      "generated_ids": [
+        50,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "raw_decoded": ".\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "visible_text": ".",
+      "parsed_correct": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "74"
+      }
+    },
+    {
+      "prompt": "What is 37% of 200?",
+      "reference": "74",
+      "variant": "question_answer",
+      "max_new_tokens": 16,
+      "prompt_ids": [
+        85,
+        121,
+        355,
+        340,
+        771,
+        2282,
+        2643,
+        96,
+        114,
+        352
+      ],
+      "generated_ids": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "raw_decoded": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "visible_text": "",
+      "parsed_correct": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "74"
+      }
+    },
+    {
+      "prompt": "What is 37% of 200?",
+      "reference": "74",
+      "variant": "colon",
+      "max_new_tokens": 16,
+      "prompt_ids": [
+        504,
+        279,
+        312,
+        2282,
+        2643,
+        36,
+        352
+      ],
+      "generated_ids": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "raw_decoded": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "visible_text": "",
+      "parsed_correct": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "74"
+      }
+    },
+    {
+      "prompt": "What is 37% of 200?",
+      "reference": "74",
+      "variant": "instruction",
+      "max_new_tokens": 16,
+      "prompt_ids": [
+        307,
+        295,
+        271,
+        312,
+        113,
+        101,
+        478,
+        471,
+        102,
+        112,
+        678,
+        536,
+        109,
+        295,
+        275,
+        366,
+        284,
+        106,
+        266,
+        979,
+        574,
+        50,
+        96,
+        114,
+        771,
+        2282,
+        2643,
+        96,
+        114,
+        352
+      ],
+      "generated_ids": [
+        50,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "raw_decoded": ".\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "visible_text": ".",
+      "parsed_correct": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "74"
+      }
+    }
+  ]
+}

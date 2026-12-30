@@ -1,0 +1,60 @@
+{
+  "schema_version": "swr03-checkpoint-strict-v1",
+  "validated_at": "2026-12-30T17:57:18.484690+00:00",
+  "method": "one checkpoint per invocation; torch.load(weights_only=True, mmap=True); strict state dict; CPU forward",
+  "checkpoint": "experiments/checkpoints/trained-300/final.pt",
+  "checkpoint_bytes": 1227187007,
+  "checkpoint_sha256_before": "f4817b9c9bea839ebc5b42e76b699f50b7891506a5d70c217f3c6a47124ab950",
+  "checkpoint_sha256_after": "f4817b9c9bea839ebc5b42e76b699f50b7891506a5d70c217f3c6a47124ab950",
+  "checkpoint_unchanged": true,
+  "metadata": {
+    "run_id": "20261230T155227Z",
+    "step": 300,
+    "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56",
+    "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+    "dataset_hash": "ef67702cf3157dba482d1d4777719c57c1a50deea36db88bfba31a72a3310aca",
+    "git_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51"
+  },
+  "strict_state_dict": {
+    "passed": true,
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "model_state_tensors": 87
+  },
+  "parameters": {
+    "unique": 102255360,
+    "expected_from_config": 102255360,
+    "all_finite": true
+  },
+  "forward": {
+    "prompt": "Compute 123 + 456.",
+    "prompt_token_ids": [
+      508,
+      511,
+      3331,
+      755,
+      58,
+      50
+    ],
+    "logits_shape": [
+      1,
+      6,
+      16384
+    ],
+    "finite_logits": true,
+    "next_token_id_greedy": 0,
+    "next_token_raw_text": "<|endoftext|>",
+    "cache_equivalence": {
+      "max_abs_diff": 0.0,
+      "allclose": true,
+      "atol": 0.0001,
+      "rtol": 1e-05
+    }
+  },
+  "quality_qualified": false,
+  "production_ready": false,
+  "limitations": [
+    "Strict loading and a finite forward pass are compatibility evidence, not capability qualification.",
+    "This invocation did not load the other large checkpoint."
+  ]
+}

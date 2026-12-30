@@ -1,0 +1,75 @@
+{
+  "schema_version": "swr03-dataset-manifest-v1",
+  "version": "swr03-synthetic-v1",
+  "source": "new synthetic SW-R03 fixtures; not recovered historical training data",
+  "seed": 42,
+  "prompt_template": "Question: {prompt}\nAnswer: ",
+  "training_path": "benchmarks/swr03/training.jsonl",
+  "training_sha256": "9a0391bd1a8518eda86b55638211f558a557b94896cfd12868102f335ffc2125",
+  "heldout_path": "benchmarks/swr03/heldout.jsonl",
+  "heldout_sha256": "2a74a65784abf23ac48a71416dd31697d8f2a21ccdda42892bb7fb51211003f5",
+  "counts": {
+    "train": 25,
+    "validation": 10,
+    "heldout": 12,
+    "train_tracks": {
+      "arithmetic": 16,
+      "classification": 4,
+      "exact_text": 3,
+      "json": 2
+    },
+    "validation_tracks": {
+      "arithmetic": 6,
+      "classification": 2,
+      "exact_text": 1,
+      "json": 1
+    },
+    "heldout_tracks": {
+      "arithmetic": 8,
+      "classification": 2,
+      "exact_text": 1,
+      "json": 1
+    }
+  },
+  "split_disjointness": {
+    "duplicate_normalized_prompts": [],
+    "train_validation_overlap": [],
+    "train_heldout_overlap": [],
+    "validation_heldout_overlap": [],
+    "ok": true
+  },
+  "existing_swr02_exact_prompt_overlap": [],
+  "corpus_contamination_audits": {
+    "experiments/swr02/training-corpus": {
+      "available": true,
+      "ok": true,
+      "items_checked": 12,
+      "flagged_count": 0,
+      "flagged_items": {},
+      "method": "short items: exact contiguous normalized tokens; long items: full normalized n-gram overlap",
+      "corpus_records": 304
+    },
+    "experiments/corpus": {
+      "available": true,
+      "ok": true,
+      "items_checked": 12,
+      "flagged_count": 0,
+      "flagged_items": {},
+      "method": "short items: exact contiguous normalized tokens; long items: full normalized n-gram overlap",
+      "corpus_records": 3196
+    },
+    "experiments/swr02/math-corrected-corpus": {
+      "available": true,
+      "ok": true,
+      "items_checked": 12,
+      "flagged_count": 0,
+      "flagged_items": {},
+      "method": "short items: exact contiguous normalized tokens; long items: full normalized n-gram overlap",
+      "corpus_records": 3200
+    }
+  },
+  "limitations": [
+    "Exact/n-gram audits do not establish semantic independence or generalization.",
+    "Synthetic fixtures are for bounded engineering evaluation, not a claim of native intelligence."
+  ]
+}

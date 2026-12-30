@@ -1,0 +1,109 @@
+{
+  "schema_version": "swr03-generator-validation-v1",
+  "validated_at": "2026-12-30T17:57:47.542878+00:00",
+  "checkpoint": "experiments/checkpoints/swr02-native/final.pt",
+  "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+  "unequal_length_batch": {
+    "prompts": [
+      "a",
+      "abcd"
+    ],
+    "prompt_lengths": [
+      1,
+      2
+    ],
+    "single_token_ids": [
+      [
+        50,
+        14,
+        14,
+        14
+      ],
+      [
+        50,
+        14,
+        14,
+        14
+      ]
+    ],
+    "batch_token_ids": [
+      [
+        50,
+        14,
+        14,
+        14
+      ],
+      [
+        50,
+        14,
+        14,
+        14
+      ]
+    ],
+    "equal": true,
+    "path": "sequential_single_sequence_fallback"
+  },
+  "pad_id_batch": {
+    "prompts": [
+      "<|pad|>",
+      "a"
+    ],
+    "prompt_lengths": [
+      1,
+      1
+    ],
+    "pad_id": 1,
+    "single_token_ids": [
+      [
+        50,
+        14,
+        14,
+        14
+      ],
+      [
+        50,
+        14,
+        14,
+        14
+      ]
+    ],
+    "batch_token_ids": [
+      [
+        50,
+        14,
+        14,
+        14
+      ],
+      [
+        50,
+        14,
+        14,
+        14
+      ]
+    ],
+    "equal": true,
+    "path": "sequential_single_sequence_fallback_for_real_pad_id"
+  },
+  "context_overflow": {
+    "prompt_tokens": 128,
+    "block_size": 128,
+    "max_new_tokens": 1,
+    "rejected": true,
+    "error": "prompt (128 tokens) plus requested generation (1 tokens) exceeds model block_size 128; reduce the prompt or max_new_tokens"
+  },
+  "streaming_conformance": {
+    "prompt": "Compute 123 + 456.",
+    "generate_token_ids": [
+      14,
+      14,
+      14
+    ],
+    "stream_token_ids": [
+      14,
+      14,
+      14
+    ],
+    "equal": true,
+    "event_count": 3
+  }
+}

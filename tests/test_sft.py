@@ -10,7 +10,7 @@ from pathlib import Path
 import torch
 
 from foundation.sft import IGNORE_INDEX, SftConfig, SftDataset, SftExample, load_examples, train_sft
-from foundation.sft.dataset import dataset_hash
+from foundation.sft.dataset import _tokenize_example, dataset_hash
 from foundation.tokenizer import TokenizerV2
 
 
@@ -58,6 +58,28 @@ def test_dataset_masks_only_response(tmp_path: Path):
     assert xs[0].item() != IGNORE_INDEX
     answer_prefix = tokenizer.encode("Answer: ")
     assert len(answer_prefix) > 0
+
+
+def test_tokenization_mask_uses_explicit_response_boundary():
+    # This merge crosses the canonical prompt/response string boundary when
+    # the complete example is encoded.  A prefix length from a separate
+    # tokenization must therefore never be applied to full-text token IDs.
+    tokenizer = TokenizerV2(merges=[(" ", "x")])
+    example = SftExample(
+        example_id="boundary",
+        instruction="Solve",
+        response="x",
+    )
+    prompt = f"Question: {example.instruction}\nAnswer: "
+    prompt_ids = tokenizer.encode(prompt)
+    response_ids = tokenizer.encode(example.response)
+
+    tokens, supervised = _tokenize_example(example, tokenizer)
+
+    assert tokens == prompt_ids + response_ids
+    assert supervised == [False] * len(prompt_ids) + [True] * len(response_ids)
+    assert tokenizer.decode(tokens) == example.format_text()
+    assert tokenizer.encode(example.format_text()) != tokens
 
 
 def test_dataset_train_eval_disjoint():

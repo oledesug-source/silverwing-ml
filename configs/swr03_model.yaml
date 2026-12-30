@@ -1,0 +1,16 @@
+model:
+  model_name: silverwing-swr03-compact-v1
+  vocab_size: 16384
+  block_size: 128
+  n_layer: 2
+  n_head: 4
+  n_kv_head: 2
+  n_embd: 128
+  mlp_hidden_size: 256
+  mlp_activation: swiglu
+  dropout: 0.0
+  norm_eps: 1e-5
+  tie_embeddings: true
+  bias: false
+  init_std: 0.02
+  rope_base: 10000.0

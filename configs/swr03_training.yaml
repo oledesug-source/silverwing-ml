@@ -1,0 +1,29 @@
+swr03_training:
+  model_config_path: configs/swr03_model.yaml
+  source_model_config_path: configs/swr02_model.yaml
+  tokenizer_dir: experiments/tokenizer
+  dataset_path: benchmarks/swr03/training.jsonl
+  checkpoint_dir: experiments/checkpoints/swr03-native
+  init_from: experiments/checkpoints/swr02-native/final.pt
+  init_dataset_hash: f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6
+  expected_init_checkpoint_sha256: ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6
+  expected_dataset_hash: 9a0391bd1a8518eda86b55638211f558a557b94896cfd12868102f335ffc2125
+  batch_size: 1
+  grad_accum_steps: 2
+  block_size: 128
+  max_steps: 120
+  warmup_steps: 12
+  lr: 0.0001
+  min_lr_ratio: 0.1
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+  grad_clip: 1.0
+  seed: 42
+  log_steps: 20
+  eval_steps: 40
+  eval_sequences: 8
+  save_steps: 40
+  early_stopping_patience: 0
+  require_clean_repo: true
+  device: cpu
