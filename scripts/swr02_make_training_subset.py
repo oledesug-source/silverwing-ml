@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -36,8 +37,17 @@ def load_records() -> dict[str, list[DocumentRecord]]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--force", action="store_true", help="replace only files in the SW-R02-owned subset directory")
+    args = parser.parse_args()
     if OUTPUT.exists() and any(OUTPUT.iterdir()):
-        raise SystemExit(f"refusing to overwrite {OUTPUT}")
+        if not args.force:
+            raise SystemExit(f"refusing to overwrite {OUTPUT}; use --force for this generated subset")
+        for path in OUTPUT.iterdir():
+            if path.is_file() or path.is_symlink():
+                path.unlink()
+            else:
+                raise SystemExit(f"refusing to remove directory {path}")
     source_manifest = json.loads((SOURCE / "manifest.json").read_text(encoding="utf-8"))
     tokenizer = TokenizerV2.load(ROOT / "experiments/tokenizer")
     selected: dict[str, list[DocumentRecord]] = {}

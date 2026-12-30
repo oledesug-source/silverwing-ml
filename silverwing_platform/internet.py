@@ -36,6 +36,9 @@ class InternetEngine:
         context = ssl.create_default_context()
         try:
             with urllib.request.urlopen(request, timeout=float(kwargs.get("timeout_seconds", 15)), context=context) as response:
+                # Redirects are not implicitly trusted: a allowlisted URL must
+                # not become a credential-free client for an arbitrary host.
+                self._validate(response.geturl())
                 body = response.read(self.max_bytes + 1)
                 if len(body) > self.max_bytes:
                     raise ValueError("response exceeds configured byte limit")

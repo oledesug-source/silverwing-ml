@@ -3,6 +3,8 @@ training:
   corpus_dir: experiments/swr02/training-corpus
   tokenizer_dir: experiments/tokenizer
   checkpoint_dir: experiments/checkpoints/swr02-native
+  init_from: experiments/checkpoints/swr02-initial/initial.pt
+  require_init_provenance: true
   batch_size: 2
   grad_accum_steps: 1
   block_size: 128

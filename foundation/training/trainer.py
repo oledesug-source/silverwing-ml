@@ -95,16 +95,24 @@ def train(cfg: TrainConfig, log: Callable[[str], None] = print) -> dict:
     device = torch.device(cfg.device)
     model = build_model(model_cfg).to(device)
     tokenizer_hash = tokenizer.digest()
+    init_checkpoint_hash: str | None = None
+    init_checkpoint_metadata: dict | None = None
     if cfg.init_from:
         if not Path(cfg.init_from).exists():
             raise ValueError(f"init_from checkpoint does not exist: {cfg.init_from}")
-        load_checkpoint(
+        init_checkpoint_hash = checkpoint_sha256(cfg.init_from)
+        if cfg.require_init_provenance and dataset_hash is None:
+            raise ValueError("require_init_provenance requires a dataset hash for initialization")
+        init_checkpoint_metadata = load_checkpoint(
             cfg.init_from,
             model,
             None,
             cfg.device,
             expected_model_config_digest=model_cfg.digest(),
             expected_tokenizer_hash=tokenizer_hash,
+            expected_dataset_hash=dataset_hash if cfg.require_init_provenance else None,
+            expected_checkpoint_sha256=init_checkpoint_hash,
+            require_provenance=cfg.require_init_provenance,
         )
 
     optimizer, opt_report = build_optimizer(model, cfg.lr, cfg.weight_decay, cfg.betas, cfg.eps)
@@ -215,6 +223,7 @@ def train(cfg: TrainConfig, log: Callable[[str], None] = print) -> dict:
         "model_name": model_cfg.model_name,
         "git_commit": commit,
         "require_clean_repo": cfg.require_clean_repo,
+        "require_init_provenance": cfg.require_init_provenance,
         "model_config_path": str(Path(cfg.model_config_path)),
         "model_config_digest": model_cfg.digest(),
         "tokenizer_hash": tokenizer_hash,
@@ -240,7 +249,11 @@ def train(cfg: TrainConfig, log: Callable[[str], None] = print) -> dict:
         "final_checkpoint": str(final_path),
         "final_checkpoint_sha256": checkpoint_sha256(final_path),
         "best_checkpoint_sha256": checkpoint_sha256(best_path) if best_path else None,
-        "init_checkpoint_sha256": checkpoint_sha256(cfg.init_from) if cfg.init_from and Path(cfg.init_from).exists() else None,
+        "init_checkpoint_sha256": init_checkpoint_hash,
+        "init_checkpoint_provenance": {
+            key: init_checkpoint_metadata.get(key)
+            for key in ("run_id", "step", "model_config_digest", "tokenizer_hash", "dataset_hash", "git_commit")
+        } if init_checkpoint_metadata is not None else None,
         "optimizer": opt_report,
         "device": cfg.device,
         "elapsed_seconds": round(elapsed, 3),

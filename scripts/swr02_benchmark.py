@@ -19,10 +19,11 @@ def main() -> int:
     parser.add_argument("--benchmark", required=True)
     parser.add_argument("--mode", choices=("native", "tool_augmented"), required=True)
     parser.add_argument("--checkpoint")
-    parser.add_argument("--model-config", default="configs/model.yaml")
+    parser.add_argument("--model-config", default="configs/swr02_model.yaml")
     parser.add_argument("--tokenizer", default="experiments/tokenizer")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--expected-dataset-hash")
+    parser.add_argument("--expected-checkpoint-sha256")
     parser.add_argument("--role", default="new_swr02")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--max-new-tokens", type=int, default=16)
@@ -39,6 +40,7 @@ def main() -> int:
             args.device,
             require_provenance=True,
             expected_dataset_hash=args.expected_dataset_hash,
+            expected_checkpoint_sha256=args.expected_checkpoint_sha256,
             role=args.role,
         )
     elif args.mode == "native":

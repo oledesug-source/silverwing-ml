@@ -32,6 +32,8 @@ def main() -> int:
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--config", default="configs/swr02_training.yaml")
     parser.add_argument("--output", required=True)
+    parser.add_argument("--expected-checkpoint-sha256")
+    parser.add_argument("--role", default="new_swr02")
     args = parser.parse_args()
     cfg = TrainConfig.from_yaml(ROOT / args.config)
     inputs = preflight_train(cfg)
@@ -47,7 +49,7 @@ def main() -> int:
         expected_model_config_digest=model_cfg.digest(),
         expected_tokenizer_hash=tokenizer.digest(),
         expected_dataset_hash=inputs.dataset_hash,
-        expected_checkpoint_sha256=checkpoint_hash,
+        expected_checkpoint_sha256=args.expected_checkpoint_sha256 or checkpoint_hash,
         require_provenance=True,
     )
     data = inputs.validation_data
@@ -76,6 +78,7 @@ def main() -> int:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "checkpoint": str(Path(args.checkpoint)),
         "checkpoint_sha256": checkpoint_hash,
+        "expected_checkpoint_sha256": args.expected_checkpoint_sha256,
         "checkpoint_metadata": {key: metadata.get(key) for key in ("run_id", "step", "model_config_digest", "tokenizer_hash", "dataset_hash", "git_commit")},
         "model_config_digest": model_cfg.digest(),
         "tokenizer_hash": tokenizer.digest(),
@@ -91,8 +94,9 @@ def main() -> int:
         "elapsed_seconds": elapsed,
         "environment": environment(),
         "num_parameters": model.num_parameters(),
-        "role": metadata.get("run_id"),
-        "historical_weights_recovered": False,
+        "role": args.role,
+        "weight_provenance": "newly_initialized_not_recovered_historical_weights" if args.role == "new_swr02" else "unverified_checkpoint_provenance",
+        "historical_weights_recovered": False if args.role == "new_swr02" else None,
     }
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)

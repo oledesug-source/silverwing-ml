@@ -58,6 +58,9 @@ class TrainConfig:
     checkpoint_dir: str = "experiments/checkpoints"
     resume_from: Optional[str] = None
     init_from: Optional[str] = None
+    # Legacy initialization remains compatible by default.  SW-R02 opts into
+    # strict model/tokenizer/dataset provenance for its newly created baseline.
+    require_init_provenance: bool = False
     batch_size: int = 8
     grad_accum_steps: int = 1
     block_size: int = 512
@@ -100,6 +103,8 @@ class TrainConfig:
             raise ValueError("log_steps, eval_steps and save_steps must be >= 0")
         if self.eval_sequences <= 0:
             raise ValueError("eval_sequences must be positive")
+        if self.require_init_provenance and not self.init_from:
+            raise ValueError("require_init_provenance requires init_from")
 
     def to_dict(self) -> dict[str, Any]:
         values = {f.name: getattr(self, f.name) for f in fields(self)}

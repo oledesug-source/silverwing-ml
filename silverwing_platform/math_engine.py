@@ -75,10 +75,13 @@ def _normalize_math_text(text: str) -> str:
     value = value.replace("π", "pi").replace("√", "sqrt").replace("^", "**")
     value = re.sub(r"sqrt\s*(\d+(?:\.\d+)?)", r"sqrt(\1)", value)
     # The curriculum uses implicit multiplication such as 2x and (x+1)(x-1).
-    value = re.sub(r"(?<=\d)\s*(?=[A-Za-z(])", "*", value)
+    # Do not insert a multiplication sign inside scientific notation (1e-3),
+    # and preserve whitespace so malformed input such as "4 2" is rejected
+    # rather than silently becoming the integer 42.
+    value = re.sub(r"(?<=\d)\s*(?=(?:[A-DF-Za-df-z(]|[eE](?![+-]?\d)))", "*", value)
     value = re.sub(r"(?<=\))\s*(?=[A-Za-z0-9(])", "*", value)
     value = re.sub(r"(?<=x)\s*\(", "x*(", value)
-    return value.replace(" ", "")
+    return value.strip()
 
 
 def parse_expression(text: str) -> sp.Expr:
@@ -106,11 +109,22 @@ def parse_expression(text: str) -> sp.Expr:
         if isinstance(node, ast.Constant):
             if isinstance(node.value, bool) or not isinstance(node.value, (int, float)):
                 raise MathError("only real numeric constants are allowed")
-            if isinstance(node.value, int):
-                return sp.Integer(node.value)
-            # Decimal input is converted through its decimal string, not binary
-            # floating point, so 0.1 remains exactly 1/10.
-            return sp.Rational(str(node.value))
+            # Use the source token, not the binary float produced by Python's
+            # AST.  This preserves decimal and scientific notation exactly,
+            # including values that would underflow as a Python float.
+            segment = ast.get_source_segment(normalized, node) or str(node.value)
+            segment = segment.replace("_", "")
+            if len(segment) > 100:
+                raise MathError("numeric literal is too long")
+            exponent = re.search(r"[eE]([+-]?\d+)$", segment)
+            if exponent and abs(int(exponent.group(1))) > 1000:
+                raise MathError("numeric exponent is outside the bounded exact grammar")
+            try:
+                if isinstance(node.value, int):
+                    return sp.Integer(segment)
+                return sp.Rational(segment)
+            except (TypeError, ValueError, ZeroDivisionError) as exc:
+                raise MathError(f"invalid numeric literal: {segment!r}") from exc
         if isinstance(node, ast.Name):
             if node.id not in _NAMES:
                 raise MathError(f"unknown mathematical name: {node.id}")
@@ -128,6 +142,8 @@ def parse_expression(text: str) -> sp.Expr:
                 return left * right
             if isinstance(node.op, ast.Div):
                 return left / right
+            if right.is_Integer and abs(int(right)) > 1000:
+                raise MathError("symbolic exponent is outside the bounded exact grammar")
             return left**right
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in _FUNCTIONS:
             if node.keywords or len(node.args) != 1:
@@ -335,6 +351,9 @@ def _solve_geometry(question: str) -> MathResult | None:
 def _solve_probability(question: str) -> MathResult | None:
     match = re.fullmatch(r"A fair six-sided die is rolled once\.\s+What is the probability of rolling exactly (\d+)\?", question, re.I)
     if match:
+        outcome = int(match.group(1))
+        if not 1 <= outcome <= 6:
+            return _result("0", "exact discrete probability", "a six-sided die has no such face.")
         return _result("1/6", "exact discrete probability", "one favourable outcome out of six.")
     match = re.fullmatch(r"A fair coin is flipped (\d+) times\.\s+What is the probability of (\d+) heads in a row\?", question, re.I)
     if match:
@@ -359,7 +378,7 @@ def _solve_number_theory(question: str) -> MathResult | None:
     match = re.fullmatch(r"Find lcm\((\d+), (\d+)\)\.?", question, re.I)
     if match:
         a, b = map(int, match.groups())
-        value = a * b // math.gcd(a, b)
+        value = 0 if a == 0 or b == 0 else a * b // math.gcd(a, b)
         return _result(str(value), "exact integer lcm", f"lcm({a}, {b}) = {value}.")
     match = re.fullmatch(r"Is (\d+) a prime number\?", question, re.I)
     if match:
@@ -410,6 +429,9 @@ def _solve_trigonometry(question: str) -> MathResult | None:
 
 class MathEngine:
     """Executable exact math facade used by data validation and tools."""
+
+    name = "math"
+    version = f"exact-whitelist-sympy-{sp.__version__}"
 
     def solve(self, question: str, topic: str | None = None) -> MathResult:
         del topic  # The grammar is self-describing; topic is provenance only.
@@ -465,17 +487,26 @@ def _strip_answer_labels(text: str) -> str:
 
 def _values_equivalent(left: str, right: str) -> bool:
     left, right = _strip_answer_labels(left), _strip_answer_labels(right)
-    # An integration constant is part of the answer's meaning, but is not an
-    # unknown variable in the whitelisted expression parser.
-    left = re.sub(r"\s*\+\s*C$", "", left, flags=re.I).strip()
-    right = re.sub(r"\s*\+\s*C$", "", right, flags=re.I).strip()
+    # An integration constant is part of the answer's meaning.  It may be
+    # ignored only when both sides explicitly use the same indefinite-integral
+    # convention; x + C is not equivalent to x.
+    left_has_constant = bool(re.search(r"\s*\+\s*C$", left, flags=re.I))
+    right_has_constant = bool(re.search(r"\s*\+\s*C$", right, flags=re.I))
+    if left_has_constant != right_has_constant:
+        return False
+    if left_has_constant:
+        left = re.sub(r"\s*\+\s*C$", "", left, flags=re.I).strip()
+        right = re.sub(r"\s*\+\s*C$", "", right, flags=re.I).strip()
     if left.lower() in {"yes", "no"} or right.lower() in {"yes", "no"}:
         return left.lower() == right.lower()
     try:
         a, b = parse_expression(left), parse_expression(right)
         return sp.simplify(sp.expand(a - b)) == 0
     except (MathError, TypeError, ValueError):
-        normalize = lambda value: re.sub(r"[^a-z0-9]", "", value.lower())
+        # Fallback for labelled/unsupported notation: compare case and
+        # whitespace conservatively.  Never delete punctuation or whitespace
+        # between digits, which could turn distinct answers into a false match.
+        normalize = lambda value: re.sub(r"\s+", " ", value.lower().replace("π", "pi")).strip()
         return normalize(left) == normalize(right)
 
 

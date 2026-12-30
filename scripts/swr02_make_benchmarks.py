@@ -23,7 +23,15 @@ EVAL = ROOT / "experiments/eval"
 
 def math_item(item_id, category, prompt, task_type="numeric"):
     answer = MathEngine().solve(prompt, category).answer
-    return {"id": item_id, "category": category, "prompt": prompt, "reference": answer, "task_type": task_type}
+    return {
+        "id": item_id,
+        "category": category,
+        "prompt": prompt,
+        "reference": answer,
+        "task_type": task_type,
+        "tool_call": {"tool": "math", "operation": "solve", "arguments": {"question": prompt, "topic": category}},
+        "response_path": "answer",
+    }
 
 
 def capability(item_id, category, prompt, reference, tool, operation, arguments, task_type="numeric", response_path=None):

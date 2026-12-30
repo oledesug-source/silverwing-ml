@@ -14,16 +14,19 @@ os.chdir(ROOT)
 
 import torch
 
-from foundation.model import ModelConfig, build_model
-from foundation.training import TrainConfig, checkpoint_sha256, git_commit, save_checkpoint
-from foundation.tokenizer import TokenizerV2
+from foundation.model import build_model
+from foundation.training import TrainConfig, checkpoint_sha256, git_commit, preflight_train, save_checkpoint
 
 
 def main() -> int:
     cfg = TrainConfig.from_yaml(ROOT / "configs/swr02_training.yaml")
-    model_cfg = ModelConfig.from_yaml(ROOT / cfg.model_config_path)
-    tokenizer = TokenizerV2.load(ROOT / cfg.tokenizer_dir)
-    manifest = json.loads((ROOT / cfg.corpus_dir / "manifest.json").read_text(encoding="utf-8"))
+    inputs = preflight_train(cfg)
+    model_cfg = inputs.model_config
+    tokenizer = inputs.tokenizer
+    dataset_hash = inputs.dataset_hash
+    if dataset_hash is None:
+        raise ValueError("SW-R02 initialization requires a verified dataset hash")
+    commit = git_commit()
     torch.manual_seed(cfg.seed)
     model = build_model(model_cfg)
     output = ROOT / "experiments/checkpoints/swr02-initial/initial.pt"
@@ -35,8 +38,8 @@ def main() -> int:
         run_id="swr02-newly-initialized-seed-42",
         config_digest=cfg.digest(),
         tokenizer_hash=tokenizer.digest(),
-        dataset_hash=manifest["dataset_hash"],
-        git_commit=git_commit(),
+        dataset_hash=dataset_hash,
+        git_commit=commit,
         model_config_digest=model_cfg.digest(),
         filename="initial.pt",
     )
@@ -48,8 +51,11 @@ def main() -> int:
         "num_parameters": model.num_parameters(),
         "model_config_digest": model_cfg.digest(),
         "tokenizer_hash": tokenizer.digest(),
-        "dataset_hash": manifest["dataset_hash"],
-        "git_commit": git_commit(),
+        "dataset_hash": dataset_hash,
+        "dataset_verification": inputs.dataset_verification,
+        "require_init_provenance": cfg.require_init_provenance,
+        "config_digest": cfg.digest(),
+        "git_commit": commit,
     }
     path.with_suffix(".json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))

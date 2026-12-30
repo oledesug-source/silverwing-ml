@@ -148,6 +148,8 @@ def score_response(response: Any, reference: Any, task_type: str) -> dict[str, A
         no = {"no", "false", "0"}
         parsed = predicted in yes | no and expected in yes | no
         return {"parsed": parsed, "correct": parsed and (predicted in yes) == (expected in yes), "predicted_value": predicted, "reference_value": expected}
+    if not str(response).strip():
+        return {"parsed": False, "correct": False, "error": "empty response"}
     predicted_text = _normalize_text(response)
     expected_text = _normalize_text(reference)
     predicted_number = _number_from_text(str(response))
@@ -203,6 +205,7 @@ class NativeCheckpointAdapter:
         *,
         require_provenance: bool = True,
         expected_dataset_hash: str | None = None,
+        expected_checkpoint_sha256: str | None = None,
         role: str = "new_swr02",
     ) -> None:
         from foundation.inference import Generator
@@ -217,7 +220,8 @@ class NativeCheckpointAdapter:
         self.model_cfg = ModelConfig.from_yaml(self.model_config_path)
         self.tokenizer = TokenizerV2.load(self.tokenizer_dir)
         self.device = device
-        self.checkpoint_sha256 = checkpoint_sha256(self.checkpoint_path)
+        self.checkpoint_sha256 = expected_checkpoint_sha256 or checkpoint_sha256(self.checkpoint_path)
+        self.expected_checkpoint_sha256 = expected_checkpoint_sha256
         self.model = build_model(self.model_cfg).to(device)
         self.checkpoint = load_checkpoint(
             self.checkpoint_path,
@@ -247,6 +251,7 @@ class NativeCheckpointAdapter:
             "role": self.role,
             "checkpoint_path": str(self.checkpoint_path),
             "checkpoint_sha256": self.checkpoint_sha256,
+            "expected_checkpoint_sha256": self.expected_checkpoint_sha256,
             "model_config_path": str(self.model_config_path),
             "model_config_digest": self.model_cfg.digest(),
             "tokenizer_dir": str(self.tokenizer_dir),
@@ -255,16 +260,27 @@ class NativeCheckpointAdapter:
             "run_id": self.checkpoint.get("run_id"),
             "step": self.checkpoint.get("step"),
             "num_parameters": self.model.num_parameters(),
-            "historical_weights_recovered": False,
+            "weight_provenance": "newly_initialized_not_recovered_historical_weights" if self.role == "new_swr02" else "unverified_checkpoint_provenance",
+            "historical_weights_recovered": False if self.role == "new_swr02" else None,
         }
 
     def generate(self, prompt: str, max_new_tokens: int = 16) -> dict[str, Any]:
         prompt_ids = self.tokenizer.encode(prompt)
         started = time.perf_counter()
         result = self.generator.generate(prompt, max_new_tokens=max_new_tokens, temperature=0.0, top_k=0, top_p=1.0)
+        token_ids = list(result.token_ids)
+        # GenerationResult.text is the visible completion with special tokens
+        # removed.  Keep a separate raw decode so evidence does not silently
+        # erase markers or whitespace present in the token stream.
+        raw_text = self.tokenizer.decode(token_ids)
         return {
-            "raw_output": result.text,
-            "token_ids": list(result.token_ids),
+            "raw_output": raw_text,
+            "raw_text": raw_text,
+            "generated_text": result.text,
+            "text": result.text,
+            "token_ids": token_ids,
+            "generated_token_ids": token_ids,
+            "prompt_text": prompt,
             "prompt_token_ids": prompt_ids,
             "elapsed_seconds": time.perf_counter() - started,
             "decoding": {"temperature": 0.0, "top_k": 0, "top_p": 1.0, "max_new_tokens": max_new_tokens},
@@ -320,10 +336,11 @@ class Swr02BenchmarkRunner:
                     if self.adapter is None:
                         raise ValueError("native mode requires a checkpoint adapter")
                     native = self.adapter.generate(item.prompt, max_new_tokens=max_new_tokens)
-                    native["parsing"] = score_response(native["raw_output"], item.reference, item.task_type)
+                    native_response = native.get("generated_text", native["raw_output"])
+                    native["parsing"] = score_response(native_response, item.reference, item.task_type)
                     native["correctness"] = native["parsing"]["correct"]
                     record["native"] = native
-                    record["response"] = native["raw_output"]
+                    record["response"] = native_response
                     record["parsing"] = native["parsing"]
                     record["correctness"] = native["correctness"]
                 else:
@@ -349,7 +366,7 @@ class Swr02BenchmarkRunner:
                         # the tool result.
                         native = self.adapter.generate(item.prompt, max_new_tokens=max_new_tokens)
                         native["role"] = "diagnostic_only_not_tool_planner"
-                        native["parsing"] = score_response(native["raw_output"], item.reference, item.task_type)
+                        native["parsing"] = score_response(native.get("generated_text", native["raw_output"]), item.reference, item.task_type)
                         record["native"] = native
                 record["timing"] = {
                     "total_seconds": time.perf_counter() - item_started,

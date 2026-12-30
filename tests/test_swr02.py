@@ -17,7 +17,7 @@ from foundation.corpus.verify import verify_dataset
 from foundation.model import ModelConfig, build_model
 from foundation.model.rope import apply_rope, precompute_rope_cache
 from foundation.tokenizer import TokenizerV2
-from foundation.training import checkpoint_sha256, load_checkpoint, save_checkpoint
+from foundation.training import TrainConfig, checkpoint_sha256, load_checkpoint, save_checkpoint
 from silverwing_platform.benchmarking import Swr02BenchmarkRunner, score_response
 from silverwing_platform.code_execution import CodeExecutionEngine
 from silverwing_platform.files import FileEngine
@@ -45,6 +45,23 @@ def test_generator_uses_exact_percentage_and_integral_answers():
         for topic in ("arithmetic", "integration"):
             problem = PROBLEM_GENERATORS[topic](rng)
             assert answers_equivalent(problem.answer, engine.solve(problem.question, topic).answer)
+
+
+def test_math_edge_cases_are_exact_and_bounded():
+    engine = MathEngine()
+    assert engine.solve("Evaluate 1e-3 + 2e-3.").answer == "3/1000"
+    assert engine.solve("A fair six-sided die is rolled once.  What is the probability of rolling exactly 7?").answer == "0"
+    assert engine.solve("Find lcm(0, 0).").answer == "0"
+    assert not answers_equivalent("x + C", "x")
+    assert not answers_equivalent("42", "4 2")
+    with pytest.raises(MathError):
+        parse_expression("4 2")
+
+
+def test_swr02_initialization_provenance_is_explicit():
+    cfg = TrainConfig.from_yaml("configs/swr02_training.yaml")
+    assert cfg.init_from == "experiments/checkpoints/swr02-initial/initial.pt"
+    assert cfg.require_init_provenance is True
 
 
 def test_math_parser_is_whitelist_not_eval():
@@ -159,6 +176,7 @@ def test_float_scoring_and_mathematical_exact_match():
     assert score_response(0.4999999999999999, "0.5", "numeric")["correct"]
     assert score_response("x = -2 or x = -3", "x = -3 or x = -2", "exact_match")["correct"]
     assert not score_response("not a number", "42", "numeric")["parsed"]
+    assert not score_response("", "42", "exact_match")["parsed"]
 
 
 def test_rope_rejects_position_overflow():
