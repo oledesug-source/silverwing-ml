@@ -143,6 +143,11 @@ def main() -> int:
         "swr02-workflow-validation.json", "swr02-initial-validation.json", "swr02-final-validation.json",
     ]
     evidence_hashes = {name: file_hash(EVAL / name) for name in evidence_names}
+    sidecar_paths = [
+        ROOT / "experiments/checkpoints/swr02-initial/initial.json",
+        ROOT / "experiments/checkpoints/swr02-native/training_report.json",
+    ]
+    sidecar_hashes = {str(path.relative_to(ROOT)): file_hash(path) for path in sidecar_paths}
     evaluation = {
         "schema_version": "swr02-evaluation-v1",
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -156,7 +161,8 @@ def main() -> int:
         "hardware": hardware["qualification"],
         "independent_verification": {"ok": independent["ok"], "checks": len(independent["checks"])},
         "evidence_sha256": evidence_hashes,
-        "limitations": ["Native math quality is inadequate for capability or production claims.", "Code execution is namespace/resource bounded, not filesystem isolated.", "Quantum execution is local statevector simulation only.", "Hardware qualification is CPU-only in this environment.", "Generated artifacts are reproducible but ignored by Git; use the registered hashes and commands to reproduce them."],
+        "checkpoint_sidecar_sha256": sidecar_hashes,
+        "limitations": ["Native math quality is inadequate for capability or production claims.", "Code execution is namespace/resource bounded, not filesystem isolated.", "Quantum execution is local statevector simulation only.", "Hardware qualification is CPU-only in this environment.", "Large generated corpora and .pt checkpoints are reproducible but ignored by Git; small SW-R02 JSON evidence is committed, and registered hashes/commands support reproduction."],
     }
     evaluation_path = ROOT / "SW-R02-EVALUATION.json"
     evaluation_path.write_text(json.dumps(evaluation, ensure_ascii=False, indent=2), encoding="utf-8")

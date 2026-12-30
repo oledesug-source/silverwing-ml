@@ -1,0 +1,207 @@
+{
+  "schema_version": "swr02-benchmark-v1",
+  "started_at": "2026-12-30T17:32:04.973406+00:00",
+  "completed_at": "2026-12-30T17:32:05.041671+00:00",
+  "elapsed_seconds": 0.06825645099979738,
+  "configuration": {
+    "benchmark_path": "/home/user/silverwing-ml/benchmarks/swr02/native-math.jsonl",
+    "benchmark_sha256": "a3c52d2f5ae7af685eae89138e644676a4af973bed24475c662653654147eb11",
+    "benchmark_name": "native-math",
+    "mode": "tool_augmented",
+    "limit": 1,
+    "max_new_tokens": 16,
+    "include_native_diagnostic": true,
+    "checkpoint": {
+      "role": "new_swr02",
+      "checkpoint_path": "experiments/checkpoints/swr02-native/final.pt",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+      "expected_checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+      "model_config_path": "configs/swr02_model.yaml",
+      "model_config_digest": "4de7c3fabc1c64e977b7012d9729c641f6e7609a6f65ec35dc94a91540252e43",
+      "tokenizer_dir": "experiments/tokenizer",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+      "run_id": "20261230T172947Z",
+      "step": 240,
+      "num_parameters": 2392704,
+      "weight_provenance": "newly_initialized_not_recovered_historical_weights",
+      "historical_weights_recovered": false
+    },
+    "tool_versions": {
+      "math": "exact-whitelist-sympy-1.13.1",
+      "scientific": "numpy-2.4.6;scipy-1.17.1",
+      "quantum": "2.6.3",
+      "statistics": "numpy-2.4.6;scipy-1.17.1",
+      "code": "python-namespace-v1",
+      "database": "3.40.1",
+      "file": "path-confinement-v1",
+      "internet": "allowlist-http-v1",
+      "hardware": "hardware-inventory-v1"
+    },
+    "environment": {
+      "python": "3.11.2",
+      "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+      "torch": "2.5.1+cu124",
+      "cuda_available": false,
+      "git_commit": "e651d5af0c5dfabb2c196e2b65cd5e7d7ce2275a"
+    },
+    "contamination": {
+      "ok": true,
+      "report_sha256": "4f96cd2b6c032d789a651555e927ed30bb0a095dfd4b600c2a81a9fcdbc7f9da",
+      "flagged_count": {
+        "original": 0,
+        "corrected": 0
+      }
+    }
+  },
+  "configuration_digest": "85504829b0909975d6d786bbabd1e42c6bc7181852d69f3e3733a6d79ec3dfeb",
+  "metrics": {
+    "n": 1,
+    "parsed": 1,
+    "correct": 1,
+    "accuracy": 1.0,
+    "parse_rate": 1.0,
+    "unparsed": 0,
+    "native_diagnostic_n": 1,
+    "native_diagnostic_correct": 0,
+    "native_diagnostic_accuracy": 0.0,
+    "mean_item_seconds": 0.04151551799986919,
+    "failed_items": 0
+  },
+  "category_metrics": {
+    "arithmetic": {
+      "n": 1,
+      "parsed": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 1,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.04151551799986919,
+      "failed_items": 0
+    }
+  },
+  "items": [
+    {
+      "item_id": "native-arithmetic-01",
+      "prompt": "Compute 123 + 456.",
+      "reference": "579",
+      "category": "arithmetic",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Compute 123 + 456.",
+        "prompt_token_ids": [
+          508,
+          511,
+          3331,
+          755,
+          58,
+          50
+        ],
+        "elapsed_seconds": 0.040105431000483804,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "579"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "579",
+          "solution": "Exact computation by exact arithmetic. 123 + 456 = 579.",
+          "method": "exact arithmetic"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"579\", \"method\": \"exact arithmetic\", \"solution\": \"Exact computation by exact arithmetic. 123 + 456 = 579.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.0010754040004030685,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Compute 123 + 456.",
+            "topic": "arithmetic"
+          }
+        }
+      },
+      "response": "579",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "579",
+        "reference_value": "579"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.04151551799986919,
+        "native_seconds": 0.040105431000483804,
+        "tool_seconds": 0.0010754040004030685
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Compute 123 + 456.",
+          "topic": "arithmetic"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    }
+  ]
+}

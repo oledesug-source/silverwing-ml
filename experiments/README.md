@@ -230,7 +230,7 @@ Regenerate with `scripts/swr02_make_training_subset.py --force`.
 | `hardware` | `partially_qualified_cpu_only`; no accelerator execution claimed |
 | `promotion_result` | **rejected for native capability/production use**; experimental CPU run and tool/engine evidence only |
 
-Raw benchmark reports contain prompt/generated IDs and text, parsing/correctness, per-item timing, and checkpoint provenance. Derived reports and checkpoints are intentionally not committed; their hashes and paths are the provenance record here.
+Raw benchmark reports contain prompt/generated IDs and text, parsing/correctness, per-item timing, and checkpoint provenance. Small SW-R02 JSON reports and initialization/training sidecars are committed for auditability; large derived corpora and `.pt` checkpoints are intentionally not committed, and their hashes and paths remain the provenance record here.
 
 ## Required manifest fields
 

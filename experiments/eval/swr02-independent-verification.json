@@ -1,0 +1,116 @@
+{
+  "schema_version": "swr02-independent-verification-v1",
+  "ok": true,
+  "checks": [
+    {
+      "name": "independent_exact_percentage",
+      "passed": true,
+      "evidence": {
+        "actual": "74",
+        "expected": "74",
+        "method": "Fraction(37*200,100)"
+      }
+    },
+    {
+      "name": "independent_exact_integral",
+      "passed": true,
+      "evidence": {
+        "actual": "4/3*x^3 + 3/2*x^2 + 2x + C",
+        "direct_sympy_integral": "4*x**3/3 + 3*x**2/2 + 2*x + C"
+      }
+    },
+    {
+      "name": "bell_state_analytical",
+      "passed": true,
+      "evidence": {
+        "simulator_probabilities": [
+          0.4999999999999999,
+          0.0,
+          0.0,
+          0.4999999999999999
+        ],
+        "analytical_probabilities": [
+          0.5,
+          0.0,
+          0.0,
+          0.5
+        ]
+      }
+    },
+    {
+      "name": "direct_engine_conformance",
+      "passed": true,
+      "evidence": {
+        "qualification": "passed_with_documented_constraints",
+        "checks": 14,
+        "constrained": 1
+      }
+    },
+    {
+      "name": "native_and_tool_separation",
+      "passed": true,
+      "evidence": {
+        "native_correct": 0,
+        "tool_correct": 20,
+        "native_diagnostic_correct": 0
+      }
+    },
+    {
+      "name": "raw_prompt_generation_evidence_schema",
+      "passed": true,
+      "evidence": {
+        "items": 56,
+        "required_fields": [
+          "elapsed_seconds",
+          "generated_text",
+          "generated_token_ids",
+          "prompt_text",
+          "prompt_token_ids",
+          "raw_output",
+          "raw_text",
+          "token_ids"
+        ]
+      }
+    },
+    {
+      "name": "raw_tool_execution_schema",
+      "passed": true,
+      "evidence": {
+        "items": 36
+      }
+    },
+    {
+      "name": "per_item_timing_and_scoring",
+      "passed": true,
+      "evidence": {
+        "items": 56
+      }
+    },
+    {
+      "name": "checkpoint_and_initialization_binding",
+      "passed": true,
+      "evidence": {
+        "initial_sha256": "f452bfca1acfebb757b8821615ebdb1ea7bc80bd2b19240dc458d6f62376a9e8",
+        "final_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+        "init_from": "experiments/checkpoints/swr02-initial/initial.pt",
+        "require_init_provenance": true
+      }
+    },
+    {
+      "name": "full_validation_binding_and_improvement",
+      "passed": true,
+      "evidence": {
+        "initial_loss": 9.663923042161125,
+        "final_loss": 4.705754429101944,
+        "blocks": 56
+      }
+    }
+  ],
+  "native_quality": {
+    "correct": 0,
+    "n": 20,
+    "accuracy": 0.0,
+    "qualified_for_capability_claim": false
+  },
+  "note": "Independent checks use separate arithmetic/SymPy references and artifact/schema validation. Native quality and external service observations are reported separately."
+}

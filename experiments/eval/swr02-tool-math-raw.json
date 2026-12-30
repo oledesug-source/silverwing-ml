@@ -1,0 +1,2603 @@
+{
+  "schema_version": "swr02-benchmark-v1",
+  "started_at": "2026-12-30T17:30:34.716992+00:00",
+  "completed_at": "2026-12-30T17:30:35.724323+00:00",
+  "elapsed_seconds": 1.0073174310000468,
+  "configuration": {
+    "benchmark_path": "benchmarks/swr02/native-math.jsonl",
+    "benchmark_sha256": "a3c52d2f5ae7af685eae89138e644676a4af973bed24475c662653654147eb11",
+    "benchmark_name": "native-math",
+    "mode": "tool_augmented",
+    "limit": null,
+    "max_new_tokens": 16,
+    "include_native_diagnostic": true,
+    "checkpoint": {
+      "role": "new_swr02",
+      "checkpoint_path": "experiments/checkpoints/swr02-native/final.pt",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+      "expected_checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+      "model_config_path": "configs/swr02_model.yaml",
+      "model_config_digest": "4de7c3fabc1c64e977b7012d9729c641f6e7609a6f65ec35dc94a91540252e43",
+      "tokenizer_dir": "experiments/tokenizer",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+      "run_id": "20261230T172947Z",
+      "step": 240,
+      "num_parameters": 2392704,
+      "weight_provenance": "newly_initialized_not_recovered_historical_weights",
+      "historical_weights_recovered": false
+    },
+    "tool_versions": {
+      "math": "exact-whitelist-sympy-1.13.1",
+      "scientific": "numpy-2.4.6;scipy-1.17.1",
+      "quantum": "2.6.3",
+      "statistics": "numpy-2.4.6;scipy-1.17.1",
+      "code": "python-namespace-v1",
+      "database": "3.40.1",
+      "file": "path-confinement-v1",
+      "internet": "allowlist-http-v1",
+      "hardware": "hardware-inventory-v1"
+    },
+    "environment": {
+      "python": "3.11.2",
+      "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+      "torch": "2.5.1+cu124",
+      "cuda_available": false,
+      "git_commit": "e651d5af0c5dfabb2c196e2b65cd5e7d7ce2275a"
+    },
+    "contamination": {
+      "ok": true,
+      "report_sha256": "4f96cd2b6c032d789a651555e927ed30bb0a095dfd4b600c2a81a9fcdbc7f9da",
+      "flagged_count": {
+        "original": 0,
+        "corrected": 0
+      }
+    }
+  },
+  "configuration_digest": "f96b6aee4c6d129bcce9ab5c95679dbc0c70e521f53561acf4c98f01b356fb9e",
+  "metrics": {
+    "n": 20,
+    "parsed": 20,
+    "correct": 20,
+    "accuracy": 1.0,
+    "parse_rate": 1.0,
+    "unparsed": 0,
+    "native_diagnostic_n": 20,
+    "native_diagnostic_correct": 0,
+    "native_diagnostic_accuracy": 0.0,
+    "mean_item_seconds": 0.049082045449858926,
+    "failed_items": 0
+  },
+  "category_metrics": {
+    "algebra": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.05780578350004362,
+      "failed_items": 0
+    },
+    "arithmetic": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.04092651049995766,
+      "failed_items": 0
+    },
+    "differentiation": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.1060085584999797,
+      "failed_items": 0
+    },
+    "functions": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.03831534250002733,
+      "failed_items": 0
+    },
+    "geometry": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.03933149099975708,
+      "failed_items": 0
+    },
+    "integration": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.04938239249986509,
+      "failed_items": 0
+    },
+    "linear_equations": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.04415960999949675,
+      "failed_items": 0
+    },
+    "number_theory": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.035169615499853535,
+      "failed_items": 0
+    },
+    "probability": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.03643932399972982,
+      "failed_items": 0
+    },
+    "trigonometry": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.04328182649987866,
+      "failed_items": 0
+    }
+  },
+  "items": [
+    {
+      "item_id": "native-arithmetic-01",
+      "prompt": "Compute 123 + 456.",
+      "reference": "579",
+      "category": "arithmetic",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Compute 123 + 456.",
+        "prompt_token_ids": [
+          508,
+          511,
+          3331,
+          755,
+          58,
+          50
+        ],
+        "elapsed_seconds": 0.043183515000237094,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "579"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "579",
+          "solution": "Exact computation by exact arithmetic. 123 + 456 = 579.",
+          "method": "exact arithmetic"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"579\", \"method\": \"exact arithmetic\", \"solution\": \"Exact computation by exact arithmetic. 123 + 456 = 579.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.0011791229999289499,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Compute 123 + 456.",
+            "topic": "arithmetic"
+          }
+        }
+      },
+      "response": "579",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "579",
+        "reference_value": "579"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.04466321500058257,
+        "native_seconds": 0.043183515000237094,
+        "tool_seconds": 0.0011791229999289499
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Compute 123 + 456.",
+          "topic": "arithmetic"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-arithmetic-02",
+      "prompt": "What is 37% of 200?",
+      "reference": "74",
+      "category": "arithmetic",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": ".\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": ".\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": ".",
+        "text": ".",
+        "token_ids": [
+          50,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          50,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "What is 37% of 200?",
+        "prompt_token_ids": [
+          504,
+          279,
+          312,
+          2282,
+          2643
+        ],
+        "elapsed_seconds": 0.03695398699983343,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "74"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "74",
+          "solution": "Exact computation by exact rational percentage. (37/100) * 200 = 74.",
+          "method": "exact rational percentage"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"74\", \"method\": \"exact rational percentage\", \"solution\": \"Exact computation by exact rational percentage. (37/100) * 200 = 74.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 6.830500024079811e-05,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "What is 37% of 200?",
+            "topic": "arithmetic"
+          }
+        }
+      },
+      "response": "74",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "74",
+        "reference_value": "74"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.03718980599933275,
+        "native_seconds": 0.03695398699983343,
+        "tool_seconds": 6.830500024079811e-05
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "What is 37% of 200?",
+          "topic": "arithmetic"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-algebra-01",
+      "prompt": "Expand (3x + 2) * (5x - 4).",
+      "reference": "15x^2 - 2x - 8",
+      "category": "algebra",
+      "task_type": "exact_match",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Expand (3x + 2) * (5x - 4).",
+        "prompt_token_ids": [
+          720,
+          44,
+          6134,
+          968,
+          791,
+          50
+        ],
+        "elapsed_seconds": 0.0363479110001208,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "15x^2 - 2x - 8",
+          "solution": "Exact computation by symbolic expansion. (3*x + 2)*(5*x - 4) = 15*x**2 - 2*x - 8.",
+          "method": "symbolic expansion"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"15x^2 - 2x - 8\", \"method\": \"symbolic expansion\", \"solution\": \"Exact computation by symbolic expansion. (3*x + 2)*(5*x - 4) = 15*x**2 - 2*x - 8.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.02650930999971024,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Expand (3x + 2) * (5x - 4).",
+            "topic": "algebra"
+          }
+        }
+      },
+      "response": "15x^2 - 2x - 8",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "15x 2 2x 8",
+        "reference_value": "15x 2 2x 8"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.06313909900018189,
+        "native_seconds": 0.0363479110001208,
+        "tool_seconds": 0.02650930999971024
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Expand (3x + 2) * (5x - 4).",
+          "topic": "algebra"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-algebra-02",
+      "prompt": "Solve x^2 + 7x + 12 = 0.",
+      "reference": "x = -4 or x = -3",
+      "category": "algebra",
+      "task_type": "exact_match",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Solve x^2 + 7x + 12 = 0.",
+        "prompt_token_ids": [
+          307,
+          295,
+          367,
+          3793,
+          580,
+          50
+        ],
+        "elapsed_seconds": 0.04056872799992561,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "x = -4 or x = -3",
+          "solution": "Exact computation by exact polynomial roots. x**2 + 7*x + 12 = 0.",
+          "method": "exact polynomial roots"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"x = -4 or x = -3\", \"method\": \"exact polynomial roots\", \"solution\": \"Exact computation by exact polynomial roots. x**2 + 7*x + 12 = 0.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.011743009999918286,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Solve x^2 + 7x + 12 = 0.",
+            "topic": "algebra"
+          }
+        }
+      },
+      "response": "x = -4 or x = -3",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "x 4 or x 3",
+        "reference_value": "x 4 or x 3"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.05247246799990535,
+        "native_seconds": 0.04056872799992561,
+        "tool_seconds": 0.011743009999918286
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Solve x^2 + 7x + 12 = 0.",
+          "topic": "algebra"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-linear-01",
+      "prompt": "Solve for x: 4x + 3 = 10x - 9.",
+      "reference": "x = 2",
+      "category": "linear_equations",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Solve for x: 4x + 3 = 10x - 9.",
+        "prompt_token_ids": [
+          307,
+          295,
+          106,
+          396,
+          278,
+          3446,
+          2373,
+          318,
+          61,
+          50
+        ],
+        "elapsed_seconds": 0.038702075999935914,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "2"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "x = 2",
+          "solution": "Exact computation by exact linear equation. 4*x + 3 = 10*x - 9.",
+          "method": "exact linear equation"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"x = 2\", \"method\": \"exact linear equation\", \"solution\": \"Exact computation by exact linear equation. 4*x + 3 = 10*x - 9.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.007186003999777313,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Solve for x: 4x + 3 = 10x - 9.",
+            "topic": "linear_equations"
+          }
+        }
+      },
+      "response": "x = 2",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "2",
+        "reference_value": "2"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.04610923699965497,
+        "native_seconds": 0.038702075999935914,
+        "tool_seconds": 0.007186003999777313
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Solve for x: 4x + 3 = 10x - 9.",
+          "topic": "linear_equations"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-linear-02",
+      "prompt": "Solve for x: 2x - 5 = 8x + 7.",
+      "reference": "x = -2",
+      "category": "linear_equations",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Solve for x: 2x - 5 = 8x + 7.",
+        "prompt_token_ids": [
+          307,
+          295,
+          106,
+          396,
+          278,
+          3739,
+          3318,
+          59,
+          50
+        ],
+        "elapsed_seconds": 0.03674819799925899,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "-2"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "x = -2",
+          "solution": "Exact computation by exact linear equation. 2*x - 5 = 8*x + 7.",
+          "method": "exact linear equation"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"x = -2\", \"method\": \"exact linear equation\", \"solution\": \"Exact computation by exact linear equation. 2*x - 5 = 8*x + 7.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.005282907000037085,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Solve for x: 2x - 5 = 8x + 7.",
+            "topic": "linear_equations"
+          }
+        }
+      },
+      "response": "x = -2",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "-2",
+        "reference_value": "-2"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.042209982999338536,
+        "native_seconds": 0.03674819799925899,
+        "tool_seconds": 0.005282907000037085
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Solve for x: 2x - 5 = 8x + 7.",
+          "topic": "linear_equations"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-functions-01",
+      "prompt": "Evaluate f(x) = 5x - 7 at x = 6.",
+      "reference": "23",
+      "category": "functions",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Evaluate f(x) = 5x - 7 at x = 6.",
+        "prompt_token_ids": [
+          386,
+          106,
+          304,
+          3978,
+          998,
+          58,
+          50
+        ],
+        "elapsed_seconds": 0.037259501999869826,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "23"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "23",
+          "solution": "Exact computation by exact function evaluation. f(6) = 23.",
+          "method": "exact function evaluation"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"23\", \"method\": \"exact function evaluation\", \"solution\": \"Exact computation by exact function evaluation. f(6) = 23.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.0007606549997944967,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Evaluate f(x) = 5x - 7 at x = 6.",
+            "topic": "functions"
+          }
+        }
+      },
+      "response": "23",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "23",
+        "reference_value": "23"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.038236945999415184,
+        "native_seconds": 0.037259501999869826,
+        "tool_seconds": 0.0007606549997944967
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Evaluate f(x) = 5x - 7 at x = 6.",
+          "topic": "functions"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-functions-02",
+      "prompt": "Evaluate f(x) = 7x + 4 at x = -3.",
+      "reference": "-17",
+      "category": "functions",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Evaluate f(x) = 7x + 4 at x = -3.",
+        "prompt_token_ids": [
+          386,
+          106,
+          304,
+          6776,
+          1106,
+          55,
+          50
+        ],
+        "elapsed_seconds": 0.037527168999986316,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "-17"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "-17",
+          "solution": "Exact computation by exact function evaluation. f(-3) = -17.",
+          "method": "exact function evaluation"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"-17\", \"method\": \"exact function evaluation\", \"solution\": \"Exact computation by exact function evaluation. f(-3) = -17.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.0006690749996778322,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Evaluate f(x) = 7x + 4 at x = -3.",
+            "topic": "functions"
+          }
+        }
+      },
+      "response": "-17",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "-17",
+        "reference_value": "-17"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.03839373900063947,
+        "native_seconds": 0.037527168999986316,
+        "tool_seconds": 0.0006690749996778322
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Evaluate f(x) = 7x + 4 at x = -3.",
+          "topic": "functions"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-differentiation-01",
+      "prompt": "Find the derivative of f(x) = 4x^3 + 2x - 1.",
+      "reference": "f'(x) = 12x^2 + 2",
+      "category": "differentiation",
+      "task_type": "exact_match",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Find the derivative of f(x) = 4x^3 + 2x - 1.",
+        "prompt_token_ids": [
+          329,
+          284,
+          104,
+          343,
+          309,
+          359,
+          479,
+          56,
+          712,
+          3080,
+          50
+        ],
+        "elapsed_seconds": 0.03880875899994862,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "f'(x) = 12x^2 + 2",
+          "solution": "Exact computation by symbolic differentiation. d/dx[4*x**3 + 2*x - 1] = 12*x**2 + 2.",
+          "method": "symbolic differentiation"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"f'(x) = 12x^2 + 2\", \"method\": \"symbolic differentiation\", \"solution\": \"Exact computation by symbolic differentiation. d/dx[4*x**3 + 2*x - 1] = 12*x**2 + 2.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.003572454000277503,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Find the derivative of f(x) = 4x^3 + 2x - 1.",
+            "topic": "differentiation"
+          }
+        }
+      },
+      "response": "f'(x) = 12x^2 + 2",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "f x 12x 2 2",
+        "reference_value": "f x 12x 2 2"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.04256064899982448,
+        "native_seconds": 0.03880875899994862,
+        "tool_seconds": 0.003572454000277503
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Find the derivative of f(x) = 4x^3 + 2x - 1.",
+          "topic": "differentiation"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-differentiation-02",
+      "prompt": "Find the derivative of f(x) = 2*sin(3x).",
+      "reference": "f'(x) = 6*cos(3*x)",
+      "category": "differentiation",
+      "task_type": "exact_match",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Find the derivative of f(x) = 2*sin(3x).",
+        "prompt_token_ids": [
+          329,
+          284,
+          104,
+          343,
+          309,
+          359,
+          479,
+          54,
+          1892,
+          50
+        ],
+        "elapsed_seconds": 0.037106260999280494,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "f'(x) = 6*cos(3*x)",
+          "solution": "Exact computation by symbolic differentiation. d/dx[2*sin(3*x)] = 6*cos(3*x).",
+          "method": "symbolic differentiation"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"f'(x) = 6*cos(3*x)\", \"method\": \"symbolic differentiation\", \"solution\": \"Exact computation by symbolic differentiation. d/dx[2*sin(3*x)] = 6*cos(3*x).\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.13217688199983968,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Find the derivative of f(x) = 2*sin(3x).",
+            "topic": "differentiation"
+          }
+        }
+      },
+      "response": "f'(x) = 6*cos(3*x)",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "f x 6 cos 3 x",
+        "reference_value": "f x 6 cos 3 x"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.16945646800013492,
+        "native_seconds": 0.037106260999280494,
+        "tool_seconds": 0.13217688199983968
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Find the derivative of f(x) = 2*sin(3x).",
+          "topic": "differentiation"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-integration-01",
+      "prompt": "Evaluate the indefinite integral ∫ 5x^3 dx.",
+      "reference": "5/4*x^4 + C",
+      "category": "integration",
+      "task_type": "exact_match",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Evaluate the indefinite integral ∫ 5x^3 dx.",
+        "prompt_token_ids": [
+          386,
+          284,
+          534,
+          36,
+          3513,
+          421,
+          50
+        ],
+        "elapsed_seconds": 0.03700657100034732,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "5/4*x^4 + C",
+          "solution": "Exact computation by exact symbolic integration. ∫ 5*x**3 dx = 5*x**4/4 + C.",
+          "method": "exact symbolic integration"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"5/4*x^4 + C\", \"method\": \"exact symbolic integration\", \"solution\": \"Exact computation by exact symbolic integration. ∫ 5*x**3 dx = 5*x**4/4 + C.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.0208369309993941,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Evaluate the indefinite integral ∫ 5x^3 dx.",
+            "topic": "integration"
+          }
+        }
+      },
+      "response": "5/4*x^4 + C",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "5 4 x 4 c",
+        "reference_value": "5 4 x 4 c"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.05801743400024861,
+        "native_seconds": 0.03700657100034732,
+        "tool_seconds": 0.0208369309993941
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Evaluate the indefinite integral ∫ 5x^3 dx.",
+          "topic": "integration"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-integration-02",
+      "prompt": "Evaluate the indefinite integral ∫ (4x^2 + 3x + 2) dx.",
+      "reference": "4/3*x^3 + 3/2*x^2 + 2x + C",
+      "category": "integration",
+      "task_type": "exact_match",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Evaluate the indefinite integral ∫ (4x^2 + 3x + 2) dx.",
+        "prompt_token_ids": [
+          386,
+          284,
+          534,
+          475,
+          13756,
+          2760,
+          421,
+          50
+        ],
+        "elapsed_seconds": 0.03606947500065871,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "4/3*x^3 + 3/2*x^2 + 2x + C",
+          "solution": "Exact computation by exact symbolic integration. ∫ 4*x**2 + 3*x + 2 dx = 4*x**3/3 + 3*x**2/2 + 2*x + C.",
+          "method": "exact symbolic integration"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"4/3*x^3 + 3/2*x^2 + 2x + C\", \"method\": \"exact symbolic integration\", \"solution\": \"Exact computation by exact symbolic integration. ∫ 4*x**2 + 3*x + 2 dx = 4*x**3/3 + 3*x**2/2 + 2*x + C.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.0043958100004601874,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Evaluate the indefinite integral ∫ (4x^2 + 3x + 2) dx.",
+            "topic": "integration"
+          }
+        }
+      },
+      "response": "4/3*x^3 + 3/2*x^2 + 2x + C",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "4 3 x 3 3 2 x 2 2x c",
+        "reference_value": "4 3 x 3 3 2 x 2 2x c"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.04074735099948157,
+        "native_seconds": 0.03606947500065871,
+        "tool_seconds": 0.0043958100004601874
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Evaluate the indefinite integral ∫ (4x^2 + 3x + 2) dx.",
+          "topic": "integration"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-geometry-01",
+      "prompt": "A triangle has base 7 and height 9.  Find its area.",
+      "reference": "63/2",
+      "category": "geometry",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "A triangle has base 7 and height 9.  Find its area.",
+        "prompt_token_ids": [
+          879,
+          59,
+          590,
+          2185,
+          517,
+          50
+        ],
+        "elapsed_seconds": 0.04041358099948411,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "63/2"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "63/2",
+          "solution": "Exact computation by exact triangle area. Area = (1/2)*7*9 = 63/2.",
+          "method": "exact triangle area"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"63/2\", \"method\": \"exact triangle area\", \"solution\": \"Exact computation by exact triangle area. Area = (1/2)*7*9 = 63/2.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.0005237409995970665,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "A triangle has base 7 and height 9.  Find its area.",
+            "topic": "geometry"
+          }
+        }
+      },
+      "response": "63/2",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "63/2",
+        "reference_value": "63/2"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.041149509999740985,
+        "native_seconds": 0.04041358099948411,
+        "tool_seconds": 0.0005237409995970665
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "A triangle has base 7 and height 9.  Find its area.",
+          "topic": "geometry"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-geometry-02",
+      "prompt": "A triangle has base 11 and height 7.  Find its area.",
+      "reference": "77/2",
+      "category": "geometry",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "A triangle has base 11 and height 7.  Find its area.",
+        "prompt_token_ids": [
+          3212,
+          590,
+          2161,
+          517,
+          50
+        ],
+        "elapsed_seconds": 0.03718803099945944,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "77/2"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "77/2",
+          "solution": "Exact computation by exact triangle area. Area = (1/2)*11*7 = 77/2.",
+          "method": "exact triangle area"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"77/2\", \"method\": \"exact triangle area\", \"solution\": \"Exact computation by exact triangle area. Area = (1/2)*11*7 = 77/2.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 7.164900034695165e-05,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "A triangle has base 11 and height 7.  Find its area.",
+            "topic": "geometry"
+          }
+        }
+      },
+      "response": "77/2",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "77/2",
+        "reference_value": "77/2"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.037513471999773174,
+        "native_seconds": 0.03718803099945944,
+        "tool_seconds": 7.164900034695165e-05
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "A triangle has base 11 and height 7.  Find its area.",
+          "topic": "geometry"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-probability-01",
+      "prompt": "A fair coin is flipped 4 times.  What is the probability of 4 heads in a row?",
+      "reference": "1/16",
+      "category": "probability",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "A fair coin is flipped 4 times.  What is the probability of 4 heads in a row?",
+        "prompt_token_ids": [
+          597,
+          507,
+          889,
+          106,
+          426,
+          893,
+          56,
+          899,
+          56,
+          1079
+        ],
+        "elapsed_seconds": 0.03655442899980699,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "1/16"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "1/16",
+          "solution": "Exact computation by exact independent probability. (1/2)^4 = 1/16.",
+          "method": "exact independent probability"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"1/16\", \"method\": \"exact independent probability\", \"solution\": \"Exact computation by exact independent probability. (1/2)^4 = 1/16.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.000482608000311302,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "A fair coin is flipped 4 times.  What is the probability of 4 heads in a row?",
+            "topic": "probability"
+          }
+        }
+      },
+      "response": "1/16",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "1/16",
+        "reference_value": "1/16"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.037289943999894604,
+        "native_seconds": 0.03655442899980699,
+        "tool_seconds": 0.000482608000311302
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "A fair coin is flipped 4 times.  What is the probability of 4 heads in a row?",
+          "topic": "probability"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-probability-02",
+      "prompt": "A fair coin is flipped 5 times.  What is the probability of 5 heads in a row?",
+      "reference": "1/32",
+      "category": "probability",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "A fair coin is flipped 5 times.  What is the probability of 5 heads in a row?",
+        "prompt_token_ids": [
+          597,
+          507,
+          889,
+          106,
+          426,
+          893,
+          57,
+          899,
+          57,
+          1079
+        ],
+        "elapsed_seconds": 0.035285484999803884,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "1/32"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "1/32",
+          "solution": "Exact computation by exact independent probability. (1/2)^5 = 1/32.",
+          "method": "exact independent probability"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"1/32\", \"method\": \"exact independent probability\", \"solution\": \"Exact computation by exact independent probability. (1/2)^5 = 1/32.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 8.090200026344974e-05,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "A fair coin is flipped 5 times.  What is the probability of 5 heads in a row?",
+            "topic": "probability"
+          }
+        }
+      },
+      "response": "1/32",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "1/32",
+        "reference_value": "1/32"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.03558870399956504,
+        "native_seconds": 0.035285484999803884,
+        "tool_seconds": 8.090200026344974e-05
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "A fair coin is flipped 5 times.  What is the probability of 5 heads in a row?",
+          "topic": "probability"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-number-theory-01",
+      "prompt": "Find gcd(84, 30).",
+      "reference": "6",
+      "category": "number_theory",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Find gcd(84, 30).",
+        "prompt_token_ids": [
+          1000,
+          2673,
+          538,
+          2990,
+          50
+        ],
+        "elapsed_seconds": 0.03489408400037064,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "6"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "6",
+          "solution": "Exact computation by exact integer gcd. gcd(84, 30) = 6.",
+          "method": "exact integer gcd"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"6\", \"method\": \"exact integer gcd\", \"solution\": \"Exact computation by exact integer gcd. gcd(84, 30) = 6.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.000298517999908654,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Find gcd(84, 30).",
+            "topic": "number_theory"
+          }
+        }
+      },
+      "response": "6",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "6",
+        "reference_value": "6"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.03533042999970348,
+        "native_seconds": 0.03489408400037064,
+        "tool_seconds": 0.000298517999908654
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Find gcd(84, 30).",
+          "topic": "number_theory"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-number-theory-02",
+      "prompt": "Is 97 a prime number?",
+      "reference": "yes",
+      "category": "number_theory",
+      "task_type": "exact_match",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Is 97 a prime number?",
+        "prompt_token_ids": [
+          1055,
+          3190,
+          1164
+        ],
+        "elapsed_seconds": 0.034644291999939014,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "yes",
+          "solution": "Exact computation by exact primality test. 97 is prime.",
+          "method": "exact primality test"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"yes\", \"method\": \"exact primality test\", \"solution\": \"Exact computation by exact primality test. 97 is prime.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.00025709800047479803,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Is 97 a prime number?",
+            "topic": "number_theory"
+          }
+        }
+      },
+      "response": "yes",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "yes",
+        "reference_value": "yes"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.035008801000003587,
+        "native_seconds": 0.034644291999939014,
+        "tool_seconds": 0.00025709800047479803
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Is 97 a prime number?",
+          "topic": "number_theory"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-trigonometry-01",
+      "prompt": "Find the exact value of sin(45°).",
+      "reference": "sqrt(2)/2",
+      "category": "trigonometry",
+      "task_type": "exact_match",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Find the exact value of sin(45°).",
+        "prompt_token_ids": [
+          329,
+          284,
+          627,
+          601,
+          535,
+          1104,
+          45,
+          50
+        ],
+        "elapsed_seconds": 0.036468532999606396,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "sqrt(2)/2",
+          "solution": "Exact computation by exact trigonometric value. sin(45°) = sqrt(2)/2.",
+          "method": "exact trigonometric value"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"sqrt(2)/2\", \"method\": \"exact trigonometric value\", \"solution\": \"Exact computation by exact trigonometric value. sin(45°) = sqrt(2)/2.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.006800758999816026,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Find the exact value of sin(45°).",
+            "topic": "trigonometry"
+          }
+        }
+      },
+      "response": "sqrt(2)/2",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "sqrt 2 2",
+        "reference_value": "sqrt 2 2"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.043419085999630624,
+        "native_seconds": 0.036468532999606396,
+        "tool_seconds": 0.006800758999816026
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Find the exact value of sin(45°).",
+          "topic": "trigonometry"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-trigonometry-02",
+      "prompt": "Solve cos(x) = 1/2 for x in [0°, 360°].",
+      "reference": "x = 60° or x = 300°",
+      "category": "trigonometry",
+      "task_type": "exact_match",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Solve cos(x) = 1/2 for x in [0°, 360°].",
+        "prompt_token_ids": [
+          307,
+          295,
+          395,
+          304,
+          392,
+          605,
+          556,
+          50
+        ],
+        "elapsed_seconds": 0.03593730400007189,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "x = 60° or x = 300°",
+          "solution": "Exact computation by exact bounded trigonometric solve. cos(x) = 1/2 on [0°, 360°].",
+          "method": "exact bounded trigonometric solve"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"x = 60° or x = 300°\", \"method\": \"exact bounded trigonometric solve\", \"solution\": \"Exact computation by exact bounded trigonometric solve. cos(x) = 1/2 on [0°, 360°].\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.007046894000268367,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Solve cos(x) = 1/2 for x in [0°, 360°].",
+            "topic": "trigonometry"
+          }
+        }
+      },
+      "response": "x = 60° or x = 300°",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "x 60 or x 300",
+        "reference_value": "x 60 or x 300"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.0431445670001267,
+        "native_seconds": 0.03593730400007189,
+        "tool_seconds": 0.007046894000268367
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Solve cos(x) = 1/2 for x in [0°, 360°].",
+          "topic": "trigonometry"
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    }
+  ]
+}

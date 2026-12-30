@@ -53,4 +53,4 @@ All three independent reports cover 56 validation blocks and 7,168 targets. The 
   --output experiments/eval/swr02-final-validation.json
 ```
 
-For an independent hash pin, pass `--expected-checkpoint-sha256` with the hash from the initialization report or training report. Generated checkpoints and reports remain outside Git under the repository's derived-artifact convention; their hashes are registered in `experiments/README.md`.
+For an independent hash pin, pass `--expected-checkpoint-sha256` with the hash from the initialization report or training report. The small initialization/training JSON sidecars and evaluation reports are committed for provenance. Large `.pt` checkpoints and derived corpora remain outside Git under the repository's derived-artifact convention; their hashes are registered in `experiments/README.md`.

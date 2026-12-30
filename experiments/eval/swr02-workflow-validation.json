@@ -1,0 +1,55 @@
+{
+  "schema_version": "swr02-workflow-validation-v1",
+  "generated_at": "2026-12-30T17:30:52.511529+00:00",
+  "ok": true,
+  "training_preflight": {
+    "model_config_digest": "4de7c3fabc1c64e977b7012d9729c641f6e7609a6f65ec35dc94a91540252e43",
+    "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+    "dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+    "dataset_verification": {
+      "ok": true,
+      "manifest_path": "experiments/swr02/training-corpus/manifest.json",
+      "missing_shards": [],
+      "split_errors": [],
+      "recorded_dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+      "computed_dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+      "records_checked": 304
+    },
+    "train_documents": 256,
+    "train_tokens": 60273,
+    "train_blocks": 470,
+    "validation_documents": 32,
+    "validation_tokens": 7293,
+    "validation_blocks": 56,
+    "train_truncated": false,
+    "validation_truncated": false,
+    "train_requested_max_tokens": null,
+    "validation_requested_max_tokens": null
+  },
+  "initialization": {
+    "init_from": "experiments/checkpoints/swr02-initial/initial.pt",
+    "require_init_provenance": true,
+    "checkpoint_present": true
+  },
+  "full_corrected_verification": {
+    "ok": true,
+    "manifest_path": "/home/user/silverwing-ml/experiments/swr02/math-corrected-corpus/manifest.json",
+    "missing_shards": [],
+    "split_errors": [],
+    "recorded_dataset_hash": "39bddd05557f1ee1ae37751687e0126eb5a6bc18223486bf29783e2340cf9e7d",
+    "computed_dataset_hash": "39bddd05557f1ee1ae37751687e0126eb5a6bc18223486bf29783e2340cf9e7d",
+    "records_checked": 3200
+  },
+  "subset_verification": {
+    "ok": true,
+    "manifest_path": "/home/user/silverwing-ml/experiments/swr02/training-corpus/manifest.json",
+    "missing_shards": [],
+    "split_errors": [],
+    "recorded_dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+    "computed_dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+    "records_checked": 304
+  },
+  "contamination_ok": true,
+  "full_dataset_hash": "39bddd05557f1ee1ae37751687e0126eb5a6bc18223486bf29783e2340cf9e7d",
+  "subset_dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6"
+}

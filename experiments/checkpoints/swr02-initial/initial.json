@@ -1,0 +1,22 @@
+{
+  "role": "newly_initialized_not_recovered_historical_weights",
+  "checkpoint": "experiments/checkpoints/swr02-initial/initial.pt",
+  "checkpoint_sha256": "f452bfca1acfebb757b8821615ebdb1ea7bc80bd2b19240dc458d6f62376a9e8",
+  "seed": 42,
+  "num_parameters": 2392704,
+  "model_config_digest": "4de7c3fabc1c64e977b7012d9729c641f6e7609a6f65ec35dc94a91540252e43",
+  "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+  "dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+  "dataset_verification": {
+    "ok": true,
+    "manifest_path": "experiments/swr02/training-corpus/manifest.json",
+    "missing_shards": [],
+    "split_errors": [],
+    "recorded_dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+    "computed_dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+    "records_checked": 304
+  },
+  "require_init_provenance": true,
+  "config_digest": "3c06ff6ba64ce2ae09dc8c2407965baee5eb7643de8619fa4ca5a38bcbad1c88",
+  "git_commit": "e651d5af0c5dfabb2c196e2b65cd5e7d7ce2275a"
+}

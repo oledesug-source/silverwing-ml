@@ -1,0 +1,2460 @@
+{
+  "schema_version": "swr02-benchmark-v1",
+  "started_at": "2026-12-30T17:30:38.863977+00:00",
+  "completed_at": "2026-12-30T17:30:40.154795+00:00",
+  "elapsed_seconds": 1.2907904290004808,
+  "configuration": {
+    "benchmark_path": "benchmarks/swr02/capabilities.jsonl",
+    "benchmark_sha256": "f82126f3a7793e6dbaeb177f973ca540121b3c5044cbd754c1df8d97a6236e5b",
+    "benchmark_name": "capabilities",
+    "mode": "tool_augmented",
+    "limit": null,
+    "max_new_tokens": 16,
+    "include_native_diagnostic": true,
+    "checkpoint": {
+      "role": "new_swr02",
+      "checkpoint_path": "experiments/checkpoints/swr02-native/final.pt",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+      "expected_checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+      "model_config_path": "configs/swr02_model.yaml",
+      "model_config_digest": "4de7c3fabc1c64e977b7012d9729c641f6e7609a6f65ec35dc94a91540252e43",
+      "tokenizer_dir": "experiments/tokenizer",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+      "run_id": "20261230T172947Z",
+      "step": 240,
+      "num_parameters": 2392704,
+      "weight_provenance": "newly_initialized_not_recovered_historical_weights",
+      "historical_weights_recovered": false
+    },
+    "tool_versions": {
+      "math": "exact-whitelist-sympy-1.13.1",
+      "scientific": "numpy-2.4.6;scipy-1.17.1",
+      "quantum": "2.6.3",
+      "statistics": "numpy-2.4.6;scipy-1.17.1",
+      "code": "python-namespace-v1",
+      "database": "3.40.1",
+      "file": "path-confinement-v1",
+      "internet": "allowlist-http-v1",
+      "hardware": "hardware-inventory-v1"
+    },
+    "environment": {
+      "python": "3.11.2",
+      "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+      "torch": "2.5.1+cu124",
+      "cuda_available": false,
+      "git_commit": "e651d5af0c5dfabb2c196e2b65cd5e7d7ce2275a"
+    },
+    "contamination": {
+      "ok": true,
+      "report_sha256": "4f96cd2b6c032d789a651555e927ed30bb0a095dfd4b600c2a81a9fcdbc7f9da",
+      "flagged_count": {
+        "original": 0,
+        "corrected": 0
+      }
+    }
+  },
+  "configuration_digest": "d83b766e62f55c8789ad7b55b7bf287ffa9a5d1b344e6c99cb2af56f3d9e99d1",
+  "metrics": {
+    "n": 16,
+    "parsed": 16,
+    "correct": 16,
+    "accuracy": 1.0,
+    "parse_rate": 1.0,
+    "unparsed": 0,
+    "native_diagnostic_n": 16,
+    "native_diagnostic_correct": 0,
+    "native_diagnostic_accuracy": 0.0,
+    "mean_item_seconds": 0.07915657712493385,
+    "failed_items": 0
+  },
+  "category_metrics": {
+    "code_execution": {
+      "n": 1,
+      "parsed": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 1,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.07358684700011509,
+      "failed_items": 0
+    },
+    "database": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.03714707549943341,
+      "failed_items": 0
+    },
+    "file": {
+      "n": 3,
+      "parsed": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 3,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.03606840133337149,
+      "failed_items": 0
+    },
+    "hardware": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.04390129749981497,
+      "failed_items": 0
+    },
+    "internet": {
+      "n": 1,
+      "parsed": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 1,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.633394634999604,
+      "failed_items": 0
+    },
+    "mathematical": {
+      "n": 1,
+      "parsed": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 1,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.049455700000180514,
+      "failed_items": 0
+    },
+    "quantum": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.03943137150008624,
+      "failed_items": 0
+    },
+    "scientific": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.04233000299973355,
+      "failed_items": 0
+    },
+    "statistical": {
+      "n": 2,
+      "parsed": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "parse_rate": 1.0,
+      "unparsed": 0,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.03812167650039555,
+      "failed_items": 0
+    }
+  },
+  "items": [
+    {
+      "item_id": "cap-math-01",
+      "prompt": "Compute 40 + 2 with the exact math tool.",
+      "reference": "42",
+      "category": "mathematical",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Compute 40 + 2 with the exact math tool.",
+        "prompt_token_ids": [
+          5985,
+          2507,
+          978,
+          980,
+          284,
+          409,
+          376,
+          279,
+          113,
+          101,
+          478,
+          624,
+          294,
+          50
+        ],
+        "elapsed_seconds": 0.04764264300047216,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "42"
+        }
+      },
+      "tool_execution": {
+        "tool": "math",
+        "operation": "solve",
+        "ok": true,
+        "output": {
+          "answer": "42",
+          "solution": "Exact computation by exact arithmetic. 40 + 2 = 42.",
+          "method": "exact arithmetic"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"42\", \"method\": \"exact arithmetic\", \"solution\": \"Exact computation by exact arithmetic. 40 + 2 = 42.\"}, \"tool\": \"math\"}",
+        "elapsed_seconds": 0.0014108340001257602,
+        "engine_version": "exact-whitelist-sympy-1.13.1",
+        "error": null,
+        "request": {
+          "tool": "math",
+          "operation": "solve",
+          "arguments": {
+            "question": "Compute 40 + 2."
+          }
+        }
+      },
+      "response": "42",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "42",
+        "reference_value": "42"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.049455700000180514,
+        "native_seconds": 0.04764264300047216,
+        "tool_seconds": 0.0014108340001257602
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "math",
+        "operation": "solve",
+        "arguments": {
+          "question": "Compute 40 + 2."
+        }
+      },
+      "response_path": "answer",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-science-01",
+      "prompt": "Solve a two-variable linear system.",
+      "reference": "1",
+      "category": "scientific",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Solve a two-variable linear system.",
+        "prompt_token_ids": [
+          307,
+          295,
+          379,
+          1062,
+          115,
+          49,
+          982,
+          1899,
+          655,
+          1038,
+          119,
+          125,
+          374,
+          678,
+          50
+        ],
+        "elapsed_seconds": 0.04120281299947237,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "1"
+        }
+      },
+      "tool_execution": {
+        "tool": "scientific",
+        "operation": "linear_solve",
+        "ok": true,
+        "output": {
+          "solution": [
+            1.0,
+            3.0
+          ],
+          "residual_max_abs": 0.0,
+          "matrix": [
+            [
+              2.0,
+              1.0
+            ],
+            [
+              1.0,
+              3.0
+            ]
+          ]
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"linear_solve\", \"output\": {\"matrix\": [[2.0, 1.0], [1.0, 3.0]], \"residual_max_abs\": 0.0, \"solution\": [1.0, 3.0]}, \"tool\": \"scientific\"}",
+        "elapsed_seconds": 0.00025653900047473144,
+        "engine_version": "numpy-2.4.6;scipy-1.17.1",
+        "error": null,
+        "request": {
+          "tool": "scientific",
+          "operation": "linear_solve",
+          "arguments": {
+            "matrix": [
+              [
+                2,
+                1
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "rhs": [
+              5,
+              10
+            ]
+          }
+        }
+      },
+      "response": 1.0,
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "1.0",
+        "reference_value": "1"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.04167026899995108,
+        "native_seconds": 0.04120281299947237,
+        "tool_seconds": 0.00025653900047473144
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "scientific",
+        "operation": "linear_solve",
+        "arguments": {
+          "matrix": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "rhs": [
+            5,
+            10
+          ]
+        }
+      },
+      "response_path": "solution.0",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-science-02",
+      "prompt": "Integrate x squared from zero to three.",
+      "reference": "9",
+      "category": "scientific",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Integrate x squared from zero to three.",
+        "prompt_token_ids": [
+          964,
+          298,
+          124,
+          921,
+          117,
+          121,
+          321,
+          335,
+          106,
+          498,
+          126,
+          267,
+          334,
+          390,
+          271,
+          502,
+          105,
+          50
+        ],
+        "elapsed_seconds": 0.03767377500025759,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "9"
+        }
+      },
+      "tool_execution": {
+        "tool": "scientific",
+        "operation": "integrate",
+        "ok": true,
+        "output": {
+          "value": 9.000000000000002,
+          "estimated_error": 9.992007221626411e-14,
+          "lower": 0.0,
+          "upper": 3.0,
+          "expression": "x^2"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"integrate\", \"output\": {\"estimated_error\": 9.992007221626411e-14, \"expression\": \"x^2\", \"lower\": 0.0, \"upper\": 3.0, \"value\": 9.000000000000002}, \"tool\": \"scientific\"}",
+        "elapsed_seconds": 0.005094529999951192,
+        "engine_version": "numpy-2.4.6;scipy-1.17.1",
+        "error": null,
+        "request": {
+          "tool": "scientific",
+          "operation": "integrate",
+          "arguments": {
+            "expression": "x^2",
+            "lower": 0,
+            "upper": 3
+          }
+        }
+      },
+      "response": 9.000000000000002,
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "9.000000000000002",
+        "reference_value": "9"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.042989736999516026,
+        "native_seconds": 0.03767377500025759,
+        "tool_seconds": 0.005094529999951192
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "scientific",
+        "operation": "integrate",
+        "arguments": {
+          "expression": "x^2",
+          "lower": 0,
+          "upper": 3
+        }
+      },
+      "response_path": "value",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-quantum-01",
+      "prompt": "Evaluate the first Bell-state probability.",
+      "reference": "0.5",
+      "category": "quantum",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Evaluate the first Bell-state probability.",
+        "prompt_token_ids": [
+          386,
+          284,
+          743,
+          118,
+          865,
+          70,
+          105,
+          112,
+          112,
+          49,
+          374,
+          2224,
+          573,
+          125,
+          50
+        ],
+        "elapsed_seconds": 0.04068717900008778,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "0.5"
+        }
+      },
+      "tool_execution": {
+        "tool": "quantum",
+        "operation": "bell_state",
+        "ok": true,
+        "output": {
+          "backend": "qiskit.statevector.Statevector",
+          "statevector": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ],
+          "probabilities": [
+            0.4999999999999999,
+            0.0,
+            0.0,
+            0.4999999999999999
+          ],
+          "norm": 0.9999999999999998,
+          "expected_nonzero_indices": [
+            0,
+            3
+          ]
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"bell_state\", \"output\": {\"backend\": \"qiskit.statevector.Statevector\", \"expected_nonzero_indices\": [0, 3], \"norm\": 0.9999999999999998, \"probabilities\": [0.4999999999999999, 0.0, 0.0, 0.4999999999999999], \"statevector\": [[0.7071067811865475, 0.0], [0.0, 0.0], [0.0, 0.0], [0.7071067811865475, 0.0]]}, \"tool\": \"quantum\"}",
+        "elapsed_seconds": 0.0010622689997035195,
+        "engine_version": "2.6.3",
+        "error": null,
+        "request": {
+          "tool": "quantum",
+          "operation": "bell_state",
+          "arguments": {}
+        }
+      },
+      "response": 0.4999999999999999,
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "0.4999999999999999",
+        "reference_value": "0.5"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.04200904600020294,
+        "native_seconds": 0.04068717900008778,
+        "tool_seconds": 0.0010622689997035195
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "quantum",
+        "operation": "bell_state",
+        "arguments": {}
+      },
+      "response_path": "probabilities.0",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-quantum-02",
+      "prompt": "Evaluate the last Bell-state probability.",
+      "reference": "0.5",
+      "category": "quantum",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Evaluate the last Bell-state probability.",
+        "prompt_token_ids": [
+          386,
+          284,
+          717,
+          865,
+          70,
+          105,
+          112,
+          112,
+          49,
+          374,
+          2224,
+          573,
+          125,
+          50
+        ],
+        "elapsed_seconds": 0.03580029999920953,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "0.5"
+        }
+      },
+      "tool_execution": {
+        "tool": "quantum",
+        "operation": "bell_state",
+        "ok": true,
+        "output": {
+          "backend": "qiskit.statevector.Statevector",
+          "statevector": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ],
+          "probabilities": [
+            0.4999999999999999,
+            0.0,
+            0.0,
+            0.4999999999999999
+          ],
+          "norm": 0.9999999999999998,
+          "expected_nonzero_indices": [
+            0,
+            3
+          ]
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"bell_state\", \"output\": {\"backend\": \"qiskit.statevector.Statevector\", \"expected_nonzero_indices\": [0, 3], \"norm\": 0.9999999999999998, \"probabilities\": [0.4999999999999999, 0.0, 0.0, 0.4999999999999999], \"statevector\": [[0.7071067811865475, 0.0], [0.0, 0.0], [0.0, 0.0], [0.7071067811865475, 0.0]]}, \"tool\": \"quantum\"}",
+        "elapsed_seconds": 0.000854442999298044,
+        "engine_version": "2.6.3",
+        "error": null,
+        "request": {
+          "tool": "quantum",
+          "operation": "bell_state",
+          "arguments": {}
+        }
+      },
+      "response": 0.4999999999999999,
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "0.4999999999999999",
+        "reference_value": "0.5"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.03685369699996954,
+        "native_seconds": 0.03580029999920953,
+        "tool_seconds": 0.000854442999298044
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "quantum",
+        "operation": "bell_state",
+        "arguments": {}
+      },
+      "response_path": "probabilities.3",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-statistics-01",
+      "prompt": "Compute the sample mean.",
+      "reference": "2.5",
+      "category": "statistical",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Compute the sample mean.",
+        "prompt_token_ids": [
+          508,
+          284,
+          119,
+          415,
+          116,
+          369,
+          383,
+          270,
+          50
+        ],
+        "elapsed_seconds": 0.03785392600002524,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "2.5"
+        }
+      },
+      "tool_execution": {
+        "tool": "statistics",
+        "operation": "describe",
+        "ok": true,
+        "output": {
+          "count": 4,
+          "mean": 2.5,
+          "median": 2.5,
+          "variance_population": 1.25,
+          "variance_sample": 1.6666666666666667,
+          "std_sample": 1.2909944487358056,
+          "min": 1.0,
+          "max": 4.0
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"describe\", \"output\": {\"count\": 4, \"max\": 4.0, \"mean\": 2.5, \"median\": 2.5, \"min\": 1.0, \"std_sample\": 1.2909944487358056, \"variance_population\": 1.25, \"variance_sample\": 1.6666666666666667}, \"tool\": \"statistics\"}",
+        "elapsed_seconds": 0.00035870299961970886,
+        "engine_version": "numpy-2.4.6;scipy-1.17.1",
+        "error": null,
+        "request": {
+          "tool": "statistics",
+          "operation": "describe",
+          "arguments": {
+            "values": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        }
+      },
+      "response": 2.5,
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "2.5",
+        "reference_value": "2.5"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.03836702900025557,
+        "native_seconds": 0.03785392600002524,
+        "tool_seconds": 0.00035870299961970886
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "statistics",
+        "operation": "describe",
+        "arguments": {
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "response_path": "mean",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-statistics-02",
+      "prompt": "Compute perfect linear correlation.",
+      "reference": "1",
+      "category": "statistical",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Compute perfect linear correlation.",
+        "prompt_token_ids": [
+          508,
+          623,
+          106,
+          105,
+          803,
+          655,
+          1038,
+          103,
+          287,
+          502,
+          112,
+          619,
+          50
+        ],
+        "elapsed_seconds": 0.03659818200048903,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "1"
+        }
+      },
+      "tool_execution": {
+        "tool": "statistics",
+        "operation": "correlation",
+        "ok": true,
+        "output": {
+          "pearson_r": 0.9999999999999998,
+          "p_value": 1.3415758552508146e-08,
+          "n": 3
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"correlation\", \"output\": {\"n\": 3, \"p_value\": 1.3415758552508146e-08, \"pearson_r\": 0.9999999999999998}, \"tool\": \"statistics\"}",
+        "elapsed_seconds": 0.001028112999847508,
+        "engine_version": "numpy-2.4.6;scipy-1.17.1",
+        "error": null,
+        "request": {
+          "tool": "statistics",
+          "operation": "correlation",
+          "arguments": {
+            "x": [
+              1,
+              2,
+              3
+            ],
+            "y": [
+              2,
+              4,
+              6
+            ]
+          }
+        }
+      },
+      "response": 0.9999999999999998,
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "0.9999999999999998",
+        "reference_value": "1"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.03787632400053553,
+        "native_seconds": 0.03659818200048903,
+        "tool_seconds": 0.001028112999847508
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "statistics",
+        "operation": "correlation",
+        "arguments": {
+          "x": [
+            1,
+            2,
+            3
+          ],
+          "y": [
+            2,
+            4,
+            6
+          ]
+        }
+      },
+      "response_path": "pearson_r",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-code-01",
+      "prompt": "Execute an isolated Python arithmetic program.",
+      "reference": "42",
+      "category": "code_execution",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Execute an isolated Python arithmetic program.",
+        "prompt_token_ids": [
+          331,
+          105,
+          103,
+          121,
+          298,
+          539,
+          109,
+          1909,
+          1108,
+          335,
+          2066,
+          271,
+          275,
+          36,
+          321,
+          109,
+          622,
+          36,
+          471,
+          986,
+          113,
+          50
+        ],
+        "elapsed_seconds": 0.040125339000042004,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "42"
+        }
+      },
+      "tool_execution": {
+        "tool": "code",
+        "operation": "execute",
+        "ok": true,
+        "output": {
+          "ok": true,
+          "exit_code": 0,
+          "stdout": "42\n",
+          "stderr": "",
+          "namespace": "user+net+mount+pid",
+          "resource_limits": {
+            "timeout_seconds": 2,
+            "memory_mb": 256
+          },
+          "filesystem_isolation": false
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"execute\", \"output\": {\"exit_code\": 0, \"filesystem_isolation\": false, \"namespace\": \"user+net+mount+pid\", \"ok\": true, \"resource_limits\": {\"memory_mb\": 256, \"timeout_seconds\": 2}, \"stderr\": \"\", \"stdout\": \"42\\n\"}, \"tool\": \"code\"}",
+        "elapsed_seconds": 0.03308170699983748,
+        "engine_version": "python-namespace-v1",
+        "error": null,
+        "request": {
+          "tool": "code",
+          "operation": "execute",
+          "arguments": {
+            "code": "print(6 * 7)",
+            "timeout_seconds": 2,
+            "memory_mb": 256
+          }
+        }
+      },
+      "response": "42\n",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "42",
+        "reference_value": "42"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.07358684700011509,
+        "native_seconds": 0.040125339000042004,
+        "tool_seconds": 0.03308170699983748
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "code",
+        "operation": "execute",
+        "arguments": {
+          "code": "print(6 * 7)",
+          "timeout_seconds": 2,
+          "memory_mb": 256
+        }
+      },
+      "response_path": "stdout",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-database-01",
+      "prompt": "Insert two rows into the temporary SQLite database.",
+      "reference": "2",
+      "category": "database",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Insert two rows into the temporary SQLite database.",
+        "prompt_token_ids": [
+          719,
+          119,
+          267,
+          279,
+          1062,
+          334,
+          890,
+          265,
+          266,
+          390,
+          284,
+          120,
+          678,
+          116,
+          287,
+          321,
+          281,
+          87,
+          85,
+          80,
+          109,
+          298,
+          104,
+          1108,
+          101,
+          1695,
+          50
+        ],
+        "elapsed_seconds": 0.03652220500043768,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "2"
+        }
+      },
+      "tool_execution": {
+        "tool": "database",
+        "operation": "insert",
+        "ok": true,
+        "output": {
+          "inserted": 2,
+          "total_rows": 2,
+          "database": "/tmp/silverwing-sqlite-dho5e035/swr02.db",
+          "temporary": true
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"insert\", \"output\": {\"database\": \"/tmp/silverwing-sqlite-dho5e035/swr02.db\", \"inserted\": 2, \"temporary\": true, \"total_rows\": 2}, \"tool\": \"database\"}",
+        "elapsed_seconds": 0.0021306050002749544,
+        "engine_version": "3.40.1",
+        "error": null,
+        "request": {
+          "tool": "database",
+          "operation": "insert",
+          "arguments": {
+            "rows": [
+              {
+                "name": "a",
+                "value": 2
+              },
+              {
+                "name": "b",
+                "value": 4
+              }
+            ]
+          }
+        }
+      },
+      "response": 2,
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "2",
+        "reference_value": "2"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.03885734799951024,
+        "native_seconds": 0.03652220500043768,
+        "tool_seconds": 0.0021306050002749544
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "database",
+        "operation": "insert",
+        "arguments": {
+          "rows": [
+            {
+              "name": "a",
+              "value": 2
+            },
+            {
+              "name": "b",
+              "value": 4
+            }
+          ]
+        }
+      },
+      "response_path": "inserted",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-database-02",
+      "prompt": "Query the temporary SQLite rows in insertion order.",
+      "reference": "[[\"a\", 2.0], [\"b\", 4.0]]",
+      "category": "database",
+      "task_type": "json",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Query the temporary SQLite rows in insertion order.",
+        "prompt_token_ids": [
+          85,
+          121,
+          267,
+          281,
+          284,
+          120,
+          678,
+          116,
+          287,
+          321,
+          281,
+          87,
+          85,
+          80,
+          109,
+          298,
+          890,
+          593,
+          266,
+          119,
+          267,
+          377,
+          287,
+          1169,
+          50
+        ],
+        "elapsed_seconds": 0.034916290000182926,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "Expecting value: line 1 column 1 (char 0)"
+        }
+      },
+      "tool_execution": {
+        "tool": "database",
+        "operation": "query",
+        "ok": true,
+        "output": {
+          "columns": [
+            "name",
+            "value"
+          ],
+          "rows": [
+            [
+              "a",
+              2.0
+            ],
+            [
+              "b",
+              4.0
+            ]
+          ],
+          "row_count": 2,
+          "database": "/tmp/silverwing-sqlite-dho5e035/swr02.db",
+          "temporary": true
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"query\", \"output\": {\"columns\": [\"name\", \"value\"], \"database\": \"/tmp/silverwing-sqlite-dho5e035/swr02.db\", \"row_count\": 2, \"rows\": [[\"a\", 2.0], [\"b\", 4.0]], \"temporary\": true}, \"tool\": \"database\"}",
+        "elapsed_seconds": 0.0003383430002941168,
+        "engine_version": "3.40.1",
+        "error": null,
+        "request": {
+          "tool": "database",
+          "operation": "query",
+          "arguments": {
+            "sql": "SELECT name, value FROM items ORDER BY id"
+          }
+        }
+      },
+      "response": [
+        [
+          "a",
+          2.0
+        ],
+        [
+          "b",
+          4.0
+        ]
+      ],
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": [
+          [
+            "a",
+            2.0
+          ],
+          [
+            "b",
+            4.0
+          ]
+        ],
+        "reference_value": [
+          [
+            "a",
+            2.0
+          ],
+          [
+            "b",
+            4.0
+          ]
+        ]
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.03543680299935659,
+        "native_seconds": 0.034916290000182926,
+        "tool_seconds": 0.0003383430002941168
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "database",
+        "operation": "query",
+        "arguments": {
+          "sql": "SELECT name, value FROM items ORDER BY id"
+        }
+      },
+      "response_path": "rows",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-file-01",
+      "prompt": "Write a confined text file.",
+      "reference": "5",
+      "category": "file",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Write a confined text file.",
+        "prompt_token_ids": [
+          91,
+          361,
+          298,
+          379,
+          103,
+          275,
+          106,
+          266,
+          335,
+          120,
+          409,
+          279,
+          743,
+          927,
+          50
+        ],
+        "elapsed_seconds": 0.0361129949997121,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "5"
+        }
+      },
+      "tool_execution": {
+        "tool": "file",
+        "operation": "write",
+        "ok": true,
+        "output": {
+          "path": "note.txt",
+          "bytes": 5,
+          "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"write\", \"output\": {\"bytes\": 5, \"path\": \"note.txt\", \"sha256\": \"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\"}, \"tool\": \"file\"}",
+        "elapsed_seconds": 0.00034725899968179874,
+        "engine_version": "path-confinement-v1",
+        "error": null,
+        "request": {
+          "tool": "file",
+          "operation": "write",
+          "arguments": {
+            "path": "note.txt",
+            "content": "hello"
+          }
+        }
+      },
+      "response": 5,
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "5",
+        "reference_value": "5"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.03665741300028458,
+        "native_seconds": 0.0361129949997121,
+        "tool_seconds": 0.00034725899968179874
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "file",
+        "operation": "write",
+        "arguments": {
+          "path": "note.txt",
+          "content": "hello"
+        }
+      },
+      "response_path": "bytes",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-file-02",
+      "prompt": "Read the confined text file.",
+      "reference": "hello",
+      "category": "file",
+      "task_type": "exact_match",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Read the confined text file.",
+        "prompt_token_ids": [
+          86,
+          313,
+          268,
+          284,
+          103,
+          275,
+          106,
+          266,
+          335,
+          120,
+          409,
+          279,
+          743,
+          927,
+          50
+        ],
+        "elapsed_seconds": 0.03609041799973056,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        }
+      },
+      "tool_execution": {
+        "tool": "file",
+        "operation": "read",
+        "ok": true,
+        "output": {
+          "path": "note.txt",
+          "content": "hello",
+          "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"read\", \"output\": {\"content\": \"hello\", \"path\": \"note.txt\", \"sha256\": \"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\"}, \"tool\": \"file\"}",
+        "elapsed_seconds": 0.00023955799952091184,
+        "engine_version": "path-confinement-v1",
+        "error": null,
+        "request": {
+          "tool": "file",
+          "operation": "read",
+          "arguments": {
+            "path": "note.txt"
+          }
+        }
+      },
+      "response": "hello",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "hello",
+        "reference_value": "hello"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.0365947430000233,
+        "native_seconds": 0.03609041799973056,
+        "tool_seconds": 0.00023955799952091184
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "file",
+        "operation": "read",
+        "arguments": {
+          "path": "note.txt"
+        }
+      },
+      "response_path": "content",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-file-03",
+      "prompt": "Hash the confined text file.",
+      "reference": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+      "category": "file",
+      "task_type": "exact_match",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Hash the confined text file.",
+        "prompt_token_ids": [
+          76,
+          101,
+          119,
+          108,
+          799,
+          103,
+          275,
+          106,
+          266,
+          335,
+          120,
+          409,
+          279,
+          743,
+          927,
+          50
+        ],
+        "elapsed_seconds": 0.03457204299957084,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        }
+      },
+      "tool_execution": {
+        "tool": "file",
+        "operation": "hash",
+        "ok": true,
+        "output": {
+          "path": "note.txt",
+          "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+          "bytes": 5
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"hash\", \"output\": {\"bytes\": 5, \"path\": \"note.txt\", \"sha256\": \"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\"}, \"tool\": \"file\"}",
+        "elapsed_seconds": 0.00024289199973281939,
+        "engine_version": "path-confinement-v1",
+        "error": null,
+        "request": {
+          "tool": "file",
+          "operation": "hash",
+          "arguments": {
+            "path": "note.txt"
+          }
+        }
+      },
+      "response": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+        "reference_value": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.034953047999806586,
+        "native_seconds": 0.03457204299957084,
+        "tool_seconds": 0.00024289199973281939
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "file",
+        "operation": "hash",
+        "arguments": {
+          "path": "note.txt"
+        }
+      },
+      "response_path": "sha256",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-internet-01",
+      "prompt": "Fetch the public Silverwing repository metadata.",
+      "reference": "200",
+      "category": "internet",
+      "task_type": "numeric",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Fetch the public Silverwing repository metadata.",
+        "prompt_token_ids": [
+          74,
+          563,
+          837,
+          799,
+          372,
+          102,
+          426,
+          103,
+          36,
+          87,
+          109,
+          112,
+          1535,
+          123,
+          496,
+          36,
+          502,
+          537,
+          119,
+          330,
+          287,
+          281,
+          383,
+          120,
+          608,
+          1108,
+          101,
+          50
+        ],
+        "elapsed_seconds": 0.05580025099970953,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "200"
+        }
+      },
+      "tool_execution": {
+        "tool": "internet",
+        "operation": "fetch",
+        "ok": true,
+        "output": {
+          "status": 200,
+          "url": "https://api.github.com/repos/oledesug-source/silverwing-ml",
+          "content_type": "application/json; charset=utf-8",
+          "bytes": 6008,
+          "sha256": "6e86f6796a6a7b0ba0e1b3313599713b5958375786bae5c7fd7ba0e92a06d982",
+          "body": "{\"id\":1338427630,\"node_id\":\"R_kgDOT8bI7g\",\"name\":\"silverwing-ml\",\"full_name\":\"oledesug-source/silverwing-ml\",\"private\":false,\"owner\":{\"login\":\"oledesug-source\",\"id\":274036529,\"node_id\":\"U_kgDOEFV3MQ\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/274036529?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/oledesug-source\",\"html_url\":\"https://github.com/oledesug-source\",\"followers_url\":\"https://api.github.com/users/oledesug-source/followers\",\"following_url\":\"https://api.github.com/users/oledesug-source/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/oledesug-source/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/oledesug-source/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/oledesug-source/subscriptions\",\"organizations_url\":\"https://api.github.com/users/oledesug-source/orgs\",\"repos_url\":\"https://api.github.com/users/oledesug-source/repos\",\"events_url\":\"https://api.github.com/users/oledesug-source/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/oledesug-source/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"html_url\":\"https://github.com/oledesug-source/silverwing-ml\",\"description\":null,\"fork\":false,\"url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml\",\"forks_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/forks\",\"keys_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/keys{/key_id}\",\"collaborators_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/collaborators{/collaborator}\",\"teams_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/teams\",\"hooks_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/hooks\",\"issue_events_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/issues/events{/number}\",\"events_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/events\",\"assignees_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/assignees{/user}\",\"branches_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/branches{/branch}\",\"tags_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/tags\",\"blobs_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/git/blobs{/sha}\",\"git_tags_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/git/tags{/sha}\",\"git_refs_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/git/refs{/sha}\",\"trees_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/git/trees{/sha}\",\"statuses_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/statuses/{sha}\",\"languages_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/languages\",\"stargazers_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/stargazers\",\"contributors_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/contributors\",\"subscribers_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/subscribers\",\"subscription_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/subscription\",\"commits_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/commits{/sha}\",\"git_commits_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/git/commits{/sha}\",\"comments_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/comments{/number}\",\"issue_comment_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/issues/comments{/number}\",\"contents_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/contents/{+path}\",\"compare_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/compare/{base}...{head}\",\"merges_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/merges\",\"archive_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/{archive_format}{/ref}\",\"downloads_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/downloads\",\"issues_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/issues{/number}\",\"pulls_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/pulls{/number}\",\"milestones_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/milestones{/number}\",\"notifications_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/notifications{?since,all,participating}\",\"labels_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/labels{/name}\",\"releases_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/releases{/id}\",\"deployments_url\":\"https://api.github.com/repos/oledesug-source/silverwing-ml/deployments\",\"created_at\":\"2026-08-18T13:18:23Z\",\"updated_at\":\"2026-08-18T14:23:26Z\",\"pushed_at\":\"2026-08-25T16:26:58Z\",\"git_url\":\"git://github.com/oledesug-source/silverwing-ml.git\",\"ssh_url\":\"git@github.com:oledesug-source/silverwing-ml.git\",\"clone_url\":\"https://github.com/oledesug-source/silverwing-ml.git\",\"svn_url\":\"https://github.com/oledesug-source/silverwing-ml\",\"homepage\":null,\"size\":16132,\"stargazers_count\":0,\"watchers_count\":0,\"language\":\"Python\",\"has_issues\":true,\"has_projects\":true,\"has_downloads\":false,\"has_wiki\":false,\"has_pages\":false,\"has_discussions\":false,\"forks_count\":0,\"mirror_url\":null,\"archived\":false,\"disabled\":false,\"open_issues_count\":0,\"license\":null,\"allow_forking\":true,\"is_template\":false,\"web_commit_signoff_required\":false,\"has_pull_requests\":true,\"pull_request_creation_policy\":\"all\",\"topics\":[],\"visibility\":\"public\",\"forks\":0,\"open_issues\":0,\"watchers\":0,\"default_branch\":\"fresh-main\",\"permissions\":{\"admin\":true,\"maintain\":true,\"push\":true,\"triage\":true,\"pull\":true},\"allow_squash_merge\":true,\"allow_merge_commit\":true,\"allow_rebase_merge\":true,\"allow_auto_merge\":false,\"delete_branch_on_merge\":false,\"allow_update_branch\":false,\"use_squash_pr_title_as_default\":false,\"squash_merge_commit_message\":\"COMMIT_MESSAGES\",\"squash_merge_commit_title\":\"COMMIT_OR_PR_TITLE\",\"merge_commit_message\":\"PR_TITLE\",\"merge_commit_title\":\"MERGE_MESSAGE\",\"network_count\":0,\"subscribers_count\":0}"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"fetch\", \"output\": {\"body\": \"{\\\"id\\\":1338427630,\\\"node_id\\\":\\\"R_kgDOT8bI7g\\\",\\\"name\\\":\\\"silverwing-ml\\\",\\\"full_name\\\":\\\"oledesug-source/silverwing-ml\\\",\\\"private\\\":false,\\\"owner\\\":{\\\"login\\\":\\\"oledesug-source\\\",\\\"id\\\":274036529,\\\"node_id\\\":\\\"U_kgDOEFV3MQ\\\",\\\"avatar_url\\\":\\\"https://avatars.githubusercontent.com/u/274036529?v=4\\\",\\\"gravatar_id\\\":\\\"\\\",\\\"url\\\":\\\"https://api.github.com/users/oledesug-source\\\",\\\"html_url\\\":\\\"https://github.com/oledesug-source\\\",\\\"followers_url\\\":\\\"https://api.github.com/users/oledesug-source/followers\\\",\\\"following_url\\\":\\\"https://api.github.com/users/oledesug-source/following{/other_user}\\\",\\\"gists_url\\\":\\\"https://api.github.com/users/oledesug-source/gists{/gist_id}\\\",\\\"starred_url\\\":\\\"https://api.github.com/users/oledesug-source/starred{/owner}{/repo}\\\",\\\"subscriptions_url\\\":\\\"https://api.github.com/users/oledesug-source/subscriptions\\\",\\\"organizations_url\\\":\\\"https://api.github.com/users/oledesug-source/orgs\\\",\\\"repos_url\\\":\\\"https://api.github.com/users/oledesug-source/repos\\\",\\\"events_url\\\":\\\"https://api.github.com/users/oledesug-source/events{/privacy}\\\",\\\"received_events_url\\\":\\\"https://api.github.com/users/oledesug-source/received_events\\\",\\\"type\\\":\\\"User\\\",\\\"user_view_type\\\":\\\"public\\\",\\\"site_admin\\\":false},\\\"html_url\\\":\\\"https://github.com/oledesug-source/silverwing-ml\\\",\\\"description\\\":null,\\\"fork\\\":false,\\\"url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml\\\",\\\"forks_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/forks\\\",\\\"keys_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/keys{/key_id}\\\",\\\"collaborators_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/collaborators{/collaborator}\\\",\\\"teams_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/teams\\\",\\\"hooks_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/hooks\\\",\\\"issue_events_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/issues/events{/number}\\\",\\\"events_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/events\\\",\\\"assignees_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/assignees{/user}\\\",\\\"branches_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/branches{/branch}\\\",\\\"tags_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/tags\\\",\\\"blobs_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/git/blobs{/sha}\\\",\\\"git_tags_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/git/tags{/sha}\\\",\\\"git_refs_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/git/refs{/sha}\\\",\\\"trees_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/git/trees{/sha}\\\",\\\"statuses_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/statuses/{sha}\\\",\\\"languages_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/languages\\\",\\\"stargazers_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/stargazers\\\",\\\"contributors_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/contributors\\\",\\\"subscribers_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/subscribers\\\",\\\"subscription_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/subscription\\\",\\\"commits_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/commits{/sha}\\\",\\\"git_commits_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/git/commits{/sha}\\\",\\\"comments_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/comments{/number}\\\",\\\"issue_comment_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/issues/comments{/number}\\\",\\\"contents_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/contents/{+path}\\\",\\\"compare_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/compare/{base}...{head}\\\",\\\"merges_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/merges\\\",\\\"archive_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/{archive_format}{/ref}\\\",\\\"downloads_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/downloads\\\",\\\"issues_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/issues{/number}\\\",\\\"pulls_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/pulls{/number}\\\",\\\"milestones_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/milestones{/number}\\\",\\\"notifications_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/notifications{?since,all,participating}\\\",\\\"labels_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/labels{/name}\\\",\\\"releases_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/releases{/id}\\\",\\\"deployments_url\\\":\\\"https://api.github.com/repos/oledesug-source/silverwing-ml/deployments\\\",\\\"created_at\\\":\\\"2026-08-18T13:18:23Z\\\",\\\"updated_at\\\":\\\"2026-08-18T14:23:26Z\\\",\\\"pushed_at\\\":\\\"2026-08-25T16:26:58Z\\\",\\\"git_url\\\":\\\"git://github.com/oledesug-source/silverwing-ml.git\\\",\\\"ssh_url\\\":\\\"git@github.com:oledesug-source/silverwing-ml.git\\\",\\\"clone_url\\\":\\\"https://github.com/oledesug-source/silverwing-ml.git\\\",\\\"svn_url\\\":\\\"https://github.com/oledesug-source/silverwing-ml\\\",\\\"homepage\\\":null,\\\"size\\\":16132,\\\"stargazers_count\\\":0,\\\"watchers_count\\\":0,\\\"language\\\":\\\"Python\\\",\\\"has_issues\\\":true,\\\"has_projects\\\":true,\\\"has_downloads\\\":false,\\\"has_wiki\\\":false,\\\"has_pages\\\":false,\\\"has_discussions\\\":false,\\\"forks_count\\\":0,\\\"mirror_url\\\":null,\\\"archived\\\":false,\\\"disabled\\\":false,\\\"open_issues_count\\\":0,\\\"license\\\":null,\\\"allow_forking\\\":true,\\\"is_template\\\":false,\\\"web_commit_signoff_required\\\":false,\\\"has_pull_requests\\\":true,\\\"pull_request_creation_policy\\\":\\\"all\\\",\\\"topics\\\":[],\\\"visibility\\\":\\\"public\\\",\\\"forks\\\":0,\\\"open_issues\\\":0,\\\"watchers\\\":0,\\\"default_branch\\\":\\\"fresh-main\\\",\\\"permissions\\\":{\\\"admin\\\":true,\\\"maintain\\\":true,\\\"push\\\":true,\\\"triage\\\":true,\\\"pull\\\":true},\\\"allow_squash_merge\\\":true,\\\"allow_merge_commit\\\":true,\\\"allow_rebase_merge\\\":true,\\\"allow_auto_merge\\\":false,\\\"delete_branch_on_merge\\\":false,\\\"allow_update_branch\\\":false,\\\"use_squash_pr_title_as_default\\\":false,\\\"squash_merge_commit_message\\\":\\\"COMMIT_MESSAGES\\\",\\\"squash_merge_commit_title\\\":\\\"COMMIT_OR_PR_TITLE\\\",\\\"merge_commit_message\\\":\\\"PR_TITLE\\\",\\\"merge_commit_title\\\":\\\"MERGE_MESSAGE\\\",\\\"network_count\\\":0,\\\"subscribers_count\\\":0}\", \"bytes\": 6008, \"content_type\": \"application/json; charset=utf-8\", \"sha256\": \"6e86f6796a6a7b0ba0e1b3313599713b5958375786bae5c7fd7ba0e92a06d982\", \"status\": 200, \"url\": \"https://api.github.com/repos/oledesug-source/silverwing-ml\"}, \"tool\": \"internet\"}",
+        "elapsed_seconds": 0.5773091339997336,
+        "engine_version": "allowlist-http-v1",
+        "error": null,
+        "request": {
+          "tool": "internet",
+          "operation": "fetch",
+          "arguments": {
+            "url": "https://api.github.com/repos/oledesug-source/silverwing-ml",
+            "timeout_seconds": 15
+          }
+        }
+      },
+      "response": 200,
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "200",
+        "reference_value": "200"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.633394634999604,
+        "native_seconds": 0.05580025099970953,
+        "tool_seconds": 0.5773091339997336
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "internet",
+        "operation": "fetch",
+        "arguments": {
+          "url": "https://api.github.com/repos/oledesug-source/silverwing-ml",
+          "timeout_seconds": 15
+        }
+      },
+      "response_path": "status",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-hardware-01",
+      "prompt": " inventory the exposed compute devices.",
+      "reference": "cpu_only",
+      "category": "hardware",
+      "task_type": "exact_match",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": " inventory the exposed compute devices.",
+        "prompt_token_ids": [
+          36,
+          266,
+          122,
+          654,
+          287,
+          281,
+          284,
+          409,
+          537,
+          119,
+          335,
+          610,
+          104,
+          779,
+          109,
+          103,
+          355,
+          50
+        ],
+        "elapsed_seconds": 0.046661335999488074,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        }
+      },
+      "tool_execution": {
+        "tool": "hardware",
+        "operation": "inventory",
+        "ok": true,
+        "output": {
+          "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+          "python": "3.11.2",
+          "cpu_count": 2,
+          "memory_kib": 4034452,
+          "device_nodes": {
+            "/dev/nvidia0": "False",
+            "/dev/kfd": "False",
+            "/dev/dri": "False"
+          },
+          "torch_version": "2.5.1+cu124",
+          "cuda_available": false,
+          "cuda_device_count": 0,
+          "mps_available": false,
+          "accelerator": "cpu_only"
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"inventory\", \"output\": {\"accelerator\": \"cpu_only\", \"cpu_count\": 2, \"cuda_available\": false, \"cuda_device_count\": 0, \"device_nodes\": {\"/dev/dri\": \"False\", \"/dev/kfd\": \"False\", \"/dev/nvidia0\": \"False\"}, \"memory_kib\": 4034452, \"mps_available\": false, \"platform\": \"Linux-6.1.158+-x86_64-with-glibc2.36\", \"python\": \"3.11.2\", \"torch_version\": \"2.5.1+cu124\"}, \"tool\": \"hardware\"}",
+        "elapsed_seconds": 0.0025962330000766087,
+        "engine_version": "hardware-inventory-v1",
+        "error": null,
+        "request": {
+          "tool": "hardware",
+          "operation": "inventory",
+          "arguments": {}
+        }
+      },
+      "response": "cpu_only",
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "cpu_only",
+        "reference_value": "cpu_only"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.049462918999779504,
+        "native_seconds": 0.046661335999488074,
+        "tool_seconds": 0.0025962330000766087
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "hardware",
+        "operation": "inventory",
+        "arguments": {}
+      },
+      "response_path": "accelerator",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "cap-hardware-02",
+      "prompt": "Run a finite CPU matrix probe.",
+      "reference": "true",
+      "category": "hardware",
+      "task_type": "boolean",
+      "mode": "tool_augmented",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Run a finite CPU matrix probe.",
+        "prompt_token_ids": [
+          439,
+          114,
+          1228,
+          285,
+          266,
+          109,
+          298,
+          71,
+          84,
+          89,
+          483,
+          101,
+          696,
+          124,
+          36,
+          471,
+          102,
+          105,
+          50
+        ],
+        "elapsed_seconds": 0.03783720799947332,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "role": "diagnostic_only_not_tool_planner",
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": "",
+          "reference_value": "true"
+        }
+      },
+      "tool_execution": {
+        "tool": "hardware",
+        "operation": "cpu_probe",
+        "ok": true,
+        "output": {
+          "device": "cpu",
+          "shape": [
+            16,
+            16
+          ],
+          "elapsed_seconds": 2.5869999262795318e-05,
+          "checksum": 1018.9390927593176,
+          "finite": true
+        },
+        "raw_output": "{\"ok\": true, \"operation\": \"cpu_probe\", \"output\": {\"checksum\": 1018.9390927593176, \"device\": \"cpu\", \"elapsed_seconds\": 2.5869999262795318e-05, \"finite\": true, \"shape\": [16, 16]}, \"tool\": \"hardware\"}",
+        "elapsed_seconds": 0.0003457570001046406,
+        "engine_version": "hardware-inventory-v1",
+        "error": null,
+        "request": {
+          "tool": "hardware",
+          "operation": "cpu_probe",
+          "arguments": {
+            "size": 16
+          }
+        }
+      },
+      "response": true,
+      "parsing": {
+        "parsed": true,
+        "correct": true,
+        "predicted_value": "true",
+        "reference_value": "true"
+      },
+      "correctness": true,
+      "timing": {
+        "total_seconds": 0.03833967599985044,
+        "native_seconds": 0.03783720799947332,
+        "tool_seconds": 0.0003457570001046406
+      },
+      "error": null,
+      "tool_call": {
+        "tool": "hardware",
+        "operation": "cpu_probe",
+        "arguments": {
+          "size": 16
+        }
+      },
+      "response_path": "finite",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    }
+  ]
+}

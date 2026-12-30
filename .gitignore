@@ -40,14 +40,17 @@ experiments/*/logs/
 experiments/raw-math/
 experiments/corpus/
 
-# SW-R02 corrected/raw releases, bounded subsets, and their checkpoints are
-# derived artifacts.  Keep them separate from the preserved original trees;
-# pin their hashes in experiments/README.md and the SW-R02 reports instead.
+# SW-R02 corrected/raw releases and bounded subsets are derived artifacts.
+# Keep them separate from the preserved original trees; pin their hashes in
+# experiments/README.md and the SW-R02 reports instead.  Checkpoint weights
+# remain covered by *.pt above; small JSON provenance sidecars are trackable.
 experiments/swr02/
-experiments/checkpoints/swr02-*/
+experiments/checkpoints/swr02-probe/
 
-# Runtime evaluation reports (reproducible from benchmark + model version).
-experiments/eval/
+# Runtime evaluation reports are derived, except for the small SW-R02 JSON
+# evidence explicitly required for raw benchmark/provenance auditing.
+experiments/eval/*
+!experiments/eval/swr02-*.json
 
 # Derived tokenizer releases (reproducible in ~40s); hash pinned in registry.
 experiments/tokenizer/

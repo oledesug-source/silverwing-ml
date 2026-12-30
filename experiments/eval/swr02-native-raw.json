@@ -1,0 +1,1994 @@
+{
+  "schema_version": "swr02-benchmark-v1",
+  "started_at": "2026-12-30T17:30:30.867677+00:00",
+  "completed_at": "2026-12-30T17:30:31.603140+00:00",
+  "elapsed_seconds": 0.7354228750000402,
+  "configuration": {
+    "benchmark_path": "benchmarks/swr02/native-math.jsonl",
+    "benchmark_sha256": "a3c52d2f5ae7af685eae89138e644676a4af973bed24475c662653654147eb11",
+    "benchmark_name": "native-math",
+    "mode": "native",
+    "limit": null,
+    "max_new_tokens": 16,
+    "include_native_diagnostic": true,
+    "checkpoint": {
+      "role": "new_swr02",
+      "checkpoint_path": "experiments/checkpoints/swr02-native/final.pt",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+      "expected_checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+      "model_config_path": "configs/swr02_model.yaml",
+      "model_config_digest": "4de7c3fabc1c64e977b7012d9729c641f6e7609a6f65ec35dc94a91540252e43",
+      "tokenizer_dir": "experiments/tokenizer",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+      "run_id": "20261230T172947Z",
+      "step": 240,
+      "num_parameters": 2392704,
+      "weight_provenance": "newly_initialized_not_recovered_historical_weights",
+      "historical_weights_recovered": false
+    },
+    "tool_versions": {
+      "math": "exact-whitelist-sympy-1.13.1",
+      "scientific": "numpy-2.4.6;scipy-1.17.1",
+      "quantum": "2.6.3",
+      "statistics": "numpy-2.4.6;scipy-1.17.1",
+      "code": "python-namespace-v1",
+      "database": "3.40.1",
+      "file": "path-confinement-v1",
+      "internet": "allowlist-http-v1",
+      "hardware": "hardware-inventory-v1"
+    },
+    "environment": {
+      "python": "3.11.2",
+      "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+      "torch": "2.5.1+cu124",
+      "cuda_available": false,
+      "git_commit": "e651d5af0c5dfabb2c196e2b65cd5e7d7ce2275a"
+    },
+    "contamination": {
+      "ok": true,
+      "report_sha256": "4f96cd2b6c032d789a651555e927ed30bb0a095dfd4b600c2a81a9fcdbc7f9da",
+      "flagged_count": {
+        "original": 0,
+        "corrected": 0
+      }
+    }
+  },
+  "configuration_digest": "1ec9e6613d445f716780bc5b4d84499e3b649d215791a0c35e6b4d10f9b4dd39",
+  "metrics": {
+    "n": 20,
+    "parsed": 0,
+    "correct": 0,
+    "accuracy": 0.0,
+    "parse_rate": 0.0,
+    "unparsed": 20,
+    "native_diagnostic_n": 20,
+    "native_diagnostic_correct": 0,
+    "native_diagnostic_accuracy": 0.0,
+    "mean_item_seconds": 0.0355165234001106,
+    "failed_items": 0
+  },
+  "category_metrics": {
+    "algebra": {
+      "n": 2,
+      "parsed": 0,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parse_rate": 0.0,
+      "unparsed": 2,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.035303982499954145,
+      "failed_items": 0
+    },
+    "arithmetic": {
+      "n": 2,
+      "parsed": 0,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parse_rate": 0.0,
+      "unparsed": 2,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.03567214199983937,
+      "failed_items": 0
+    },
+    "differentiation": {
+      "n": 2,
+      "parsed": 0,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parse_rate": 0.0,
+      "unparsed": 2,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.03562725050005611,
+      "failed_items": 0
+    },
+    "functions": {
+      "n": 2,
+      "parsed": 0,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parse_rate": 0.0,
+      "unparsed": 2,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.03508404950025579,
+      "failed_items": 0
+    },
+    "geometry": {
+      "n": 2,
+      "parsed": 0,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parse_rate": 0.0,
+      "unparsed": 2,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.03523694850036918,
+      "failed_items": 0
+    },
+    "integration": {
+      "n": 2,
+      "parsed": 0,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parse_rate": 0.0,
+      "unparsed": 2,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.03693245549993662,
+      "failed_items": 0
+    },
+    "linear_equations": {
+      "n": 2,
+      "parsed": 0,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parse_rate": 0.0,
+      "unparsed": 2,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.035357315000510425,
+      "failed_items": 0
+    },
+    "number_theory": {
+      "n": 2,
+      "parsed": 0,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parse_rate": 0.0,
+      "unparsed": 2,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.034964206000040576,
+      "failed_items": 0
+    },
+    "probability": {
+      "n": 2,
+      "parsed": 0,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parse_rate": 0.0,
+      "unparsed": 2,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.036352544000237685,
+      "failed_items": 0
+    },
+    "trigonometry": {
+      "n": 2,
+      "parsed": 0,
+      "correct": 0,
+      "accuracy": 0.0,
+      "parse_rate": 0.0,
+      "unparsed": 2,
+      "native_diagnostic_n": 2,
+      "native_diagnostic_correct": 0,
+      "native_diagnostic_accuracy": 0.0,
+      "mean_item_seconds": 0.0346343404999061,
+      "failed_items": 0
+    }
+  },
+  "items": [
+    {
+      "item_id": "native-arithmetic-01",
+      "prompt": "Compute 123 + 456.",
+      "reference": "579",
+      "category": "arithmetic",
+      "task_type": "numeric",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Compute 123 + 456.",
+        "prompt_token_ids": [
+          508,
+          511,
+          3331,
+          755,
+          58,
+          50
+        ],
+        "elapsed_seconds": 0.03702465900005336,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "579"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "579"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.03732953100006853,
+        "native_seconds": 0.03702465900005336,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-arithmetic-02",
+      "prompt": "What is 37% of 200?",
+      "reference": "74",
+      "category": "arithmetic",
+      "task_type": "numeric",
+      "mode": "native",
+      "native": {
+        "raw_output": ".\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": ".\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": ".",
+        "text": ".",
+        "token_ids": [
+          50,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          50,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "What is 37% of 200?",
+        "prompt_token_ids": [
+          504,
+          279,
+          312,
+          2282,
+          2643
+        ],
+        "elapsed_seconds": 0.03390917300021101,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "74"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": ".",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "74"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.03401475299961021,
+        "native_seconds": 0.03390917300021101,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-algebra-01",
+      "prompt": "Expand (3x + 2) * (5x - 4).",
+      "reference": "15x^2 - 2x - 8",
+      "category": "algebra",
+      "task_type": "exact_match",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Expand (3x + 2) * (5x - 4).",
+        "prompt_token_ids": [
+          720,
+          44,
+          6134,
+          968,
+          791,
+          50
+        ],
+        "elapsed_seconds": 0.03551225699993665,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "error": "empty response"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.0355923500001154,
+        "native_seconds": 0.03551225699993665,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-algebra-02",
+      "prompt": "Solve x^2 + 7x + 12 = 0.",
+      "reference": "x = -4 or x = -3",
+      "category": "algebra",
+      "task_type": "exact_match",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Solve x^2 + 7x + 12 = 0.",
+        "prompt_token_ids": [
+          307,
+          295,
+          367,
+          3793,
+          580,
+          50
+        ],
+        "elapsed_seconds": 0.03492962600012106,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "error": "empty response"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.03501561499979289,
+        "native_seconds": 0.03492962600012106,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-linear-01",
+      "prompt": "Solve for x: 4x + 3 = 10x - 9.",
+      "reference": "x = 2",
+      "category": "linear_equations",
+      "task_type": "numeric",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Solve for x: 4x + 3 = 10x - 9.",
+        "prompt_token_ids": [
+          307,
+          295,
+          106,
+          396,
+          278,
+          3446,
+          2373,
+          318,
+          61,
+          50
+        ],
+        "elapsed_seconds": 0.03582296800050244,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "2"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "2"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.0359631770006672,
+        "native_seconds": 0.03582296800050244,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-linear-02",
+      "prompt": "Solve for x: 2x - 5 = 8x + 7.",
+      "reference": "x = -2",
+      "category": "linear_equations",
+      "task_type": "numeric",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Solve for x: 2x - 5 = 8x + 7.",
+        "prompt_token_ids": [
+          307,
+          295,
+          106,
+          396,
+          278,
+          3739,
+          3318,
+          59,
+          50
+        ],
+        "elapsed_seconds": 0.03461864000018977,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "-2"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "-2"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.03475145300035365,
+        "native_seconds": 0.03461864000018977,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-functions-01",
+      "prompt": "Evaluate f(x) = 5x - 7 at x = 6.",
+      "reference": "23",
+      "category": "functions",
+      "task_type": "numeric",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Evaluate f(x) = 5x - 7 at x = 6.",
+        "prompt_token_ids": [
+          386,
+          106,
+          304,
+          3978,
+          998,
+          58,
+          50
+        ],
+        "elapsed_seconds": 0.03575311300028261,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "23"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "23"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.03588797900010832,
+        "native_seconds": 0.03575311300028261,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-functions-02",
+      "prompt": "Evaluate f(x) = 7x + 4 at x = -3.",
+      "reference": "-17",
+      "category": "functions",
+      "task_type": "numeric",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Evaluate f(x) = 7x + 4 at x = -3.",
+        "prompt_token_ids": [
+          386,
+          106,
+          304,
+          6776,
+          1106,
+          55,
+          50
+        ],
+        "elapsed_seconds": 0.03411358700031997,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "-17"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "-17"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.03428012000040326,
+        "native_seconds": 0.03411358700031997,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-differentiation-01",
+      "prompt": "Find the derivative of f(x) = 4x^3 + 2x - 1.",
+      "reference": "f'(x) = 12x^2 + 2",
+      "category": "differentiation",
+      "task_type": "exact_match",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Find the derivative of f(x) = 4x^3 + 2x - 1.",
+        "prompt_token_ids": [
+          329,
+          284,
+          104,
+          343,
+          309,
+          359,
+          479,
+          56,
+          712,
+          3080,
+          50
+        ],
+        "elapsed_seconds": 0.03505560800022067,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "error": "empty response"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.03516721800042433,
+        "native_seconds": 0.03505560800022067,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-differentiation-02",
+      "prompt": "Find the derivative of f(x) = 2*sin(3x).",
+      "reference": "f'(x) = 6*cos(3*x)",
+      "category": "differentiation",
+      "task_type": "exact_match",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Find the derivative of f(x) = 2*sin(3x).",
+        "prompt_token_ids": [
+          329,
+          284,
+          104,
+          343,
+          309,
+          359,
+          479,
+          54,
+          1892,
+          50
+        ],
+        "elapsed_seconds": 0.03597737200016127,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "error": "empty response"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.036087282999687886,
+        "native_seconds": 0.03597737200016127,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-integration-01",
+      "prompt": "Evaluate the indefinite integral ∫ 5x^3 dx.",
+      "reference": "5/4*x^4 + C",
+      "category": "integration",
+      "task_type": "exact_match",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Evaluate the indefinite integral ∫ 5x^3 dx.",
+        "prompt_token_ids": [
+          386,
+          284,
+          534,
+          36,
+          3513,
+          421,
+          50
+        ],
+        "elapsed_seconds": 0.036391471000570164,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "error": "empty response"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.036506080999970436,
+        "native_seconds": 0.036391471000570164,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-integration-02",
+      "prompt": "Evaluate the indefinite integral ∫ (4x^2 + 3x + 2) dx.",
+      "reference": "4/3*x^3 + 3/2*x^2 + 2x + C",
+      "category": "integration",
+      "task_type": "exact_match",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Evaluate the indefinite integral ∫ (4x^2 + 3x + 2) dx.",
+        "prompt_token_ids": [
+          386,
+          284,
+          534,
+          475,
+          13756,
+          2760,
+          421,
+          50
+        ],
+        "elapsed_seconds": 0.03721611699984351,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "error": "empty response"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.03735882999990281,
+        "native_seconds": 0.03721611699984351,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-geometry-01",
+      "prompt": "A triangle has base 7 and height 9.  Find its area.",
+      "reference": "63/2",
+      "category": "geometry",
+      "task_type": "numeric",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "A triangle has base 7 and height 9.  Find its area.",
+        "prompt_token_ids": [
+          879,
+          59,
+          590,
+          2185,
+          517,
+          50
+        ],
+        "elapsed_seconds": 0.03499040299993794,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "63/2"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "63/2"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.035172449000128836,
+        "native_seconds": 0.03499040299993794,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-geometry-02",
+      "prompt": "A triangle has base 11 and height 7.  Find its area.",
+      "reference": "77/2",
+      "category": "geometry",
+      "task_type": "numeric",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "A triangle has base 11 and height 7.  Find its area.",
+        "prompt_token_ids": [
+          3212,
+          590,
+          2161,
+          517,
+          50
+        ],
+        "elapsed_seconds": 0.03513285000008182,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "77/2"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "77/2"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.035301448000609525,
+        "native_seconds": 0.03513285000008182,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-probability-01",
+      "prompt": "A fair coin is flipped 4 times.  What is the probability of 4 heads in a row?",
+      "reference": "1/16",
+      "category": "probability",
+      "task_type": "numeric",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "A fair coin is flipped 4 times.  What is the probability of 4 heads in a row?",
+        "prompt_token_ids": [
+          597,
+          507,
+          889,
+          106,
+          426,
+          893,
+          56,
+          899,
+          56,
+          1079
+        ],
+        "elapsed_seconds": 0.03558064299977559,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "1/16"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "1/16"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.03577884100013762,
+        "native_seconds": 0.03558064299977559,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-probability-02",
+      "prompt": "A fair coin is flipped 5 times.  What is the probability of 5 heads in a row?",
+      "reference": "1/32",
+      "category": "probability",
+      "task_type": "numeric",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "A fair coin is flipped 5 times.  What is the probability of 5 heads in a row?",
+        "prompt_token_ids": [
+          597,
+          507,
+          889,
+          106,
+          426,
+          893,
+          57,
+          899,
+          57,
+          1079
+        ],
+        "elapsed_seconds": 0.036737295000421,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "1/32"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "1/32"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.03692624700033775,
+        "native_seconds": 0.036737295000421,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-number-theory-01",
+      "prompt": "Find gcd(84, 30).",
+      "reference": "6",
+      "category": "number_theory",
+      "task_type": "numeric",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Find gcd(84, 30).",
+        "prompt_token_ids": [
+          1000,
+          2673,
+          538,
+          2990,
+          50
+        ],
+        "elapsed_seconds": 0.03644687199994223,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "6"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "predicted_value": null,
+        "reference_value": "6"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.03654591499980597,
+        "native_seconds": 0.03644687199994223,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-number-theory-02",
+      "prompt": "Is 97 a prime number?",
+      "reference": "yes",
+      "category": "number_theory",
+      "task_type": "exact_match",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Is 97 a prime number?",
+        "prompt_token_ids": [
+          1055,
+          3190,
+          1164
+        ],
+        "elapsed_seconds": 0.03332053600024665,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "error": "empty response"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.03338249700027518,
+        "native_seconds": 0.03332053600024665,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-trigonometry-01",
+      "prompt": "Find the exact value of sin(45°).",
+      "reference": "sqrt(2)/2",
+      "category": "trigonometry",
+      "task_type": "exact_match",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Find the exact value of sin(45°).",
+        "prompt_token_ids": [
+          329,
+          284,
+          627,
+          601,
+          535,
+          1104,
+          45,
+          50
+        ],
+        "elapsed_seconds": 0.03442744699987088,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "error": "empty response"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.034516050000092946,
+        "native_seconds": 0.03442744699987088,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    {
+      "item_id": "native-trigonometry-02",
+      "prompt": "Solve cos(x) = 1/2 for x in [0°, 360°].",
+      "reference": "x = 60° or x = 300°",
+      "category": "trigonometry",
+      "task_type": "exact_match",
+      "mode": "native",
+      "native": {
+        "raw_output": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "raw_text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "generated_text": "",
+        "text": "",
+        "token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "generated_token_ids": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Solve cos(x) = 1/2 for x in [0°, 360°].",
+        "prompt_token_ids": [
+          307,
+          295,
+          395,
+          304,
+          392,
+          605,
+          556,
+          50
+        ],
+        "elapsed_seconds": 0.0346503210002993,
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 16
+        },
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "error": "empty response"
+        },
+        "correctness": false
+      },
+      "tool_execution": null,
+      "response": "",
+      "parsing": {
+        "parsed": false,
+        "correct": false,
+        "error": "empty response"
+      },
+      "correctness": false,
+      "timing": {
+        "total_seconds": 0.03475263099971926,
+        "native_seconds": 0.0346503210002993,
+        "tool_seconds": null
+      },
+      "error": null,
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    }
+  ]
+}

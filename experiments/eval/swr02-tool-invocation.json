@@ -1,0 +1,21 @@
+{
+  "tool": "math",
+  "operation": "solve",
+  "ok": true,
+  "output": {
+    "answer": "42",
+    "solution": "Exact computation by exact arithmetic. 40 + 2 = 42.",
+    "method": "exact arithmetic"
+  },
+  "raw_output": "{\"ok\": true, \"operation\": \"solve\", \"output\": {\"answer\": \"42\", \"method\": \"exact arithmetic\", \"solution\": \"Exact computation by exact arithmetic. 40 + 2 = 42.\"}, \"tool\": \"math\"}",
+  "elapsed_seconds": 0.0009573949992045527,
+  "engine_version": "exact-whitelist-sympy-1.13.1",
+  "error": null,
+  "request": {
+    "tool": "math",
+    "operation": "solve",
+    "arguments": {
+      "question": "Compute 40 + 2."
+    }
+  }
+}

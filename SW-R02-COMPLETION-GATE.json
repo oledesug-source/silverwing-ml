@@ -1,7 +1,7 @@
 {
   "assessment": "SW-R02 — Exact Execution, Compact Training, and Evidence",
   "schema_version": "1.0",
-  "generated_at": "2026-12-30T17:33:34.344363+00:00",
+  "generated_at": "2026-12-30T17:34:52.116545+00:00",
   "schema": {
     "description": "Self-describing SW-R02 deliverable/completion gate. Report completion is separate from native capability and production qualification.",
     "check_status_enum": [
@@ -234,5 +234,5 @@
     "production_ready": false,
     "reason": "The experimental implementation and evidence set are complete, but native math is 0/20 correct and accelerator qualification was constrained. Tool/engine successes are not neural capability evidence."
   },
-  "evaluation_sha256": "b05e8538845a816608a8ea99344e28acd0daba3d07ee544e3e480e23f03c5977"
+  "evaluation_sha256": "17489977f25cf4d3326609a828794fbec7697853a05197ca0e2351d89a920dd9"
 }

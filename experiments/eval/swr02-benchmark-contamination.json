@@ -1,0 +1,695 @@
+{
+  "schema_version": "swr02-contamination-v1",
+  "benchmark_files": {
+    "native-math.jsonl": "a3c52d2f5ae7af685eae89138e644676a4af973bed24475c662653654147eb11",
+    "capabilities.jsonl": "f82126f3a7793e6dbaeb177f973ca540121b3c5044cbd754c1df8d97a6236e5b"
+  },
+  "audits": {
+    "original": {
+      "ok": true,
+      "n": 8,
+      "threshold": 0.6,
+      "splits": [
+        "train",
+        "validation",
+        "test"
+      ],
+      "corpus_records": 3196,
+      "corpus_fingerprint_size": 218057,
+      "items_checked": 36,
+      "flagged_count": 0,
+      "flagged_items": {},
+      "per_item": [
+        {
+          "item_id": "native-arithmetic-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 4,
+          "match_order": 4,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "native-arithmetic-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 6,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "native-algebra-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-algebra-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 4,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-linear-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-linear-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-functions-01",
+          "ratio": 0.5,
+          "flagged": false,
+          "matched_ngrams": 1,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-functions-02",
+          "ratio": 0.5,
+          "flagged": false,
+          "matched_ngrams": 1,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-differentiation-01",
+          "ratio": 0.25,
+          "flagged": false,
+          "matched_ngrams": 2,
+          "total_ngrams": 8,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-differentiation-02",
+          "ratio": 0.25,
+          "flagged": false,
+          "matched_ngrams": 2,
+          "total_ngrams": 8,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-integration-01",
+          "ratio": 0.2,
+          "flagged": false,
+          "matched_ngrams": 1,
+          "total_ngrams": 5,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-integration-02",
+          "ratio": 0.25,
+          "flagged": false,
+          "matched_ngrams": 3,
+          "total_ngrams": 12,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-geometry-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-geometry-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-probability-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 12,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-probability-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 12,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-number-theory-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 5,
+          "match_order": 5,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "native-number-theory-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 6,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "native-trigonometry-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 3,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-trigonometry-02",
+          "ratio": 0.375,
+          "flagged": false,
+          "matched_ngrams": 3,
+          "total_ngrams": 8,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-math-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-science-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 7,
+          "match_order": 7,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-science-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 1,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-quantum-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 1,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-quantum-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 1,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-statistics-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 6,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-statistics-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 5,
+          "match_order": 5,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-code-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 7,
+          "match_order": 7,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-database-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-database-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 7,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-file-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 6,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-file-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 6,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-file-03",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 6,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-internet-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 7,
+          "match_order": 7,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-hardware-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 7,
+          "match_order": 7,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-hardware-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 7,
+          "match_order": 7,
+          "method": "exact-token-sequence"
+        }
+      ],
+      "method": "short items: exact contiguous normalized tokens; long items: full normalized n-gram overlap"
+    },
+    "corrected": {
+      "ok": true,
+      "n": 8,
+      "threshold": 0.6,
+      "splits": [
+        "train",
+        "validation",
+        "test"
+      ],
+      "corpus_records": 3200,
+      "corpus_fingerprint_size": 218266,
+      "items_checked": 36,
+      "flagged_count": 0,
+      "flagged_items": {},
+      "per_item": [
+        {
+          "item_id": "native-arithmetic-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 4,
+          "match_order": 4,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "native-arithmetic-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 6,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "native-algebra-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-algebra-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 4,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-linear-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-linear-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-functions-01",
+          "ratio": 0.5,
+          "flagged": false,
+          "matched_ngrams": 1,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-functions-02",
+          "ratio": 0.5,
+          "flagged": false,
+          "matched_ngrams": 1,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-differentiation-01",
+          "ratio": 0.25,
+          "flagged": false,
+          "matched_ngrams": 2,
+          "total_ngrams": 8,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-differentiation-02",
+          "ratio": 0.25,
+          "flagged": false,
+          "matched_ngrams": 2,
+          "total_ngrams": 8,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-integration-01",
+          "ratio": 0.2,
+          "flagged": false,
+          "matched_ngrams": 1,
+          "total_ngrams": 5,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-integration-02",
+          "ratio": 0.25,
+          "flagged": false,
+          "matched_ngrams": 3,
+          "total_ngrams": 12,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-geometry-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-geometry-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-probability-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 12,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-probability-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 12,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-number-theory-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 5,
+          "match_order": 5,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "native-number-theory-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 6,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "native-trigonometry-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 3,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "native-trigonometry-02",
+          "ratio": 0.375,
+          "flagged": false,
+          "matched_ngrams": 3,
+          "total_ngrams": 8,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-math-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-science-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 7,
+          "match_order": 7,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-science-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 1,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-quantum-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 1,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-quantum-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 1,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-statistics-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 6,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-statistics-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 5,
+          "match_order": 5,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-code-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 7,
+          "match_order": 7,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-database-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 2,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-database-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 7,
+          "match_order": 8,
+          "method": "normalized-ngram"
+        },
+        {
+          "item_id": "cap-file-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 6,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-file-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 6,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-file-03",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 6,
+          "match_order": 6,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-internet-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 7,
+          "match_order": 7,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-hardware-01",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 7,
+          "match_order": 7,
+          "method": "exact-token-sequence"
+        },
+        {
+          "item_id": "cap-hardware-02",
+          "ratio": 0.0,
+          "flagged": false,
+          "matched_ngrams": 0,
+          "total_ngrams": 7,
+          "match_order": 7,
+          "method": "exact-token-sequence"
+        }
+      ],
+      "method": "short items: exact contiguous normalized tokens; long items: full normalized n-gram overlap"
+    }
+  },
+  "ok": true,
+  "policy": "Any flagged item must be removed or replaced before scoring; no flagged item is silently discarded."
+}

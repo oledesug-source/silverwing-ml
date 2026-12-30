@@ -1,0 +1,340 @@
+{
+  "schema_version": "swr02-engine-conformance-v1",
+  "ok": true,
+  "qualification": "passed_with_documented_constraints",
+  "checks": [
+    {
+      "engine": "math",
+      "operation": "exact_percentage",
+      "status": "passed",
+      "passed": true,
+      "expected": "74",
+      "actual": "74",
+      "error": null,
+      "independent_method": "Fraction(37 * 200, 100)",
+      "elapsed_seconds": 1.0165000276174396e-05
+    },
+    {
+      "engine": "math",
+      "operation": "exact_polynomial_integral",
+      "status": "passed",
+      "passed": true,
+      "expected": "4*x**3/3 + 3*x**2/2 + 2*x + C",
+      "actual": "4/3*x^3 + 3/2*x^2 + 2x + C",
+      "error": null,
+      "independent_method": "direct SymPy integrate(4*x**2 + 3*x + 2, x)",
+      "elapsed_seconds": 1.2270002116565593e-06
+    },
+    {
+      "engine": "math",
+      "operation": "scientific_notation_exactness",
+      "status": "passed",
+      "passed": true,
+      "expected": "3/1000",
+      "actual": "3/1000",
+      "error": null,
+      "independent_method": "Fraction(1, 1000) + Fraction(2, 1000)",
+      "elapsed_seconds": 0.00013078099982521962
+    },
+    {
+      "engine": "scientific",
+      "operation": "linear_solve",
+      "status": "passed",
+      "passed": true,
+      "expected": {
+        "solution": [
+          1.0,
+          3.0
+        ]
+      },
+      "actual": {
+        "solution": [
+          1.0,
+          3.0
+        ],
+        "residual_max_abs": 0.0,
+        "matrix": [
+          [
+            2.0,
+            1.0
+          ],
+          [
+            1.0,
+            3.0
+          ]
+        ]
+      },
+      "error": null,
+      "independent_method": "2*a+b=5 and a+3*b=10 => a=1, b=3",
+      "elapsed_seconds": 2.8577000193763524e-05
+    },
+    {
+      "engine": "scientific",
+      "operation": "definite_integral",
+      "status": "passed",
+      "passed": true,
+      "expected": {
+        "value": 9.0
+      },
+      "actual": {
+        "value": 9.000000000000002,
+        "estimated_error": 9.992007221626411e-14,
+        "lower": 0.0,
+        "upper": 3.0,
+        "expression": "x^2"
+      },
+      "error": null,
+      "independent_method": "integral_0^3 x^2 dx = 3^3/3 = 9",
+      "elapsed_seconds": 0.0006795720000809524
+    },
+    {
+      "engine": "quantum",
+      "operation": "bell_statevector",
+      "status": "passed",
+      "passed": true,
+      "expected": {
+        "probabilities": [
+          0.5,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "backend": "local statevector"
+      },
+      "actual": {
+        "backend": "qiskit.statevector.Statevector",
+        "statevector": [
+          [
+            0.7071067811865475,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.7071067811865475,
+            0.0
+          ]
+        ],
+        "probabilities": [
+          0.4999999999999999,
+          0.0,
+          0.0,
+          0.4999999999999999
+        ],
+        "norm": 0.9999999999999998,
+        "expected_nonzero_indices": [
+          0,
+          3
+        ]
+      },
+      "error": null,
+      "independent_method": "H then CX gives (|00> + |11>)/sqrt(2)",
+      "elapsed_seconds": 1.1719994290615432e-06
+    },
+    {
+      "engine": "statistics",
+      "operation": "describe",
+      "status": "passed",
+      "passed": true,
+      "expected": {
+        "mean": 2.5,
+        "variance_sample": 1.6666666666666667
+      },
+      "actual": {
+        "count": 4,
+        "mean": 2.5,
+        "median": 2.5,
+        "variance_population": 1.25,
+        "variance_sample": 1.6666666666666667,
+        "std_sample": 1.2909944487358056,
+        "min": 1.0,
+        "max": 4.0
+      },
+      "error": null,
+      "independent_method": "mean=(1+2+3+4)/4; sample variance=5/3",
+      "elapsed_seconds": 1.213999894389417e-06
+    },
+    {
+      "engine": "database",
+      "operation": "temporary_readonly_query",
+      "status": "passed",
+      "passed": true,
+      "expected": [
+        [
+          "a",
+          2.0
+        ],
+        [
+          "b",
+          4.0
+        ]
+      ],
+      "actual": [
+        [
+          "a",
+          2.0
+        ],
+        [
+          "b",
+          4.0
+        ]
+      ],
+      "error": null,
+      "independent_method": "two inserted rows in primary-key order",
+      "elapsed_seconds": 2.5199997253366746e-06
+    },
+    {
+      "engine": "file",
+      "operation": "confined_write_read_hash",
+      "status": "passed",
+      "passed": true,
+      "expected": {
+        "content": "hello",
+        "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+      },
+      "actual": {
+        "path": "note.txt",
+        "content": "hello",
+        "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+      },
+      "error": null,
+      "independent_method": "SHA-256 of the literal UTF-8 bytes b'hello'",
+      "elapsed_seconds": 5.704100021830527e-05
+    },
+    {
+      "engine": "code",
+      "operation": "isolated_arithmetic",
+      "status": "passed",
+      "passed": true,
+      "expected": {
+        "exit_code": 0,
+        "stdout": "42\\n"
+      },
+      "actual": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "42\n",
+        "stderr": "",
+        "namespace": "user+net+mount+pid",
+        "resource_limits": {
+          "timeout_seconds": 2.0,
+          "memory_mb": 256
+        },
+        "filesystem_isolation": false
+      },
+      "error": null,
+      "independent_method": "6 * 7 = 42 in a fresh Python subprocess",
+      "elapsed_seconds": 3.5680004657479003e-06
+    },
+    {
+      "engine": "code",
+      "operation": "network_namespace_boundary",
+      "status": "passed",
+      "passed": true,
+      "expected": {
+        "ok": false,
+        "note": "DNS/network is expected to be unavailable in the namespace"
+      },
+      "actual": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/silverwing-code-6aswn18j/program.py\", line 1, in <module>\n    import socket; socket.create_connection(('api.github.com', 443))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/socket.py\", line 827, in create_connection\n    for res in getaddrinfo(host, port, 0, SOCK_STREAM):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/socket.py\", line 962, in getaddrinfo\n    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsocket.gaierror: [Errno -3] Temporary failure in name resolution\n",
+        "namespace": "user+net+mount+pid",
+        "resource_limits": {
+          "timeout_seconds": 2.0,
+          "memory_mb": 256
+        },
+        "filesystem_isolation": false
+      },
+      "error": null,
+      "independent_method": "the isolated socket connection must not succeed",
+      "elapsed_seconds": 3.61500042345142e-06
+    },
+    {
+      "engine": "hardware",
+      "operation": "inventory",
+      "status": "passed",
+      "passed": true,
+      "expected": {
+        "cpu_count_at_least": 1,
+        "accelerator_declared": true
+      },
+      "actual": {
+        "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+        "python": "3.11.2",
+        "cpu_count": 2,
+        "memory_kib": 4034452,
+        "device_nodes": {
+          "/dev/nvidia0": "False",
+          "/dev/kfd": "False",
+          "/dev/dri": "False"
+        },
+        "torch_version": "2.5.1+cu124",
+        "cuda_available": false,
+        "cuda_device_count": 0,
+        "mps_available": false,
+        "accelerator": "cpu_only"
+      },
+      "error": null,
+      "independent_method": "local os/torch/device-node inventory",
+      "elapsed_seconds": 1.0980002116411924e-06
+    },
+    {
+      "engine": "hardware",
+      "operation": "finite_cpu_probe",
+      "status": "passed",
+      "passed": true,
+      "expected": {
+        "finite": true,
+        "device": "cpu"
+      },
+      "actual": {
+        "device": "cpu",
+        "shape": [
+          16,
+          16
+        ],
+        "elapsed_seconds": 3.166700025758473e-05,
+        "checksum": 1018.9390927593176,
+        "finite": true
+      },
+      "error": null,
+      "independent_method": "finite NumPy matrix product on the exposed CPU",
+      "elapsed_seconds": 8.229999366449192e-07
+    },
+    {
+      "engine": "hardware",
+      "operation": "accelerator_probe",
+      "status": "constrained",
+      "passed": null,
+      "expected": "accelerator execution",
+      "actual": null,
+      "error": null,
+      "independent_method": "no accelerator is exposed",
+      "elapsed_seconds": 1.1640004231594503e-06
+    }
+  ],
+  "failed_count": 0,
+  "constrained_count": 1,
+  "separateness": {
+    "neural_outputs": "experiments/eval/swr02-native-raw.json",
+    "benchmark_tool_execution": [
+      "experiments/eval/swr02-tool-math-raw.json",
+      "experiments/eval/swr02-capabilities-raw.json"
+    ],
+    "this_report": "direct engine conformance only; no neural correctness credit"
+  },
+  "limitations": [
+    "Code execution uses user/network/mount/PID namespaces when available; filesystem isolation is false and is not claimed.",
+    "Quantum execution is a local Qiskit statevector simulation, not QPU or cloud execution.",
+    "Internet results are external-service observations, not a local mathematical conformance requirement.",
+    "No accelerator or production hardware qualification is inferred when no accelerator is exposed."
+  ]
+}

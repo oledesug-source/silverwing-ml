@@ -1,0 +1,1249 @@
+{
+  "schema_version": "swr02-training-subset-v1",
+  "source_dataset_hash": "39bddd05557f1ee1ae37751687e0126eb5a6bc18223486bf29783e2340cf9e7d",
+  "subset_dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+  "subset_manifest": "experiments/swr02/training-corpus/manifest.json",
+  "counts": {
+    "train": 256,
+    "validation": 32,
+    "test": 16
+  },
+  "tokens": {
+    "train": 60017,
+    "validation": 7261,
+    "test": 3673
+  },
+  "verification": {
+    "ok": true,
+    "manifest_path": "/home/user/silverwing-ml/experiments/swr02/training-corpus/manifest.json",
+    "missing_shards": [],
+    "split_errors": [],
+    "recorded_dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+    "computed_dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+    "records_checked": 304
+  },
+  "selected_records": {
+    "train": [
+      {
+        "document_id": "swr02-math-arithmetic-00201",
+        "content_hash": "07c21df9ce8d5b4ab0435563806feea448f16b3ad890053fa6943a8b268106a9"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00110",
+        "content_hash": "dfc411a9ebb58e11cd3ac0311204681939c577521cd0d13e963eb3222237a7b1"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00025",
+        "content_hash": "46b65b6d301e76b6b2fc6712db76897c365c0474eb39baffd5ea313019275600"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00113",
+        "content_hash": "58efe8466f8d3061dc519c763546b5f283f24e7f874866c97d00ceda30542256"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00213",
+        "content_hash": "f0659912b39886a39e6e4b1dd573fcfee9c3ec72676897b9bf4de47bbbadb1ee"
+      },
+      {
+        "document_id": "swr02-math-geometry-00263",
+        "content_hash": "4ddae93bce772349d62d47c01b632d0eda39b24ea405e10708611bf085aa8642"
+      },
+      {
+        "document_id": "swr02-math-probability-00247",
+        "content_hash": "f222833c71afd3ab2c2d9bb7029022ac7dccb02213ed3acdf9507bf4a46c823d"
+      },
+      {
+        "document_id": "swr02-math-algebra-00243",
+        "content_hash": "190c29c3b5016a8a970583bb247dfb89f18ddcedb60a46dc8a2d14a59c7e4b29"
+      },
+      {
+        "document_id": "swr02-math-geometry-00065",
+        "content_hash": "665a1bcb61134c13baaec0d40222821c325141e75ac94b76f89198643df678e2"
+      },
+      {
+        "document_id": "swr02-math-integration-00229",
+        "content_hash": "28a52d005c00a743917a2e100bc137eb7c15a00ec0d4bddaba49b50e93fc52e2"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00256",
+        "content_hash": "0a8b1d5f51f369d0480f000981e008e4c23d9600daccdeae7b4f099b642165a0"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00088",
+        "content_hash": "c6f22f68bf486eb60d020ad86fe9c5e420ba96c62868d6a19c244105106bbf59"
+      },
+      {
+        "document_id": "swr02-math-geometry-00008",
+        "content_hash": "a60f5f61c82a5f0ddeff0a9c30bb20e61379870da21d7f8fddc3320493c7aadd"
+      },
+      {
+        "document_id": "swr02-math-functions-00000",
+        "content_hash": "85c36d957a4327db44d1a1479b796dbc5db2b5ae334a6919d8927b3d9c6502b8"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00284",
+        "content_hash": "f0658e52fa34951f5bda9d54b791d27521d2adf7c830d9dfc20f2c22d52451ed"
+      },
+      {
+        "document_id": "swr02-math-algebra-00206",
+        "content_hash": "491c214a66c1bff8acf82937b1fac6eae5ae7cffed15446cbe72c6e1b85e42b1"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00118",
+        "content_hash": "c67b3c028c805f32a433e550f371d8f7b98dc226a5d25bbda366d4af00044243"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00222",
+        "content_hash": "2ea7482536c64149b8ca3c28490a6f11d4d005f7dcabdece11f60f5ad6112294"
+      },
+      {
+        "document_id": "swr02-math-functions-00104",
+        "content_hash": "df154c041a1679bd7ef12706f3075c44f368c18839162a4092d83dfe82efd703"
+      },
+      {
+        "document_id": "swr02-math-functions-00182",
+        "content_hash": "34b01e40b18619244669ce6eadef5af0acaa0fcbcc47ffc2bada7e0eacf184da"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00041",
+        "content_hash": "ddf1c9cc58be05481992ca24b35f26944895cb70464294ff33723ca2b631fd31"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00080",
+        "content_hash": "061affbac527bbab27b9ae53a6ee4e5a7a89d923e71af951f61b023a1811650e"
+      },
+      {
+        "document_id": "swr02-math-functions-00133",
+        "content_hash": "5a2d1fa1efec674860e63acbde0ad4e5812fcb415b69d8e55baac0d470e0ed94"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00220",
+        "content_hash": "f3ff32cf640047b09f2dda4fb40646cbcf71af0074fa5fb373a5f35997e6a62c"
+      },
+      {
+        "document_id": "swr02-math-functions-00286",
+        "content_hash": "78e82d7ef128fa9ad10f857970299a4fc4bfc5269131e98ab3a024cff2440bc2"
+      },
+      {
+        "document_id": "swr02-math-algebra-00054",
+        "content_hash": "dc494ec273717ea34633457ef8c227332d48ba80a3a5b4ff4cfec57c8c8950e8"
+      },
+      {
+        "document_id": "swr02-math-probability-00045",
+        "content_hash": "105f3810569c888260cd1633a143025da472f2d2eb8f373ba0255dc23451658a"
+      },
+      {
+        "document_id": "swr02-math-algebra-00008",
+        "content_hash": "84170c23b8b16fd32eaea58e82664aae78f4cce3785334f4399e5f1efe4bbde6"
+      },
+      {
+        "document_id": "swr02-math-algebra-00256",
+        "content_hash": "e6c951ed36602602a34291c5bc9f13dadf68620b07799419d0a56caed82b122f"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00293",
+        "content_hash": "f5f8dacd59e34881d4d94144ab89d2ce23b813e238c4bd76b6424a2a51b0b0d5"
+      },
+      {
+        "document_id": "swr02-math-geometry-00020",
+        "content_hash": "3c6b9bc0107c3b760deec1116413dfd918f8c7221993cef8a49333bf43a94dee"
+      },
+      {
+        "document_id": "swr02-math-probability-00215",
+        "content_hash": "e430ed20931c55572fd67aae40a1ba2fdf55d17551f86acf394bf66a705f37e2"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00268",
+        "content_hash": "254b53c694b793c2482de2d832ecadb3633da9ee7bdefbfd7be3920d4f665654"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00122",
+        "content_hash": "e3c3758a0a052943839df0abae0dbee09de0c6d0cfb1eb2550034b04582f1aaf"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00077",
+        "content_hash": "ef973f4524d2c221f0688ef0af50a64bbb7746045fb5c20b1f61b5342f59ca0e"
+      },
+      {
+        "document_id": "swr02-math-algebra-00229",
+        "content_hash": "730f05d02314c54a6f1b2953dc84cd61eecbf58bff36b4ed8b38784b3ba59eb4"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00333",
+        "content_hash": "4d3dfc09b01aa5ec932cd9c66d5e7017aac7e4ca34496acb604dd4815822e8f2"
+      },
+      {
+        "document_id": "swr02-math-geometry-00261",
+        "content_hash": "ffb74599d61ae5e13f50dc0f9824bccd625b2938df161bcb4bc45accbe7d71da"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00065",
+        "content_hash": "acb20147a7257d4ecc48c0870bf7786d4278a681f5325951aa3ca8cb9016d3a8"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00010",
+        "content_hash": "8a9174861338efec47ddcca53528b344466dac7dd19ccec81a569da1cb0374f0"
+      },
+      {
+        "document_id": "swr02-math-algebra-00067",
+        "content_hash": "5756ba86dab939c76e0d72ac3c38143636de7bc03a32fc9be98a396bd34d495d"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00036",
+        "content_hash": "27daf23680a1f6acce4bf465bff503bc46069ab2401fa43d8044dbb5c5fb7d09"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00226",
+        "content_hash": "60f5db0b3df9a6f3e79a370bbf39cadb3d48aa2a66d14c99ebd336471548abc6"
+      },
+      {
+        "document_id": "swr02-math-geometry-00269",
+        "content_hash": "32bf7b020c1b3fac64818b4e2cb76d149b332fa545db450c2f7ec02f1b5b8440"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00000",
+        "content_hash": "c884d38a5f3d222feb46d71e654472d4c205195f392b5345df3a0c03918bca20"
+      },
+      {
+        "document_id": "swr02-math-geometry-00277",
+        "content_hash": "1698f0048f73f2b5ed6170dc9cc364058d31d71196952442dc50f2adb16c59f4"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00040",
+        "content_hash": "8e6ac9a3d73896aa22c97605238e3b5e845b4209df53ba9c8b83a82e16e2d600"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00114",
+        "content_hash": "5ab7f617e04a274290ab6aef3f2aa14ce2374659062c6498cb91fa311714c40a"
+      },
+      {
+        "document_id": "swr02-math-probability-00083",
+        "content_hash": "34be771ff8d098202b0c734fa884f71b78344863c7dccc384ce2be3c5c1a1dee"
+      },
+      {
+        "document_id": "swr02-math-algebra-00127",
+        "content_hash": "f1c1c94e075d0c4fb5f516b38143530b699d2f925b884549707bed28288f5e5f"
+      },
+      {
+        "document_id": "swr02-math-geometry-00136",
+        "content_hash": "e9ea0f6b75e1070edc8e7505c0c357c269f6a6dedde2a083f387d33e6d8975cc"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00000",
+        "content_hash": "4dfb607eb014ccca481b8803d3c222ecbb0076f48cce45b36b2a951e9aae94ad"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00322",
+        "content_hash": "5f77acfd029f930b2ccddd0a22939d84467a82e638b1233ab56f2d88c305d9a4"
+      },
+      {
+        "document_id": "swr02-math-geometry-00070",
+        "content_hash": "45d0949e5da762cad6d64673f6f416abee157d06110d5cc26856442ffe68d00d"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00150",
+        "content_hash": "27d4580be5e41b451eeae1411148f14c8d5dfa0ccc974c9a1dbb77fbd3997358"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00071",
+        "content_hash": "8d35decf553e1bc6e8fb236d91f235ffc70d18423951d69dfbb556293ce15f99"
+      },
+      {
+        "document_id": "swr02-math-algebra-00172",
+        "content_hash": "9eb9b60a70050bd6b00294afb30e8592554df703eeb0f05528375f361201d31d"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00191",
+        "content_hash": "aee14e671ac10e4272f99f8017786200c681465eefd3683b32ec8dd201e8da45"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00218",
+        "content_hash": "f0e6dae603f07f61db2ff5eb7da93d9801adaeae904cb7d571c989f06763f365"
+      },
+      {
+        "document_id": "swr02-math-geometry-00232",
+        "content_hash": "9d89dfc1c64f0134b46ca08c6422fedf693eef7eb16d08547ee8f0a45ad897f5"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00062",
+        "content_hash": "f5d2140fd112f2298038bddf03e35ba267ff645f842cae36cdf23f24655b31a4"
+      },
+      {
+        "document_id": "swr02-math-probability-00292",
+        "content_hash": "f22c61dfeddab085127c6d51bb047ebb4b4faf0bd91e9766c81307f32cad07a0"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00015",
+        "content_hash": "b2c8bd66aba47d380d6261a647388cff24308b5da5365ddec8ecc7178c53f27b"
+      },
+      {
+        "document_id": "swr02-math-probability-00094",
+        "content_hash": "bb591819e76ce3226b252ad8c462730bca076b6c70930673fc83dfa2030588db"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00271",
+        "content_hash": "e4bef2c4deb245f680651fea95adcb4078d879cee371d469169135aa0a6bd10f"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00202",
+        "content_hash": "75d4648d669a46bb92511179bde73901799ea5bc49614e4a7f433d2e6dfdb002"
+      },
+      {
+        "document_id": "swr02-math-probability-00136",
+        "content_hash": "48f5ebf45308b9b79c0e74c6feb99a8a2e460fb17b0d98423333be4a67f4c110"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00125",
+        "content_hash": "d5d2113e49b9003ca9ca2f73aecd7b1c3196fd9cd62539c8da84898503494244"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00107",
+        "content_hash": "be13a51c138020047f014a47df731e36f1e289b5b5da1af3f5ddfaffc3639e53"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00004",
+        "content_hash": "8559930edb06b1bfdd75a386015f2d30dfce98291f5d954aa6c97d75e062631d"
+      },
+      {
+        "document_id": "swr02-math-integration-00234",
+        "content_hash": "f199a577c37726db5ed692f7b3ccf9e1c7b6f9385e1fbb86a54ee99c7d3d7418"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00105",
+        "content_hash": "36ee42c451a0af47e3bb8fc0749bc4de4a05fb384fa1c54cc09dcbc54724eac7"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00130",
+        "content_hash": "ad115812b092a29cc1a89083229988583a8440ae31458749fdf6d847389b8c08"
+      },
+      {
+        "document_id": "swr02-math-functions-00097",
+        "content_hash": "e33a523d1ae5337e34e9624ae97f48794bb24ae729a30d3b446754008ec8870e"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00089",
+        "content_hash": "cde4daf35085ac5ee0e1213b97a7e6b69e43ce6378886e7b15360a3d41f94974"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00048",
+        "content_hash": "55e2d329f5ea9855ad02322012987321ee7788ce3f765ffbdd83840abeec0035"
+      },
+      {
+        "document_id": "swr02-math-geometry-00247",
+        "content_hash": "b6032ec41ecc2d874b52ac1962985cd79a7c6d89aac0dbe2380ccdbbfae202a5"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00150",
+        "content_hash": "c57dcb8a065047a1fcf198b1b716bb9c34665d1df08b8c6820b916f325954e1d"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00096",
+        "content_hash": "b4308634d54e590f942d958bcce53e46237801d2e807e4ff4dbe256372beb308"
+      },
+      {
+        "document_id": "swr02-math-functions-00138",
+        "content_hash": "81e002fae264ce9d10886d5524bbfe2c8afe1e15b5f57210c84d2c58f15872e7"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00157",
+        "content_hash": "b2461cbdd6421bffbf3c7341bde4003e81d6d08b4e9adcfceeb00baeb184f38b"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00263",
+        "content_hash": "e7724c7ea54e1075bb958635d7807568c5ca32d4b438d2418106b3a5b1cb78cf"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00238",
+        "content_hash": "1f6ab9f844ef670e723d82322ad47778c038126e4a696af20c226df177cf0a5f"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00066",
+        "content_hash": "b53f11e2b51c33dfa36440990f6239c34b9af7283bd9cc81808d3d0a30966e7a"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00197",
+        "content_hash": "33af888e8f83328b787365996a1aca238db17a6a30b6fc9d401061f559fef38d"
+      },
+      {
+        "document_id": "swr02-math-integration-00129",
+        "content_hash": "0cac8ce0aac835fdd38f5087f5d31055e1a432c53657cb378e821fd61dce610c"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00290",
+        "content_hash": "d1761a64d3efc2877bc7c4d321eeb8b5dfd49ee2f9446d47c71e61061a12bc0c"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00193",
+        "content_hash": "eb33b2f1a5d016367cabe2544051f1e4089161def423a80d2d8d80665c0a93d1"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00153",
+        "content_hash": "836acd10cbf524535ada33c5de88ecb98fafa118911c031389e0be34d4351e21"
+      },
+      {
+        "document_id": "swr02-math-functions-00152",
+        "content_hash": "42c704d59fce95dcb054171d5f7946241b887904b9b34040dcc23aab4bb67ded"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00059",
+        "content_hash": "3e58e65d042f1daa70aaa290e860371aec8a1aab60ad9f9b7419092373cfa86c"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00134",
+        "content_hash": "dbc543091935abebd24c4a504ff39c94c66efff948a599d3b63b4f0b23548a31"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00138",
+        "content_hash": "3053da3432a5fcfd0f7d5fd839623b37edd3356361b055aa8525efb43de600e8"
+      },
+      {
+        "document_id": "swr02-math-geometry-00297",
+        "content_hash": "806b0a614572249e47dadc8f7b26a3659d462d2feb3391e699080d42b6a0231c"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00076",
+        "content_hash": "af3a60b8f0aa67ee44e5581ed673aa9415f5007280c22c6a7b9297b7e77e7be0"
+      },
+      {
+        "document_id": "swr02-math-geometry-00273",
+        "content_hash": "a7bf71a13b6b529b148722e6e65acfabaad51422915e039ddf7c3c6e62fc7333"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00125",
+        "content_hash": "92476991f14a71a52033e6be5305bfb64cc0ed0db2bc256ea751d9908622fadf"
+      },
+      {
+        "document_id": "swr02-math-geometry-00199",
+        "content_hash": "b2eaf59b63184e34744a08ef7abcecf53f6c571a23f3b4ab39a1aa4359074272"
+      },
+      {
+        "document_id": "swr02-math-probability-00050",
+        "content_hash": "c5c84a9be764bec1f81e479e0f02225fe04f95ef7499981dd9b2ce55553b4a5d"
+      },
+      {
+        "document_id": "swr02-math-geometry-00215",
+        "content_hash": "bf8c092c3c5805eafee6adb34936592afa992357e4c548f1f96890777d180502"
+      },
+      {
+        "document_id": "swr02-math-geometry-00290",
+        "content_hash": "c914ec16a1242ad3f4c5647b926dfa4afbf16ff8763f84980fdca1ca7e578e24"
+      },
+      {
+        "document_id": "swr02-math-geometry-00147",
+        "content_hash": "2a2657d68e4c0699892e9e4076fbb15fcd31f341b77287fe50606a4b375889b5"
+      },
+      {
+        "document_id": "swr02-math-probability-00072",
+        "content_hash": "42204bd7906aa1bfc436c12895bdbabd3bde66da0d185535da5f2142bdb7b3d2"
+      },
+      {
+        "document_id": "swr02-math-integration-00155",
+        "content_hash": "4625cc14fe2257dca8501175e5753f378dfe5b92c85f659cc17b71e61356c1d6"
+      },
+      {
+        "document_id": "swr02-math-probability-00255",
+        "content_hash": "aff930e901d6fee424dc29261f9f9efd6b43e08234fa452968d4f2598a0f8435"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00027",
+        "content_hash": "951ddf2950e4ac4ed1c09b6b2dad23b672121b28e554686126e1fdd3f2e68c90"
+      },
+      {
+        "document_id": "swr02-math-integration-00008",
+        "content_hash": "365d1b01309d387f788d744e91e191c9fc928e381dd51e88045aee203296f111"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00231",
+        "content_hash": "00803cc2308c0314358445cc600960d2cfe955fd9423eeb431fd77ca5f77f4bf"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00262",
+        "content_hash": "bc0003c0ad3158be327940710819edadf02d2ebf617827f48d8e4b1d5c794f5d"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00033",
+        "content_hash": "2b14dd2e9ced397fbc6abb5247047319efca5286abbb16213e1399236adc6b0d"
+      },
+      {
+        "document_id": "swr02-math-integration-00111",
+        "content_hash": "0172ade8592a7bea5fce6780d8a66b34ef044a7930de12435f773eae1aa02aab"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00268",
+        "content_hash": "bc20f41c22e39b23782d59fa7f0fe24b12886a5039f2a437f06535b539782fb8"
+      },
+      {
+        "document_id": "swr02-math-functions-00242",
+        "content_hash": "dcf4b024a219313ba25be164bda3b07183766d07452a3e169bf7ad75824f4d71"
+      },
+      {
+        "document_id": "swr02-math-functions-00009",
+        "content_hash": "eecc1279fe8d25a4ac7109492cef56434823d0de780ee210e6675855643d1f7b"
+      },
+      {
+        "document_id": "swr02-math-probability-00000",
+        "content_hash": "87be5a74006fb61739eba65ddeec46607151c52634eda30fd4d67ad70dcd4a2e"
+      },
+      {
+        "document_id": "swr02-math-functions-00099",
+        "content_hash": "93128a21101a41dd1923e666a732cc6b1ed362b43a986b79cff95cd4f495a3d9"
+      },
+      {
+        "document_id": "swr02-math-algebra-00210",
+        "content_hash": "b76832dd7df47d2182b8bc0d695767b3c534229eabef058625604aad2df93969"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00022",
+        "content_hash": "0815cc13729d45c68c2b1c74d7a872eb385853204705825b21d04da7d9eeee9a"
+      },
+      {
+        "document_id": "swr02-math-functions-00296",
+        "content_hash": "3990a0ecbc9f36d2d4476cf691dc60f47129447af14de0a425fdd231a5305665"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00054",
+        "content_hash": "1454115f3ecf0b846cd43ba45b6dbf0c5d21fbc5ccebe8d67fcef5dfbcc3220c"
+      },
+      {
+        "document_id": "swr02-math-geometry-00046",
+        "content_hash": "ef61b94f3d845ec888679b47152461a7caee707673847a91856f78a1a52bec14"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00289",
+        "content_hash": "221cae0ecdf7ba84c1996c7cf29bf27cf8357ca5a69401d7bf61d14708c67ede"
+      },
+      {
+        "document_id": "swr02-math-probability-00189",
+        "content_hash": "6b1ccc0a1cc944e2e8e4e16551217bd4c947021b1797633c1da428fbc672bfc5"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00151",
+        "content_hash": "7fe95829bbb530f03950cbc8d8c067c243b9905e9394a50d2b2d6180ac0f4a44"
+      },
+      {
+        "document_id": "swr02-math-functions-00280",
+        "content_hash": "5266ccc2e8bdd6d0eafba47864916b9d4527326b4564026c1f459463b82312ef"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00280",
+        "content_hash": "73c444e6bcfa549889d91d3e69f7b0677232a1073335b0550c4d092e4f997d73"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00134",
+        "content_hash": "88d162618b7cf1f81ebac28f37643803af5e7c970827220562de662679682e31"
+      },
+      {
+        "document_id": "swr02-math-geometry-00253",
+        "content_hash": "41991d3d6491903a1e0a299db6d26285f98cffdf2f1cdc224a4dcd24dfd4ed58"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00178",
+        "content_hash": "f693767edc270a7f5213ab4de6b59109fcc9f39cf2c7ebb88bd6339c072115df"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00247",
+        "content_hash": "cfdb6f49f42b2bd9c352c30848ab5d8325bebb35209887e69ee4f424463e4ded"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00237",
+        "content_hash": "a96a08082ef8039a00f532968c2f2438875f0f01250f72aea950d831a6813c80"
+      },
+      {
+        "document_id": "swr02-math-algebra-00079",
+        "content_hash": "31a7f0b71ee95b66abdbd3f0035c8415c94a6c46ab6cbf0a69380eb6489fe862"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00058",
+        "content_hash": "9136d0547fd9dd986983366461e505ef0bc13df3af063f22c741f53e992a6550"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00056",
+        "content_hash": "b3934b0c9f2a5ef2491049ad9ac940119c3708f571b81e158a86b50b5d4b6ecc"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00082",
+        "content_hash": "d78148a9d17c4256a46a022c9c39d58e370333cd02382dff92667bfb456e2dc3"
+      },
+      {
+        "document_id": "swr02-math-integration-00194",
+        "content_hash": "c4cc9508b9fddb35094a81b9e77fd6f928630ebe132346c0d87c29327fb2ab45"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00103",
+        "content_hash": "324895a31c73498c649fbcc9e97fcd2e03f81429188b942dcfe4270a5d3990ba"
+      },
+      {
+        "document_id": "swr02-math-geometry-00112",
+        "content_hash": "4c8c7791785167fbb91d2a136fb3d6b8eabff1a4f0669a75c57ddf2505a39a8f"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00249",
+        "content_hash": "b8fabcfa72259447774fbfbf17ba46985119fcb61d77c157a87f9218906f9a3b"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00336",
+        "content_hash": "97b9c5ed4b75e05fc2a5f1bd39ea61c21fdb4f3596362a71d92a58b738af6377"
+      },
+      {
+        "document_id": "swr02-math-probability-00185",
+        "content_hash": "a8b55bb34fc9d5c98d8d3bc3eeec6afb40e3f772e2760935914ea36ead04c67a"
+      },
+      {
+        "document_id": "swr02-math-integration-00039",
+        "content_hash": "fe71283d62caed47c73bb79c501642b17070827ad9ba97a2eb1abaa0a6f9fafd"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00228",
+        "content_hash": "58cd394cdf38b64c209330644d9fef788ac359a91e5f910b30f30b02db3dfb71"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00142",
+        "content_hash": "f6d2fc1c467dfafae2f6642ae767049d8726e1793e697da6e7c3cf902ee828cc"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00209",
+        "content_hash": "8245f1dd960534f24d459afc89834a1c863ab17399e5fa4bb7ea0434923d496d"
+      },
+      {
+        "document_id": "swr02-math-geometry-00294",
+        "content_hash": "e6f29cdb960c43a5b23e57df9a432f74142540972233e51d3eb58d11f47462c8"
+      },
+      {
+        "document_id": "swr02-math-functions-00031",
+        "content_hash": "b5183f0cbe56dd4f1f20779a1825581467af739425cdf31afcba6d3e8ae53406"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00050",
+        "content_hash": "dbaa735d434022d58c38b8b116bd55d0a338ee962b991f4d675276ef601843c4"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00169",
+        "content_hash": "226465616786cf5c6263dabcc1f0d432f9f1ca9827fbb9c0b926ec6f40693953"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00297",
+        "content_hash": "b77130da30f3f541eca3d631cb79f3e1da2047a53aaf5c569cf706d9ff108732"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00087",
+        "content_hash": "98b6676ce02ba1181039a21c6bae4d10f043900f77ba9419053d63307b1fd489"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00035",
+        "content_hash": "e64b271a951a928cb3b8cbf78e8fad1eb117fc8e9452ad35930fd963f87b8804"
+      },
+      {
+        "document_id": "swr02-math-integration-00050",
+        "content_hash": "7f50c5544ed9905692f8175091dbbd2f41175ca242e82241da246b21fc4fe7df"
+      },
+      {
+        "document_id": "swr02-math-functions-00198",
+        "content_hash": "cc69799922a6d03dd1d7e02d1da327aba15eef16c883c522e3e0550fb8ea584d"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00255",
+        "content_hash": "c9eb7af4bb8d96af23b1cb772d9a26122eaf19277872a04ec72fcd32d76f2cd0"
+      },
+      {
+        "document_id": "swr02-math-probability-00129",
+        "content_hash": "ef941513abd75aed4f6e8ab0a796d25b18542cc9d45711ad9cb31331eab46ff7"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00245",
+        "content_hash": "88582223f5ec9c1e64938db8e3ef734f33bc361850a643fad4c7f108dd3df7d7"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00270",
+        "content_hash": "a7826f2a19647a2024da09e9da19074b4605a7db4c714b8d43740331f69eb841"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00041",
+        "content_hash": "bd983713b7f31220c85cdf003aa1c267803736bf5cc13abe103f29cad0ec2040"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00206",
+        "content_hash": "aff4596d3c0a9380cc2e9df5e840e3bd399c8d117996b07e0d80a02539fb3b84"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00248",
+        "content_hash": "7e9a6ee86b26ee92cb129cad8a4e40743986def8eb17f4a08391fa06d5ae7bf8"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00221",
+        "content_hash": "dd397beaa89967b0bd5d9495076c2ae8df359eab5d6ccfe15667c26b171f5dd6"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00028",
+        "content_hash": "2533d36a47e8f892b293b18bee69d2d9092ae00ce09788bfa0cb3b4982500d93"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00054",
+        "content_hash": "72eaec982a75242f2dc61129ee82c43dd2fb8940fa86702bcb2e32482e2e9ea8"
+      },
+      {
+        "document_id": "swr02-math-functions-00202",
+        "content_hash": "2950003149edac81fe944ddbd63df590a697b0871685bed86ac9a08a0fe1f389"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00045",
+        "content_hash": "e97e16b6a1c2f0dcc158ed737891c54f9245b57ef56308342f4d1db8fecc7b61"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00159",
+        "content_hash": "dc5ec2e24bba2c4a573f564662a9c4325e875ad6c41c7c884d40d6f607526f3e"
+      },
+      {
+        "document_id": "swr02-math-integration-00012",
+        "content_hash": "5c5fa53f5f671e59be8ba177e3dee0fef8eeb0667ccf4e6661c76d64a68f741e"
+      },
+      {
+        "document_id": "swr02-math-probability-00250",
+        "content_hash": "d7d8dedb425ac31d46745231b8f572925b80c6e1223b75d46d5bd5534d1f6053"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00334",
+        "content_hash": "6c712d64063b3aaf613ec6918f6624b12dfb996a262e89b874d9dba38bd6c1a2"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00140",
+        "content_hash": "10723c66750735d870b0f6fa738143e4ffd6837acc5dd915a1ee8c971d09f484"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00115",
+        "content_hash": "808b211cdd3ee43f79c6e5230cc906d9f8b454510542704f97f154c2531c18ec"
+      },
+      {
+        "document_id": "swr02-math-algebra-00293",
+        "content_hash": "08c84984c0ec90d3ebfe160c18d1f27978de33a54314979578f8c1acb8813fed"
+      },
+      {
+        "document_id": "swr02-math-probability-00061",
+        "content_hash": "3cc23241e314d2e62a7956c56d4e30108e738d94218beadd7014828ac2c4c198"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00118",
+        "content_hash": "5cb572088ade6c4163caf0f4aca12edfc64f4c975d728e8e2fdcb439d469ba9e"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00288",
+        "content_hash": "c51c5388ce6c7e830184d12b938d24036a2676728893624d966fe9655a9a9aa9"
+      },
+      {
+        "document_id": "swr02-math-algebra-00327",
+        "content_hash": "4c9c49d4c73af713a53157a97e27c46ad044f08895e5b21912173f80b28030a9"
+      },
+      {
+        "document_id": "swr02-math-functions-00183",
+        "content_hash": "25e732b26c99d143a7c1a975bf128af04ddca73fb667303461601d0d3d66cd76"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00050",
+        "content_hash": "ad26c5c514b5139cea956becb42d8ea52c61d357fe5e14585a8304a225e7028c"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00172",
+        "content_hash": "b327a2071a2242a8e6af8d0f44c5d767aa9276848396baf6d8d71651456e6c36"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00152",
+        "content_hash": "810b2c53e69ed148da464b230832f871e512f17ffc22125ae2831cf0b8fa7ca0"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00296",
+        "content_hash": "7a7d8795bd9c391d877dffd71d38af475743b6177ca00b22eaf328602f184a13"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00214",
+        "content_hash": "727df90555195d0bb516565e375fdb92f327794607942581accd2df662cccac6"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00253",
+        "content_hash": "6362d6fd83ace181858e60d01b5b1f916c2eddf6d57e8b500ad1970ac886acb6"
+      },
+      {
+        "document_id": "swr02-math-integration-00321",
+        "content_hash": "1462a5aa3c403cf1a3b9d4a94e618ad6d8a3de8fe716bfda63eaac751a2ec705"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00267",
+        "content_hash": "a47f491dac956db89b7d090b6432a2a20177ad3ecb4b5c6da32b8e0f12a025bb"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00349",
+        "content_hash": "b9c52451e68da42486944518b5b3318fae0f6098c1329cc15de27d0d65f95945"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00156",
+        "content_hash": "707e1912e32c3d93a43cd5d88750d8d6201d6aa696aa20acaab9347dd2a0606b"
+      },
+      {
+        "document_id": "swr02-math-functions-00036",
+        "content_hash": "c5026107248ecd669f429037ba20a45bcfbeb8f2f4d70539055cc33b5df62c09"
+      },
+      {
+        "document_id": "swr02-math-probability-00097",
+        "content_hash": "af53e91f0f170510021b2161817350ff4c0d543d7261bbcfb866681519b064ef"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00261",
+        "content_hash": "711f1f337d7cdfbd87cc76229973d8dc6de83e3736c5bc648a1baf202effb010"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00146",
+        "content_hash": "dc0f34eba2a94558aaf50088a6dbd43746c1ab755f145481fb4ab63b922eaef2"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00037",
+        "content_hash": "4752eb72a73a54db4d724585c2253a8f3a0a4b73b9feb0d48ef031cf743b1654"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00242",
+        "content_hash": "3d8a8dc0b25c1832e85a51a97e2339615a5ae90ace84135c7669bf02095a01b4"
+      },
+      {
+        "document_id": "swr02-math-probability-00225",
+        "content_hash": "94363e6e12fceadd64a0787f094cb0b59550843e6bac58ecb520232dbb5a150f"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00182",
+        "content_hash": "edca0329aa4e19976a3009268d3c5ad631a4a9a091e8f9caae82bd12a0e55b21"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00171",
+        "content_hash": "2cc6fb178fc250edec9b8e1a71d74a29ad0bfd064e5e8078f9c6c39fc6c8cbc8"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00129",
+        "content_hash": "bb8bb319e56bc4ac1865be1c33929caf168b4c0c19978498c98ac8e45afa5d25"
+      },
+      {
+        "document_id": "swr02-math-probability-00116",
+        "content_hash": "e42966892fda1ea65b5e4eb1596f38266bc20635ffea5b217b77e5f048c36e40"
+      },
+      {
+        "document_id": "swr02-math-algebra-00274",
+        "content_hash": "16cf884774ba910fab44699eadcc975e5bf5ec2441a7f2fffe02511547f506aa"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00023",
+        "content_hash": "e1b648f3533ad039709276242926acaa4559cb524fe64a6d6e8e3e3454bf306a"
+      },
+      {
+        "document_id": "swr02-math-geometry-00278",
+        "content_hash": "9d92eec5b7bfd038bef1efc5368ee64a355e288337882f60a9ff75506035916d"
+      },
+      {
+        "document_id": "swr02-math-integration-00079",
+        "content_hash": "f43be95097440a81496c268511261227b1db695a2750af2e9303b2d75b65718a"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00090",
+        "content_hash": "8c92a31d18b02ec06001c013fcf5118ce756201ec313250d56495aab3ed630fd"
+      },
+      {
+        "document_id": "swr02-math-geometry-00013",
+        "content_hash": "fec7320f344038f04dc4856b8e9e898d11ffa5ce38f67f9c311ffa6ca6669012"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00175",
+        "content_hash": "08d703278071b8d20f2ece99b5afeff7f6f080720d0ee7f90de43442f0b65e3a"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00260",
+        "content_hash": "0c5900dd408be0ba6747c6d34c74c46c1db0b44c2502f78de2a3778374f6aea8"
+      },
+      {
+        "document_id": "swr02-math-geometry-00251",
+        "content_hash": "1b605ddb08f969a65e6ee98ffc8fdce44fbab52761373c4ddbe335ab3dc3d973"
+      },
+      {
+        "document_id": "swr02-math-probability-00060",
+        "content_hash": "f1a8c9917f0397eafe012a48b1216bcec1d8a10cf86b4a914dd56a906019e656"
+      },
+      {
+        "document_id": "swr02-math-integration-00108",
+        "content_hash": "e1e903aed92e87ed37ac8670e8cc38a336c458b1ab42351a8b7115f6d1a731eb"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00033",
+        "content_hash": "5a5e36f68d534bcd4f3b5afaf1e6e22f173bd946573b441ef87051f0a39bb796"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00158",
+        "content_hash": "e4009d68038e9d068b20122076f18a49196db6ef988d365785ffdaaf6b2254c9"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00134",
+        "content_hash": "1942743e8115ae14e2529f012f2f1b7477930d3a0d735c6007ea70891151774c"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00218",
+        "content_hash": "bc87c962dd22a7eea4172c849b00f04a6d3f76403f118bb859759d4ba35ad7e7"
+      },
+      {
+        "document_id": "swr02-math-functions-00216",
+        "content_hash": "e8705f8b65f652e072b1658847d006b2c2b3500abc52873e192e14a5785151b8"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00121",
+        "content_hash": "3479ace6c1e516e4fcb34896a4678d1cd22b0530dcc35a323c29a9ad0d684aaf"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00003",
+        "content_hash": "5bd00f2347c54e0555587c16998d3976ea77bf977a552b6be2e492cd1206409c"
+      },
+      {
+        "document_id": "swr02-math-probability-00161",
+        "content_hash": "c27118b02a032371cf27f8712e9c87f8596233a5d2612e5175d4293f796f5270"
+      },
+      {
+        "document_id": "swr02-math-geometry-00005",
+        "content_hash": "e7583d1beb315b08f35a09159879b12ae62fa01714d2a940652c5d90f929a393"
+      },
+      {
+        "document_id": "swr02-math-algebra-00337",
+        "content_hash": "b3625a9ce214ed2f7f1b92971d33d1fc3ff9d3f3951e8d0e7bca045473b75526"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00200",
+        "content_hash": "47088dd8edddb8b21c63e41eeaa4fd6cc60ef4c68b79c1569ef67fcbe5bc451c"
+      },
+      {
+        "document_id": "swr02-math-geometry-00189",
+        "content_hash": "67ab47607e4e5a047c55b5cf117858a6087d0916c927f2ad3fac8683553a21af"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00281",
+        "content_hash": "027817681a25e911c07408093e140f4f12bebe44015ecc8bae5fdc3f6b297aba"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00284",
+        "content_hash": "07f1e451eb96642401bd3451123172d5a9d9f09200f31b4c93fa12dd0c0c0455"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00247",
+        "content_hash": "c19b00b7d3cdbb9215e0d36fa57bf158dfa60c6ef6ebe955fce3549e3a198911"
+      },
+      {
+        "document_id": "swr02-math-algebra-00228",
+        "content_hash": "9a08e65fffc2c2790ef6f7f0cfdd97e8e895e749338b67af518cd70d9f638fb1"
+      },
+      {
+        "document_id": "swr02-math-functions-00171",
+        "content_hash": "6f44d21a3dc0c28e0685071838fd24ebd3d911b1f6728a539525851f9301588d"
+      },
+      {
+        "document_id": "swr02-math-geometry-00075",
+        "content_hash": "23a5fb010f14768e453e2284b50c0eb262a5afb4630b38b9d69291248f30031e"
+      },
+      {
+        "document_id": "swr02-math-functions-00103",
+        "content_hash": "e4e7ade42dd52c7d8d5908e85b6361900ef2dfca583753056822986b991be149"
+      },
+      {
+        "document_id": "swr02-math-integration-00272",
+        "content_hash": "34c32b877c8d743efcbf7f17e4a41c1df60f8ffcfd510147b677e5fe1e45b44c"
+      },
+      {
+        "document_id": "swr02-math-integration-00024",
+        "content_hash": "adc25a1305cec618c707fefd4f97d2d59220e3a261385e7852bdb1d58335e00b"
+      },
+      {
+        "document_id": "swr02-math-integration-00175",
+        "content_hash": "7a819e33a7dc5bca79b99605603d6be2cde288e494d14e1c70781f828ead7679"
+      },
+      {
+        "document_id": "swr02-math-algebra-00170",
+        "content_hash": "2bd8bc9d8fb6876cd76553b4b5ea5c09bd006678c34e917c5812c3439ba16d7a"
+      },
+      {
+        "document_id": "swr02-math-functions-00291",
+        "content_hash": "4fa48ef55c2b1c261ddef821ef0192409b970de024f0c1ca53a163110c04434b"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00009",
+        "content_hash": "4fbaa81d6fca5138704c00f90c0142997c5abc41f4a45276cc5e80a63a172fda"
+      },
+      {
+        "document_id": "swr02-math-algebra-00104",
+        "content_hash": "b1338e3c03a3a00d537405cdf405e6ddebca631d4cb536b3e8d9d9cb8497b97f"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00089",
+        "content_hash": "7e7bf2ed439024a7b1a9ff1ec7c7fe2bc44c77386c85feb37daced98956db9f7"
+      },
+      {
+        "document_id": "swr02-math-algebra-00038",
+        "content_hash": "2bf03dcdea093f2f1d33f4d15978e56d3ce8ce0d061903030d59f38d9dc71998"
+      },
+      {
+        "document_id": "swr02-math-geometry-00174",
+        "content_hash": "466cc7f6e9d79a14ccff6396c7abadb981fc00f3de497f66a84967072f31b11e"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00055",
+        "content_hash": "cc6b5dc7ad09a3d6c0b8a46a1a1b38643f517505ddf3f2fda07e68ab4cc307e4"
+      },
+      {
+        "document_id": "swr02-math-algebra-00288",
+        "content_hash": "8b2d9a35b4dd03c2c290f0ebc32f9d0a591a88e6bb65606555305bb1e769d664"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00224",
+        "content_hash": "7e9e2ab62ea9659ed7a6edb70990239fecd83b26d08bb1d60e528049d7ed4ca0"
+      },
+      {
+        "document_id": "swr02-math-probability-00064",
+        "content_hash": "cf9fc5278d8e1d147b779842eeba6cc3ffce9a1159b3dd17c8cb1964366ae91e"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00203",
+        "content_hash": "f609fed3d87d99a8391ee252139c68cd9ea4f23dead1c124aac5b8167b76b1c1"
+      },
+      {
+        "document_id": "swr02-math-probability-00231",
+        "content_hash": "771d1c0669b68385b63e7879bd9343c6720ac155aec4278c9eaf49064a49927f"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00020",
+        "content_hash": "5a0c447eaf519267a120473647715a1c0f34507490fe2d73d5207013200dbfb1"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00249",
+        "content_hash": "767bad89666caf79f363aafa20c5e60ff67414396aff135b3a1b1272a77781c8"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00179",
+        "content_hash": "cf09e4c95e5f3a0ecc0a3a30bacf2eb9213c628883da0733f7851ebd6944da56"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00298",
+        "content_hash": "44af626d4c6babbc1887fdabe22faf538c84e9947a4715e0496282100e1f9929"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00075",
+        "content_hash": "c6281c78ca485d5143cc2edaf2c12584c1db8f103f29932ea262877c6b69b33d"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00125",
+        "content_hash": "f1540e94a4b86b4104016ff9a352a3509a1544305e8f198b7df83426d3bd1eb8"
+      },
+      {
+        "document_id": "swr02-math-integration-00138",
+        "content_hash": "318e760a5a466af012a7f73f6e2e9e1c2c60e46569200691e2c2e46c150f1b91"
+      },
+      {
+        "document_id": "swr02-math-integration-00315",
+        "content_hash": "fdc33e47a6434fcf10fc9780cc10a8b15d13b3824c49b996e705113c83b3cee5"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00011",
+        "content_hash": "e42ea66fa8078cb7860abc3be6237fba60063c73d9467eb08a2de905cb4d633d"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00100",
+        "content_hash": "268fd80430ccdfde51f0bc58b7f11fc024c5a22f7f1767e9e6bcf846dacdb403"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00140",
+        "content_hash": "1752d0476f05ccbb7735340cfd8b355451255ecc9755256a0d0b7a36080c5205"
+      }
+    ],
+    "validation": [
+      {
+        "document_id": "swr02-math-number_theory-00070",
+        "content_hash": "0f0ee6a37b7635739c1aec402b1689c15b75b759edf82a4b010a1bd303b3a336"
+      },
+      {
+        "document_id": "swr02-math-integration-00034",
+        "content_hash": "8706630912064ba94b78d7a8b459add2b7e01ceff4ae578ec1e149a178188710"
+      },
+      {
+        "document_id": "swr02-math-functions-00200",
+        "content_hash": "ce5c58e2f83015f1fadb1a3edae781fb3573555bffa4ee78abcb6bfccf924bd1"
+      },
+      {
+        "document_id": "swr02-math-probability-00183",
+        "content_hash": "6017fb26b3838964b640b47c72a4aa22a5deac93abb2fd19368dd560ad43568c"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00145",
+        "content_hash": "bafebe844ea825dae63e2cfe6e5127894085fb9d8b2f74d477cff98fccd566e2"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00278",
+        "content_hash": "4131b008e804b7a2a3d1bcdefdc9de1d3dd3dbfa073bf04f39f18905fd440be0"
+      },
+      {
+        "document_id": "swr02-math-probability-00121",
+        "content_hash": "22eb02909c42b455026d8818f8801607037cf004e543cdca25969426f173682f"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00275",
+        "content_hash": "fd6a1374a7c3b8d1f00b22aeb3283af30ee5c3c90b5f47dc0ed1c824bd5d9516"
+      },
+      {
+        "document_id": "swr02-math-geometry-00058",
+        "content_hash": "84b270a11b96176e0a22a9ac065c5b16978028c17ae508c79b299c94e596d305"
+      },
+      {
+        "document_id": "swr02-math-probability-00268",
+        "content_hash": "00778c2e7fefcf02ea1bf79d726974fd15fa67d099e03c3140779a57e79d54cd"
+      },
+      {
+        "document_id": "swr02-math-geometry-00295",
+        "content_hash": "bce3d46729ee86a9484eafdfdbba8ad81fbe22537cad11f2e996b694aff31a0d"
+      },
+      {
+        "document_id": "swr02-math-geometry-00202",
+        "content_hash": "4408f257fb33cd5f44420575978f6eedd0ab593d58762c262424eb7a381a95eb"
+      },
+      {
+        "document_id": "swr02-math-algebra-00152",
+        "content_hash": "ddca4c11f998496aefcb296d2db01eaab08bdcc3398ba2cab89218f923d94e35"
+      },
+      {
+        "document_id": "swr02-math-probability-00156",
+        "content_hash": "b829e76afaa95938003dddbb7591bbdd2745ce07c1988afa63dfd5afa48e60dc"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00047",
+        "content_hash": "e12479aa1429eec37a85f9c5101717abb376304da8e30e0ced0b0af9a8123fb5"
+      },
+      {
+        "document_id": "swr02-math-algebra-00121",
+        "content_hash": "751b8d789218acec70fae4f5a115ec894d18af707c6c2b4bf2c1f007df1019ad"
+      },
+      {
+        "document_id": "swr02-math-algebra-00186",
+        "content_hash": "9281d650ea4838ceca5796b0b9fceefc4651385e5665e10f0d34759fe6c1fdd7"
+      },
+      {
+        "document_id": "swr02-math-integration-00309",
+        "content_hash": "6024fdb93d709aaee247d10ec907484d76de68899413966e6c32d514b932b392"
+      },
+      {
+        "document_id": "swr02-math-linear_equations-00253",
+        "content_hash": "aeb4575c91427f0d22394997039988a52ff792f2859f588834109056328b5b86"
+      },
+      {
+        "document_id": "swr02-math-algebra-00319",
+        "content_hash": "bd8de15fb95bad6b6986bcad770993f26da706be6ffc0d80a98cdcf4e90457a3"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00098",
+        "content_hash": "7f795a97de15fac51bd0e5ae4defc05166a50ddec8332327b8bfa604a1f8fbf1"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00128",
+        "content_hash": "76f27424f7686837b0b5b67167208e95b8ea0fa5d31ed07283dd6999f943d7c6"
+      },
+      {
+        "document_id": "swr02-math-integration-00141",
+        "content_hash": "d7e9a406bd7569b1ff7445607ed04312c98fcef5c7f83c71944b1560f5d6fe98"
+      },
+      {
+        "document_id": "swr02-math-functions-00041",
+        "content_hash": "c46f12402e729359505c3be725b315ed47a8f8dcf5132c9ccbb57419a4d585cc"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00103",
+        "content_hash": "623c908d596123ccbaef8c19ec9b01e6bf4621be9376416a77475c455a7c8ad8"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00155",
+        "content_hash": "9c42259ccce48b706fd62a0ad944d37d80d2fda2d480ebc24babd65781771ef0"
+      },
+      {
+        "document_id": "swr02-math-arithmetic-00085",
+        "content_hash": "d8872922d6f75a91248c88e0346ff2df29fb5057acb19ab085528d1c2f9656da"
+      },
+      {
+        "document_id": "swr02-math-integration-00112",
+        "content_hash": "105376c3c346ffcb49ef17bb16e2e82177c42659ae495204153943d72a9bf104"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00054",
+        "content_hash": "3723d071f044a76086f36a2ae856cc27034ea8bee4fa9db6bb5bea7a0b3c8555"
+      },
+      {
+        "document_id": "swr02-math-integration-00006",
+        "content_hash": "0bd0efc22f2cff6b23590940af778e9d8f92863bf14b34b5f7636ffa4c1a9c23"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00236",
+        "content_hash": "f4a8ab1544c918c840b1a178d986cec30c29acfb33114d859223f16e1b340fdf"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00042",
+        "content_hash": "6911034a841e1831fc65a1baffd94ccc362fe75038fc743f84f727b7f2a2060a"
+      }
+    ],
+    "test": [
+      {
+        "document_id": "swr02-math-integration-00124",
+        "content_hash": "2ab718b1501f6e983fa9f25ee0ecd1eeb3a36016508a3d4a2984ac50fc2bf98f"
+      },
+      {
+        "document_id": "swr02-math-functions-00180",
+        "content_hash": "7e3d7a2eba8045ab49506a5312a1418cbea54b0e84c8777aa4e4ccb3f961a072"
+      },
+      {
+        "document_id": "swr02-math-probability-00288",
+        "content_hash": "e42fc01aa0f30c981423f4546804276942d7a371eae463d05a3c1eb834e5aa46"
+      },
+      {
+        "document_id": "swr02-math-functions-00227",
+        "content_hash": "d1ec687f51148a110c77d48041f5b5e13468fa14e71a61b35ba501378de91a34"
+      },
+      {
+        "document_id": "swr02-math-geometry-00266",
+        "content_hash": "28ca9b58ffaebcffaabb56c8f93361a1868aef856b12b8cf2b44ff353a8f9427"
+      },
+      {
+        "document_id": "swr02-math-probability-00169",
+        "content_hash": "ab57dcf03e222873685ff7d74d52d1b671cb1cc14817128c440815e3fd6bb609"
+      },
+      {
+        "document_id": "swr02-math-geometry-00062",
+        "content_hash": "3d72e0e4c2b9acacd0adb1bc3a5b65129ce40d494b7ac097e234948e9e51697c"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00230",
+        "content_hash": "8875fece60aca8bd5b78680420d26253e8744c098a8839b7692b40e98a33c622"
+      },
+      {
+        "document_id": "swr02-math-functions-00035",
+        "content_hash": "0904e6812d8c01250b909eae389557e588e10f8b31805e107cea88824093e2ee"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00007",
+        "content_hash": "bef2f4ab027f0fd8463b18237c89f3e2089afe285e78da0d1058edd43aa1bb72"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00192",
+        "content_hash": "c0ddb5ab586624f00558173e678f25e60a5f066a4871ab39b0d6d86851ab3426"
+      },
+      {
+        "document_id": "swr02-math-functions-00127",
+        "content_hash": "27efc00c3f9df2ea4c7bc6a580114526120b410ee58d51836dcb76bff857b894"
+      },
+      {
+        "document_id": "swr02-math-differentiation-00319",
+        "content_hash": "88d3bb77007a0fb198c929020ebcf3f00b61757e313ea3753df0cb766cd284a1"
+      },
+      {
+        "document_id": "swr02-math-number_theory-00053",
+        "content_hash": "973dbeee7550f2931ccdf410cf4255334e5ed5aa1fac692f809e71ad7b0d37bb"
+      },
+      {
+        "document_id": "swr02-math-algebra-00307",
+        "content_hash": "8be8b5b2dff29a304c96bf142f7294d792c08376d49c827aaa082b9550aa3bcc"
+      },
+      {
+        "document_id": "swr02-math-trigonometry-00091",
+        "content_hash": "d4bc7c3f101fa440e7f5870de32fbafa6bec4b938d4ff817886e2c1fc86042b6"
+      }
+    ]
+  }
+}

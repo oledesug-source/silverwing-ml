@@ -38,4 +38,4 @@ SW-R02 adds a separately versioned mathematical corpus release, real computation
 - Training details: `SW-R02-TRAINING-PROVENANCE.md`
 - Benchmark/engine details: `SW-R02-CAPABILITY-EVIDENCE.md`
 - Commands: `SW-R02-OPERATIONS.md`
-- Raw evidence: `experiments/eval/swr02-*.json` (generated artifacts are intentionally ignored by Git; hashes are registered in `experiments/README.md`).
+- Raw evidence: `experiments/eval/swr02-*.json` and checkpoint JSON sidecars are committed for auditability; large derived corpora and `.pt` checkpoints remain ignored, with hashes registered in `experiments/README.md`.

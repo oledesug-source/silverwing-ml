@@ -1,6 +1,6 @@
 # SW-R02 — Operational Workflows
 
-Run commands from the repository root with `.venv/bin/python`. Training requires the guarded source paths to be committed. Generated corpora, checkpoints, tokenizers, and evaluation reports are derived artifacts and are ignored by Git; their provenance is recorded in `experiments/README.md` and the SW-R02 reports.
+Run commands from the repository root with `.venv/bin/python`. Training requires the guarded source paths to be committed. Generated corpora, tokenizers, and `.pt` checkpoints are derived artifacts and are ignored by Git; small SW-R02 JSON evidence and checkpoint sidecars are committed for auditability. Provenance is recorded in `experiments/README.md` and the SW-R02 reports.
 
 ## 1. Prepare and verify data
 

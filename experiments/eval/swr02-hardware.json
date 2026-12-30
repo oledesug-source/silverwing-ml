@@ -1,0 +1,41 @@
+{
+  "schema_version": "swr02-hardware-evidence-v1",
+  "generated_at": "2026-12-30T17:30:47.260905+00:00",
+  "inventory": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "python": "3.11.2",
+    "cpu_count": 2,
+    "memory_kib": 4034452,
+    "device_nodes": {
+      "/dev/nvidia0": "False",
+      "/dev/kfd": "False",
+      "/dev/dri": "False"
+    },
+    "torch_version": "2.5.1+cu124",
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "mps_available": false,
+    "accelerator": "cpu_only"
+  },
+  "cpu_probe": {
+    "device": "cpu",
+    "shape": [
+      128,
+      128
+    ],
+    "elapsed_seconds": 0.00032268000086332904,
+    "checksum": 525728.8117489335,
+    "finite": true
+  },
+  "accelerator_probe": null,
+  "accelerator_status": "externally_constrained",
+  "accelerator_error": "RuntimeError: no accelerator is exposed; accelerator execution was not performed",
+  "nvidia_smi_available": false,
+  "rocm_smi_available": false,
+  "qualification": {
+    "cpu": "qualified_bounded",
+    "accelerator": "externally_constrained",
+    "overall": "partially_qualified_cpu_only"
+  },
+  "telemetry_policy": "Only values returned by the local inventory/probes are recorded; no GPU or accelerator telemetry is inferred."
+}

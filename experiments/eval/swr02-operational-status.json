@@ -1,0 +1,59 @@
+{
+  "schema_version": "swr02-operational-status-v1",
+  "generated_at": "2026-12-30T17:30:55.668761+00:00",
+  "artifacts": {
+    "experiments/swr02/math-corrected-corpus/manifest.json": {
+      "present": true,
+      "sha256": "a929208657c7202e9dba157ee138e27f3a181e5f5b1f7e5dcbfd357b335fe6c5"
+    },
+    "experiments/swr02/training-corpus/manifest.json": {
+      "present": true,
+      "sha256": "270c0deb3a40dec2d4a1875da93a0f9482ebac98f06bd239e0bc7139b7233dba"
+    },
+    "experiments/checkpoints/swr02-initial/initial.pt": {
+      "present": true,
+      "sha256": "f452bfca1acfebb757b8821615ebdb1ea7bc80bd2b19240dc458d6f62376a9e8"
+    },
+    "experiments/checkpoints/swr02-native/final.pt": {
+      "present": true,
+      "sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6"
+    },
+    "experiments/checkpoints/swr02-native/best.pt": {
+      "present": true,
+      "sha256": "b689ab49bdd764e77512e01293e04ad27b706c5eb3e987638d03130dc0fde654"
+    },
+    "experiments/eval/swr02-native-raw.json": {
+      "present": true,
+      "sha256": "6043979411ac47401b345fecdb5d7fe516c48a05904b9502342f9341d9fe3767"
+    },
+    "experiments/eval/swr02-tool-math-raw.json": {
+      "present": true,
+      "sha256": "313625448d75cbf4499d323955460a0b58008c7072e96b47bbd65ec7905d41c0"
+    },
+    "experiments/eval/swr02-capabilities-raw.json": {
+      "present": true,
+      "sha256": "489ae1615fb6f8d192322d452a44eebf4321b898bb26930c2732fd30b15ae7b5"
+    }
+  },
+  "hardware": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "python": "3.11.2",
+    "cpu_count": 2,
+    "memory_kib": 4034452,
+    "device_nodes": {
+      "/dev/nvidia0": "False",
+      "/dev/kfd": "False",
+      "/dev/dri": "False"
+    },
+    "torch_version": "2.5.1+cu124",
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "mps_available": false,
+    "accelerator": "cpu_only"
+  },
+  "diah": {
+    "status": "not_integrated",
+    "production_ready": false,
+    "controls_permissions": true
+  }
+}

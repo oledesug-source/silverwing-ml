@@ -1,6 +1,6 @@
 {
   "schema_version": "swr02-evaluation-v1",
-  "generated_at": "2026-12-30T17:33:34.341674+00:00",
+  "generated_at": "2026-12-30T17:34:52.112413+00:00",
   "status": "completed_with_qualifications",
   "scope": {
     "new_training_performed": true,
@@ -105,11 +105,15 @@
     "swr02-initial-validation.json": "19e60961fe50d08dbfee379530e11b8729f5bf254bb965019f4a9fdf7a8b3a3a",
     "swr02-final-validation.json": "ca6e40a48401771026d25f0c8362bd9a023524c9ee5115355d5d74c57c6d42e5"
   },
+  "checkpoint_sidecar_sha256": {
+    "experiments/checkpoints/swr02-initial/initial.json": "ac9872b117ab346ee0d8a8c7017d0d242d98b553b585e4aeba1a04f3a97459ab",
+    "experiments/checkpoints/swr02-native/training_report.json": "27204f5691989fe1ca13c32b971e1e128c44bab4c9c7765691e8ea607bf22097"
+  },
   "limitations": [
     "Native math quality is inadequate for capability or production claims.",
     "Code execution is namespace/resource bounded, not filesystem isolated.",
     "Quantum execution is local statevector simulation only.",
     "Hardware qualification is CPU-only in this environment.",
-    "Generated artifacts are reproducible but ignored by Git; use the registered hashes and commands to reproduce them."
+    "Large generated corpora and .pt checkpoints are reproducible but ignored by Git; small SW-R02 JSON evidence is committed, and registered hashes/commands support reproduction."
   ]
 }
