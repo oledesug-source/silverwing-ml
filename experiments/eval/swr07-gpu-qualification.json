@@ -1,0 +1,21 @@
+{
+  "approval_reference": null,
+  "checkpoint_promoted": false,
+  "device_requested": "cuda:0",
+  "environment": {
+    "cuda_available": false,
+    "device_count": 0,
+    "devices": [],
+    "torch_available": true,
+    "torch_cuda_version": "12.4",
+    "torch_version": "2.5.1+cu124"
+  },
+  "error": "No accessible CUDA device; model qualification was not run",
+  "external_allocation": false,
+  "model": "qwen3.5-4b",
+  "model_path": "models/swr07/Qwen3.5-4B",
+  "model_qualification": false,
+  "production_ready": false,
+  "schema_version": "swr07-gpu-qualification-v1",
+  "status": "blocked_no_cuda_device"
+}

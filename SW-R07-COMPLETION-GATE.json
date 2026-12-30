@@ -1,0 +1,28 @@
+{
+  "capability_gates": {
+    "checkpoint_integrity_and_independent_verification": "not_run",
+    "controlled_improvement": "not_run",
+    "controlled_pretrained_baseline": "not_run",
+    "language_mathematics_science_programming": "not_run",
+    "official_weights_acquired": "blocked",
+    "real_gpu_qualified": "blocked",
+    "semantically_independent_benchmark_cleared": "blocked",
+    "silverwing_specific_gpu_adaptation": "not_run",
+    "tool_and_security_qualification": "not_run"
+  },
+  "capability_qualified": false,
+  "checkpoint_promoted": false,
+  "evidence_infrastructure": "partial",
+  "generated_at": "2026-12-30T20:52:43.625310+00:00",
+  "note": "This is a blocked snapshot, not a completed SW-R07 programme or a metadata-only success claim.",
+  "production_ready": false,
+  "required_to_unblock": [
+    "owner-approved CUDA allocation and compatible runtime, or sufficient local accelerator",
+    "official pinned weight acquisition with verified hashes and sufficient storage",
+    "audited Silverwing-specific training split with frozen-answer exclusion",
+    "independent semantic contamination/near-duplicate review",
+    "matched baseline/adapted raw generations, deterministic scoring, and checkpoint integrity evidence"
+  ],
+  "schema_version": "swr07-completion-gate-v1",
+  "status": "blocked_external_dependencies_before_model_execution"
+}

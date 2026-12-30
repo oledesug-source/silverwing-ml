@@ -1,0 +1,19 @@
+{
+  "executed_model_calls": 0,
+  "manually_constructed_calls_counted": false,
+  "note": "The fixed isolation self-test passed, but no model-generated tool call or execution was evaluated. This is not production isolation qualification.",
+  "production_ready": false,
+  "qualified": false,
+  "schema_version": "swr07-tool-qualification-v1",
+  "security_infrastructure_self_test": {
+    "passed": true,
+    "scope": "infrastructure security evidence, not model-generated tool capability"
+  },
+  "status": "not_run",
+  "successful_task_completion": null,
+  "thresholds": {
+    "successful_task_completion": 0.85,
+    "valid_structured_calls": 0.9
+  },
+  "valid_structured_calls": null
+}

@@ -1,0 +1,32 @@
+{
+  "exact_checks_passed": true,
+  "exact_prompt_overlap": [],
+  "held_out": "/home/user/silverwing-ml/benchmarks/swr07/held_out.jsonl",
+  "production_ready": false,
+  "reference_files_examined": [
+    "/home/user/silverwing-ml/benchmarks/swr05/contamination-audit.json",
+    "/home/user/silverwing-ml/benchmarks/swr05/general.json",
+    "/home/user/silverwing-ml/benchmarks/swr05/manifest.json",
+    "/home/user/silverwing-ml/benchmarks/swr05/math.json",
+    "/home/user/silverwing-ml/benchmarks/swr05/regression.json",
+    "/home/user/silverwing-ml/benchmarks/swr05/tool.json",
+    "/home/user/silverwing-ml/benchmarks/swr05/unified-diagnostic.json",
+    "/home/user/silverwing-ml/benchmarks/swr05/training.jsonl"
+  ],
+  "required_next_step": "Independent near-duplicate/paraphrase and external-corpus review; no training or qualification claim until cleared.",
+  "schema_version": "swr07-contamination-audit-v1",
+  "semantic_independence": "unverified",
+  "short_generic_answer_collisions_not_determinative": [
+    "SWR07-MATH-ALGEBRA-001",
+    "SWR07-MATH-MULTI-001",
+    "SWR07-MATH-CALC-001",
+    "SWR07-GENERAL-LOGIC-001",
+    "SWR07-GENERAL-PROG-001",
+    "SWR07-GENERAL-PROG-002"
+  ],
+  "status": "not_cleared_semantic_audit_incomplete",
+  "substantive_complete_response_overlap": [],
+  "training_files_examined": [
+    "/home/user/silverwing-ml/benchmarks/swr05/training.jsonl"
+  ]
+}

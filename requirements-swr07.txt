@@ -1,0 +1,14 @@
+# SW-R07 official-checkpoint execution dependencies (non-Torch pins).
+# Required separately: torch==2.6.0 or a newer provider-approved CUDA build
+# meeting the Transformers Torch >=2.6 requirement. Do not install a CPU-only wheel for
+# GPU qualification. See configs/swr07_runtime.json for verified wheel hashes.
+huggingface-hub==2.9.0
+transformers==5.27.1
+accelerate==1.16.0
+peft==0.22.0
+tokenizers==0.23.3
+kernels==0.19.3
+safetensors==0.8.0
+numpy==2.4.6
+jinja2==3.1.6
+pytest==9.2.0

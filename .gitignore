@@ -85,3 +85,9 @@ experiments/checkpoints/swr06-*/
 !experiments/eval/swr06-*.jsonl
 !experiments/eval/swr06-*.log
 experiments/eval/swr06-smoke-*
+
+# SW-R07 small metadata, probe, and raw-evidence sidecars are trackable.
+# Model weights/adapters remain ignored; nested GPU work directories stay ignored.
+!experiments/eval/swr07-*.json
+!experiments/eval/swr07-*.jsonl
+!experiments/eval/swr07-*.log

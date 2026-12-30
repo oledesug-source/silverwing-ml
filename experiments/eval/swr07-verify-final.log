@@ -1,0 +1,144 @@
+{
+  "all_checks_passed": true,
+  "capability_verified": false,
+  "checks": [
+    {
+      "detail": "",
+      "evidence": "SW-R07-FOUNDATION-ACQUISITION.md",
+      "name": "report:SW-R07-FOUNDATION-ACQUISITION.md",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "SW-R07-GPU-QUALIFICATION.md",
+      "name": "report:SW-R07-GPU-QUALIFICATION.md",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "SW-R07-BASELINE-EVALUATION.json",
+      "name": "report:SW-R07-BASELINE-EVALUATION.json",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "SW-R07-TRAINING-REPORT.md",
+      "name": "report:SW-R07-TRAINING-REPORT.md",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "SW-R07-MATHEMATICAL-QUALIFICATION.json",
+      "name": "report:SW-R07-MATHEMATICAL-QUALIFICATION.json",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "SW-R07-GENERAL-QUALIFICATION.json",
+      "name": "report:SW-R07-GENERAL-QUALIFICATION.json",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "SW-R07-TOOL-QUALIFICATION.json",
+      "name": "report:SW-R07-TOOL-QUALIFICATION.json",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "SW-R07-CHECKPOINT-INTEGRITY.json",
+      "name": "report:SW-R07-CHECKPOINT-INTEGRITY.json",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "SW-R07-MODEL-REGISTRY.json",
+      "name": "report:SW-R07-MODEL-REGISTRY.json",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "SW-R07-INDEPENDENT-VERIFICATION.json",
+      "name": "report:SW-R07-INDEPENDENT-VERIFICATION.json",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "SW-R07-COMPLETION-GATE.json",
+      "name": "report:SW-R07-COMPLETION-GATE.json",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "SW-R07-*.json",
+      "name": "no_false_success_flags",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "SW-R07-COMPLETION-GATE.json",
+      "name": "completion_gate_blocked",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "experiments/eval/swr07-raw-generations.json",
+      "name": "no_raw_model_generations",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "experiments/eval/swr07-foundation-acquisition.json",
+      "name": "weights_not_acquired",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "experiments/eval/swr07-gpu-qualification.json",
+      "name": "gpu_not_qualified",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "experiments/eval/swr07-security-evidence.json",
+      "name": "security_scope_limited",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "benchmarks/swr07/manifest.json",
+      "name": "held_out_hash",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "benchmarks/swr07/manifest.json",
+      "name": "native_tool_split",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "experiments/eval/swr07-contamination-audit.json",
+      "name": "semantic_review_not_claimed",
+      "passed": true
+    },
+    {
+      "detail": "340 passed",
+      "evidence": "experiments/eval/swr07-pytest-final.log",
+      "name": "pytest_evidence",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "evidence": "git ls-files",
+      "name": "no_tracked_swr07_weights",
+      "passed": true
+    }
+  ],
+  "checks_passed": 22,
+  "checks_total": 22,
+  "production_ready": false,
+  "schema_version": "swr07-verification-result-v1",
+  "scope": "Automated consistency audit only; not independent human review, model qualification, semantic independence, or production isolation.",
+  "status": "passed_blocked_snapshot_consistency"
+}

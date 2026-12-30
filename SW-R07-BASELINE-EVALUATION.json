@@ -1,0 +1,12 @@
+{
+  "adapted_run": false,
+  "baseline_run": false,
+  "capability_qualified": false,
+  "controlled_comparison": "not_run",
+  "production_ready": false,
+  "raw_generations": "experiments/eval/swr07-raw-generations.json",
+  "reason": "No official weights, qualified GPU, cleared semantic-independence review, or audited Silverwing training/evaluation run exists.",
+  "schema_version": "swr07-baseline-evaluation-v1",
+  "scores": null,
+  "status": "not_run_blocked_by_weights_gpu_and_benchmark_review"
+}

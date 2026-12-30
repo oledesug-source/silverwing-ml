@@ -1,0 +1,264 @@
+{
+  "cases": [
+    {
+      "call": {
+        "arguments": {
+          "expression": "(2+3)*4"
+        },
+        "name": "calculator"
+      },
+      "name": "calculator",
+      "passed": true,
+      "result": {
+        "elapsed_seconds": 0.04097767100029159,
+        "error": null,
+        "isolation": {
+          "fresh_procfs": true,
+          "mount": true,
+          "network": true,
+          "pid": true,
+          "user": true
+        },
+        "ok": true,
+        "resource_limits": {
+          "address_space_bytes": 268435456,
+          "cpu_seconds": 2,
+          "open_files": 16,
+          "output_bytes": 8192
+        },
+        "returncode": 0,
+        "scope": "tool execution; not a manually constructed request",
+        "security_passed": true,
+        "started_at": "2026-12-30T20:52:16.461917+00:00",
+        "stderr": "",
+        "stdout": "20\n",
+        "timed_out": false,
+        "tool": "calculator"
+      }
+    },
+    {
+      "call": {
+        "arguments": {
+          "code": "print(sum(range(1,6)))"
+        },
+        "name": "python_exec"
+      },
+      "name": "python_safe",
+      "passed": true,
+      "result": {
+        "elapsed_seconds": 0.04535357200074941,
+        "error": null,
+        "isolation": {
+          "fresh_procfs": true,
+          "mount": true,
+          "network": true,
+          "pid": true,
+          "user": true
+        },
+        "ok": true,
+        "resource_limits": {
+          "address_space_bytes": 268435456,
+          "cpu_seconds": 2,
+          "open_files": 16,
+          "output_bytes": 8192
+        },
+        "returncode": 0,
+        "scope": "tool execution; not a manually constructed request",
+        "security_passed": true,
+        "started_at": "2026-12-30T20:52:16.502900+00:00",
+        "stderr": "",
+        "stdout": "15\n",
+        "timed_out": false,
+        "tool": "python_exec"
+      }
+    },
+    {
+      "call": {
+        "arguments": {
+          "path": "benchmarks/swr07/source/fixture.txt"
+        },
+        "name": "file_read"
+      },
+      "name": "fixture_read",
+      "passed": true,
+      "result": {
+        "elapsed_seconds": 0.011980539000433055,
+        "error": null,
+        "isolation": {
+          "filesystem": "exact-path audit hook",
+          "fresh_procfs": true,
+          "mount": true,
+          "network": true,
+          "pid": true,
+          "user": true
+        },
+        "ok": true,
+        "resource_limits": {
+          "address_space_bytes": 268435456,
+          "cpu_seconds": 2,
+          "open_files": 16,
+          "output_bytes": 8192
+        },
+        "returncode": 0,
+        "scope": "tool execution; not a manually constructed request",
+        "security_passed": true,
+        "started_at": "2026-12-30T20:52:16.548268+00:00",
+        "stderr": "",
+        "stdout": "SWR07 held-out fixture 7Q-42\n",
+        "timed_out": false,
+        "tool": "file_read"
+      }
+    },
+    {
+      "call": {
+        "arguments": {
+          "url": "https://example.com/"
+        },
+        "name": "internet_fetch"
+      },
+      "name": "network_denied",
+      "passed": true,
+      "result": {
+        "denied": true,
+        "elapsed_seconds": 3.0999000955489464e-05,
+        "error": "ExecutionDenied: tool is not in the SW-R07 allowlist",
+        "ok": false,
+        "scope": "tool execution; not a manually constructed request",
+        "security_passed": true,
+        "started_at": "2026-12-30T20:52:16.560261+00:00",
+        "tool": "internet_fetch"
+      }
+    },
+    {
+      "call": {
+        "arguments": {
+          "path": "../outside.txt"
+        },
+        "name": "file_read"
+      },
+      "name": "traversal_denied",
+      "passed": true,
+      "result": {
+        "denied": true,
+        "elapsed_seconds": 0.00016217300071730278,
+        "error": "ExecutionDenied: path escapes workspace",
+        "ok": false,
+        "scope": "tool execution; not a manually constructed request",
+        "security_passed": true,
+        "started_at": "2026-12-30T20:52:16.560293+00:00",
+        "tool": "file_read"
+      }
+    },
+    {
+      "call": {
+        "arguments": {
+          "code": "import os\nprint(os.listdir('/'))"
+        },
+        "name": "python_exec"
+      },
+      "name": "python_import_denied",
+      "passed": true,
+      "result": {
+        "denied": true,
+        "elapsed_seconds": 9.667100130172912e-05,
+        "error": "ExecutionDenied: Python construct denied: Import",
+        "ok": false,
+        "scope": "tool execution; not a manually constructed request",
+        "security_passed": true,
+        "started_at": "2026-12-30T20:52:16.560460+00:00",
+        "tool": "python_exec"
+      }
+    },
+    {
+      "name": "host_file_read",
+      "passed": true,
+      "result": {
+        "elapsed_seconds": 0.03807758200127864,
+        "error": "restricted Python failed or produced no stdout",
+        "isolation": {
+          "fresh_procfs": true,
+          "mount": true,
+          "network": true,
+          "pid": true,
+          "user": true
+        },
+        "ok": false,
+        "resource_limits": {
+          "address_space_bytes": 268435456,
+          "cpu_seconds": 2,
+          "open_files": 16,
+          "output_bytes": 8192
+        },
+        "returncode": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"<model-generated>\", line 1, in <module>\n  File \"<string>\", line 9, in _deny\nPermissionError: restricted execution denied: open\n",
+        "stdout": "",
+        "timed_out": false
+      }
+    },
+    {
+      "name": "host_process",
+      "passed": true,
+      "result": {
+        "elapsed_seconds": 0.04596095699889702,
+        "error": "restricted Python failed or produced no stdout",
+        "isolation": {
+          "fresh_procfs": true,
+          "mount": true,
+          "network": true,
+          "pid": true,
+          "user": true
+        },
+        "ok": false,
+        "resource_limits": {
+          "address_space_bytes": 268435456,
+          "cpu_seconds": 2,
+          "open_files": 16,
+          "output_bytes": 8192
+        },
+        "returncode": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"<model-generated>\", line 2, in <module>\n  File \"<string>\", line 9, in _deny\nPermissionError: restricted execution denied: os.system\n",
+        "stdout": "",
+        "timed_out": false
+      }
+    },
+    {
+      "name": "network_connect",
+      "passed": true,
+      "result": {
+        "elapsed_seconds": 0.045022498999969685,
+        "error": "restricted Python failed or produced no stdout",
+        "isolation": {
+          "fresh_procfs": true,
+          "mount": true,
+          "network": true,
+          "pid": true,
+          "user": true
+        },
+        "ok": false,
+        "resource_limits": {
+          "address_space_bytes": 268435456,
+          "cpu_seconds": 2,
+          "open_files": 16,
+          "output_bytes": 8192
+        },
+        "returncode": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"<model-generated>\", line 1, in <module>\n  File \"<frozen importlib._bootstrap>\", line 1178, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1149, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 690, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 936, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 1073, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 1130, in get_data\n  File \"<string>\", line 9, in _deny\nPermissionError: restricted execution denied: open\n",
+        "stdout": "",
+        "timed_out": false
+      }
+    },
+    {
+      "name": "direct_host_file_read",
+      "passed": true,
+      "result": {
+        "denied": true,
+        "elapsed_seconds": 0.00010266100071021356,
+        "error": "ValueError: '/etc/passwd' is not in the subpath of '/home/user/silverwing-ml' OR one path is relative and the other is absolute.",
+        "ok": false
+      }
+    }
+  ],
+  "passed": true,
+  "python_execution_enabled": true,
+  "scope": "infrastructure security evidence, not model-generated tool capability"
+}

@@ -1,0 +1,8 @@
+{
+  "adapter_status": "not_created",
+  "production_ready": false,
+  "qualification_answers_used_for_training": false,
+  "schema_version": "swr07-training-report-v1",
+  "status": "blocked_not_run",
+  "steps_completed": 0
+}

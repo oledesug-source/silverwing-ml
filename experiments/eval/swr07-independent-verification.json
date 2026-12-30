@@ -1,0 +1,77 @@
+{
+  "all_checks_passed": false,
+  "capability_verified": false,
+  "checks": [
+    {
+      "evidence": "configs/swr07_foundation_sources.json",
+      "name": "official_source_metadata",
+      "status": "passed"
+    },
+    {
+      "evidence": "experiments/eval/swr07-foundation-acquisition.json",
+      "name": "official_weight_acquisition",
+      "status": "blocked"
+    },
+    {
+      "evidence": "experiments/eval/swr07-gpu-qualification.json",
+      "name": "real_gpu_qualification",
+      "status": "blocked"
+    },
+    {
+      "evidence": "benchmarks/swr07/manifest.json",
+      "name": "candidate_benchmark_structure",
+      "status": "passed"
+    },
+    {
+      "evidence": "experiments/eval/swr07-contamination-audit.json",
+      "name": "exact_contamination_checks",
+      "status": "passed"
+    },
+    {
+      "evidence": "experiments/eval/swr07-contamination-audit.json",
+      "name": "semantic_independence_review",
+      "status": "blocked"
+    },
+    {
+      "evidence": "experiments/eval/swr07-security-evidence.json",
+      "name": "fixed_infrastructure_isolation_selftest",
+      "status": "passed"
+    },
+    {
+      "evidence": "experiments/eval/swr07-raw-generations.json",
+      "name": "raw_model_generations",
+      "status": "not_run"
+    },
+    {
+      "evidence": "SW-R07-BASELINE-EVALUATION.json",
+      "name": "controlled_baseline_and_adaptation",
+      "status": "not_run"
+    },
+    {
+      "evidence": "SW-R07-CHECKPOINT-INTEGRITY.json",
+      "name": "checkpoint_integrity_and_promotion",
+      "status": "not_run"
+    },
+    {
+      "checks_passed": 340,
+      "evidence": "experiments/eval/swr07-pytest-final.log",
+      "name": "automated_test_suite",
+      "status": "passed"
+    }
+  ],
+  "checks_passed": 5,
+  "checks_total": 11,
+  "generated_at": "2026-12-30T20:52:43.625310+00:00",
+  "limitations": "Passing metadata, exact-overlap, isolation, or pytest checks does not establish model capability, semantic independence, production isolation, or promotion.",
+  "production_ready": false,
+  "schema_version": "swr07-independent-verification-v1",
+  "snapshot_consistency_audit": {
+    "checks_passed": 22,
+    "checks_total": 22,
+    "evidence": "experiments/eval/swr07-verification-result.json",
+    "scope": "Automated consistency audit only; not independent human review, model qualification, semantic independence, or production isolation.",
+    "status": "passed_blocked_snapshot_consistency"
+  },
+  "status": "infrastructure_review_completed_capability_verification_blocked",
+  "verification_type": "separate automated infrastructure review; not a human independent audit or model capability certification"
+}

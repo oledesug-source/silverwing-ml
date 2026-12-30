@@ -1,0 +1,55 @@
+{
+  "schema_version": "swr07-runtime-requirements-v1",
+  "status": "blocked_incompatible_local_runtime_and_unqualified_cuda_build",
+  "retrieved_at": "2026-12-30T20:50:00Z",
+  "python_required": ">=3.11",
+  "transformers": {
+    "version": "5.27.1",
+    "wheel": "transformers-5.27.1-py3-none-any.whl",
+    "wheel_sha256": "fa82934c056b7cbec8f5db14b2a9ed6ea80ca9e61594f35e434ce208ed5f3ca8",
+    "source_url": "https://pypi.org/pypi/transformers/5.27.1/json",
+    "requires_python": ">=3.11.0",
+    "requires_torch": ">=2.6",
+    "requires_huggingface_hub": ">=2.4.0,<3.0",
+    "primary_architecture_present_in_wheel": true,
+    "multimodal_auto_model_present_in_wheel": true,
+    "verification": "PyPI wheel downloaded without dependencies and inspected; wheel SHA-256 matched PyPI metadata"
+  },
+  "torch": {
+    "minimum_version": "2.6.0",
+    "planned_version": "2.6.0",
+    "cuda_build_required": true,
+    "cuda_wheel_sha256": null,
+    "status": "unresolved_provider_specific_cuda_build_not_installed_or_qualified"
+  },
+  "accelerate": {
+    "version": "1.16.0",
+    "wheel_sha256": "180885b6d7b05a19dc2dd6f722c5ce930f615e81e9e5f79d3ca910ddb9e6859e",
+    "source_url": "https://pypi.org/pypi/accelerate/1.16.0/json",
+    "requires_torch": ">=2.6.0"
+  },
+  "peft": {
+    "version": "0.22.0",
+    "wheel_sha256": "397f09710e3e1b6ad730211468839aa271732b51a50e99d4f44f2a6e8d9a9f0b",
+    "source_url": "https://pypi.org/pypi/peft/0.22.0/json"
+  },
+  "huggingface_hub": {
+    "version": "2.9.0",
+    "wheel_sha256": "ef7a99c29ce9320f07957d608362496454dfaf1700d3e924d6a663ca762b3a35",
+    "source_url": "https://pypi.org/pypi/huggingface-hub/2.9.0/json"
+  },
+  "tokenizers": "0.23.3",
+  "kernels": "0.19.3",
+  "safetensors": "0.8.0",
+  "local_environment": {
+    "python": "3.11",
+    "torch": "2.5.1+cu124",
+    "transformers": "4.57.6",
+    "accelerate": "1.2.1",
+    "huggingface_hub": "0.36.2",
+    "cuda_available": false,
+    "compatible": false,
+    "reason": "Transformers 4.57.6 lacks Qwen3_5ForConditionalGeneration and AutoModelForMultimodalLM; Torch 2.5.1 is below the verified runtime requirement and no CUDA device is allocated."
+  },
+  "installation_policy": "Install an approved provider-compatible CUDA PyTorch build meeting >=2.6 first, then install the pinned non-Torch requirements. Do not use a CPU-only Torch wheel for GPU qualification. Record actual versions and hashes in the GPU report."
+}

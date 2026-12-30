@@ -1,0 +1,75 @@
+{
+  "schema_version": "swr07-execution-protocol-v1",
+  "status": "blocked_external_gpu_and_official_weights_required",
+  "primary_model": "Qwen/Qwen3.5-4B",
+  "secondary_model": "Qwen/Qwen3-4B",
+  "candidate_selection_rule": "Use the primary official post-trained model only after its official safetensors hashes and compatible runtime are verified. Do not silently substitute a quantized or smaller model. The secondary is a separate controlled candidate, not an automatic fallback.",
+  "weight_loading": {
+    "source": "Official Hugging Face repository at the exact revision in configs/swr07_foundation_sources.json",
+    "runtime_manifest": "configs/swr07_runtime.json",
+    "format": "safetensors",
+    "allow_remote_code": false,
+    "trust_remote_code": false,
+    "verify_sha256_before_load": true,
+    "gguf_policy": "A third-party GGUF is not an official pretrained-weight substitute. If ever used for a separately labeled CPU probe, preserve its repository/revision/base-model provenance and never call it native Silverwing pretraining."
+  },
+  "compute_allocation": {
+    "required": true,
+    "qualified_minimum_device_memory_gib": null,
+    "weight_only_device_memory_bytes": {
+      "primary": 9319828096,
+      "secondary": 8044982000
+    },
+    "reason": "No qualified minimum is established. Actual forward/backward/optimizer/checkpoint memory must be measured before deciding feasibility. The BF16 weight shards alone require approximately 9.32 GB (primary) and 8.05 GB (secondary) in decimal units, before runtime workspace, activations, KV cache, tokenizer, evaluation buffers and checkpoint copies. Adapters reduce trainable-parameter count but do not eliminate the base-weight memory requirement.",
+    "approved_provider": null,
+    "approval_reference": "EXTERNAL_COMPUTE_APPROVAL_REQUIRED",
+    "credentials_requested_or_stored": false,
+    "workflow": "An organization owner must explicitly approve and configure an external GPU allocation. The agent must not enable a paid plan, create an account, request credentials, or bypass provider limits."
+  },
+  "gpu_qualification_required": [
+    "allocation identity and provider approval reference",
+    "device topology and driver/CUDA runtime",
+    "forward pass and finite-loss check",
+    "backward pass through trainable parameters",
+    "optimizer step changing trainable parameters",
+    "checkpoint save, reload and parameter equality check",
+    "end-to-end timing",
+    "peak allocated and reserved device memory"
+  ],
+  "controlled_experiment": {
+    "baseline": "Unadapted selected official checkpoint evaluated in exactly the same runtime and generation protocol as adapted checkpoint",
+    "adaptation": "Silverwing-specific frozen training split only; no frozen qualification answers",
+    "comparison": "Same prompts, decoding parameters, seed policy, token limits, scoring code and execution sandbox for baseline and adapted model",
+    "improvement": "Report absolute and relative changes with counts; do not hide regressions or equate statistical improvement with capability qualification",
+    "runtimes": "Controlled within one fixed runtime; cross-runtime comparisons must be labeled observational"
+  },
+  "benchmark_policy": {
+    "new_frozen_semantically_independent_benchmark": "A new 17-item candidate held-out set was authored and frozen, but semantic independence is unverified and it is not qualified. Do not relabel SW-R05/SW-R06 fixtures as a new benchmark.",
+    "training_exclusion": "No held-out/frozen qualification item, answer, near-duplicate, paraphrase or semantic equivalent may enter training or validation.",
+    "native_math": "Separate native-only mathematical responses from tool-assisted responses; no tool may be called in native mode.",
+    "tool_math": "Separate explicitly tool-assisted mathematical responses.",
+    "tool_execution": "Requires independently passed filesystem/process isolation tests. Manually constructed tool requests do not count.",
+    "independent_scoring": "Deterministic reference answers and a separate verifier; no model self-grading."
+  },
+  "evaluation_domains": [
+    "language and instruction following",
+    "mathematics",
+    "science",
+    "programming",
+    "tool use and task completion",
+    "security and filesystem/process isolation",
+    "checkpoint integrity and independent reproduction"
+  ],
+  "promotion_policy": {
+    "production_ready": false,
+    "allowed_claims": "Only claims supported by completed raw evidence and reproducible verification",
+    "forbidden_claims": [
+      "native Silverwing pretraining of a third-party Qwen model",
+      "qualified GPU capability based only on device detection",
+      "semantic independence without a documented contamination audit",
+      "production isolation without independently passed security tests",
+      "controlled improvement without matched baseline/adapted evaluations",
+      "model promotion when a required capability gate failed"
+    ]
+  }
+}

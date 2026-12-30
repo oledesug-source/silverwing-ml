@@ -1,0 +1,29 @@
+{
+  "benchmark_status": "candidate_frozen_not_qualified",
+  "native_math": {
+    "allow_tools": false,
+    "score": null,
+    "status": "not_run"
+  },
+  "production_ready": false,
+  "qualified": false,
+  "raw_generations": "experiments/eval/swr07-raw-generations.json",
+  "schema_version": "swr07-mathematical-qualification-v1",
+  "semantic_independence": "unverified_external_contamination_audit_required",
+  "status": "not_run",
+  "thresholds": {
+    "algebra": 0.85,
+    "arithmetic": 0.95,
+    "calculus": 0.75,
+    "fractions": 0.9,
+    "linear_algebra": 0.8,
+    "multi_step": 0.8,
+    "probability_statistics": 0.8
+  },
+  "tool_assisted_math": {
+    "allow_tools": true,
+    "requires_independent_isolation": true,
+    "score": null,
+    "status": "not_run"
+  }
+}

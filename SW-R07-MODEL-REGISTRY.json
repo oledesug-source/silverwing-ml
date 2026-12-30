@@ -1,0 +1,39 @@
+{
+  "models": [
+    {
+      "acquisition_status": "not_acquired",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "candidate": "qwen3.5-4b",
+      "capability_qualified": false,
+      "gpu_qualification": "blocked_no_cuda_device",
+      "license": "apache-2.0",
+      "native_context_tokens": 262144,
+      "native_silverwing_pretraining": false,
+      "parameter_count_official_api": 4659865088,
+      "production_ready": false,
+      "repository": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    },
+    {
+      "acquisition_status": "not_acquired",
+      "architecture": "Qwen3ForCausalLM",
+      "candidate": "qwen3-4b",
+      "capability_qualified": false,
+      "gpu_qualification": "blocked_no_cuda_device",
+      "license": "apache-2.0",
+      "native_context_tokens": 32768,
+      "native_silverwing_pretraining": false,
+      "parameter_count_official_api": 4022468096,
+      "production_ready": false,
+      "repository": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    }
+  ],
+  "note": "Third-party Qwen checkpoints are not native Silverwing pretraining. No registry entry is qualified or promoted.",
+  "production_ready": false,
+  "promoted_checkpoint": null,
+  "schema_version": "swr07-model-registry-v1",
+  "status": "metadata_only_not_qualified"
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "swr07-raw-generations-v1",
+  "status": "not_run",
+  "reason": "Official weights are not acquired and no qualified CUDA runtime is available; no baseline or adapted model generations were produced.",
+  "generations": [],
+  "baseline_generations": 0,
+  "adapted_generations": 0,
+  "tool_generations": 0,
+  "production_ready": false,
+  "capability_qualified": false
+}

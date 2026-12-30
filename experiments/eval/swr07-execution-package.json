@@ -1,0 +1,25 @@
+{
+  "candidate_benchmark": "benchmarks/swr07/manifest.json",
+  "entrypoint": "SW-R07-EXECUTION-PACKAGE.md",
+  "model_generations": 0,
+  "production_ready": false,
+  "protocol": "configs/swr07_protocol.json",
+  "runtime_manifest": "configs/swr07_runtime.json",
+  "schema_version": "swr07-execution-package-v1",
+  "scripts": [
+    "scripts/swr07_acquire.py",
+    "scripts/swr07_gpu_probe.py",
+    "scripts/swr07_security.py",
+    "scripts/swr07_contamination.py",
+    "scripts/swr07_train.py",
+    "scripts/swr07_evaluate.py",
+    "scripts/swr07_compare.py",
+    "scripts/swr07_tool_evaluate.py",
+    "scripts/swr07_make_reports.py",
+    "scripts/swr07_verify.py"
+  ],
+  "source_manifest": "configs/swr07_foundation_sources.json",
+  "status": "blocked_reproducible_package",
+  "training_runs": 0,
+  "weights_in_git": false
+}

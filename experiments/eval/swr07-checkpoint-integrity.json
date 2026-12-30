@@ -1,0 +1,20 @@
+{
+  "adapter": null,
+  "adapter_hash_manifest": null,
+  "base_checkpoint": null,
+  "checkpoint_promoted": false,
+  "note": "No checkpoint integrity pass is claimed. The GPU probe did not reach model loading.",
+  "official_source_metadata": "recorded",
+  "official_weight_files_verified": false,
+  "production_ready": false,
+  "required_checks": [
+    "weight SHA-256",
+    "runtime file hashes",
+    "architecture/model type",
+    "adapter lineage",
+    "adapter file hashes",
+    "save/reload equality"
+  ],
+  "schema_version": "swr07-checkpoint-integrity-v1",
+  "status": "blocked_no_acquired_base_or_adapter"
+}

@@ -1,0 +1,53 @@
+{
+  "authoring_provenance": "Original procedural authoring for this SW-R07 candidate; no external benchmark item is intentionally reused. This statement is not a completed semantic-independence audit.",
+  "domains": [
+    "math",
+    "general",
+    "tool"
+  ],
+  "evaluation_rules": {
+    "native_math": "allow_tools=false; no tool may be called",
+    "scoring": "deterministic reference answers; no model self-grading",
+    "tool_assisted_math": "must be a separate item set with allow_tools=true and a passed isolation gate",
+    "tool_execution": "only model-emitted structured calls after independent filesystem/process isolation passes"
+  },
+  "evaluation_status": "not_run",
+  "held_out_file": "held_out.jsonl",
+  "held_out_sha256": "af91afd06dc6150d6a9444b24e33aada7f7cadb5ace503a665ae5379130e2959",
+  "item_count": 17,
+  "limitations": "This small candidate is infrastructure for a future controlled run. It is not a completed benchmark qualification, and semantic independence remains unverified.",
+  "name": "Silverwing SW-R07 candidate held-out set",
+  "native_item_count": 14,
+  "native_items_file": "native-items.jsonl",
+  "native_items_sha256": "b4bf93b23385af83497c7041e3ee4a46d8f48e00d657013a69c03af6ca896dfe",
+  "schema_version": "swr07-benchmark-manifest-v1",
+  "semantic_independence_status": "unverified_external_contamination_audit_required",
+  "split": "held_out",
+  "status": "candidate_frozen_not_qualified",
+  "thresholds": {
+    "general": {
+      "comprehension": 0.85,
+      "instruction_following": 0.9,
+      "logical_reasoning": 0.8,
+      "programming": 0.8,
+      "scientific_qa": 0.8
+    },
+    "math": {
+      "algebra": 0.85,
+      "arithmetic": 0.95,
+      "calculus": 0.75,
+      "fractions": 0.9,
+      "linear_algebra": 0.8,
+      "multi_step": 0.8,
+      "probability_statistics": 0.8
+    },
+    "tool": {
+      "successful_task_completion": 0.85,
+      "valid_structured_calls": 0.9
+    }
+  },
+  "tool_item_count": 3,
+  "tool_items_file": "tool-items.jsonl",
+  "tool_items_sha256": "6ea8c04062c11acf54214c3016e650fdec76d51788c7e4f83edb201055aacead",
+  "training_allowed": false
+}
