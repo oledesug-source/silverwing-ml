@@ -56,6 +56,13 @@ experiments/eval/*
 !experiments/eval/swr02-*.json
 !experiments/eval/swr03-*.json
 !experiments/eval/swr03-*.log
+# SW-R04 final per-item evidence and small audit artifacts are intentionally
+# trackable; preliminary runs, logs, and large checkpoints remain ignored.
+!experiments/eval/swr04-*-final.json
+!experiments/eval/swr04-*-context-probe.json
+!experiments/eval/swr04-tool-selftest-final.json
+!experiments/eval/swr04-independent-verification.json
+!experiments/eval/swr04-pytest-final.log
 
 # Derived tokenizer releases (reproducible in ~40s); hash pinned in registry.
 experiments/tokenizer/

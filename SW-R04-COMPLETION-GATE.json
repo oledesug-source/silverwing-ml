@@ -1,0 +1,192 @@
+{
+  "assessment": "SW-R04 — Held-out Evaluation Infrastructure, Native Evidence, and Candidate Provenance",
+  "schema_version": "swr04-completion-gate-v1",
+  "generated_at": "2026-12-30T18:45:48.165179+00:00",
+  "scope": {
+    "branch": "arena/052e533b-silverwing-ml",
+    "base_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+    "new_training_performed": false,
+    "pretrained_weights_downloaded": false,
+    "device": "cpu"
+  },
+  "checks": [
+    {
+      "id": "release_and_registry_bindings",
+      "status": "passed",
+      "detail": "release acafb2a19df303d13664da27be79a62ece792e766ad0dd8a89a28f103f5c6a2e and registry bindings verified",
+      "evidence": [
+        "benchmarks/swr04/items.json",
+        "configs/swr04_registry.json"
+      ]
+    },
+    {
+      "id": "checkpoint_and_adapter_provenance",
+      "status": "passed",
+      "detail": "Eight checkpoint hashes, config digests, tokenizer hashes, dataset bindings, and raw model metadata verified",
+      "evidence": [
+        "configs/swr04_native_manifest.json"
+      ]
+    },
+    {
+      "id": "raw_evidence_hashes",
+      "status": "passed",
+      "detail": "All 16 final evidence hashes match the registry",
+      "evidence": [
+        "configs/swr04_registry.json"
+      ]
+    },
+    {
+      "id": "deterministic_metrics_and_scoring",
+      "status": "passed",
+      "detail": "Per-item counts, split membership, and deterministic rescoring verified",
+      "evidence": [
+        "SW-R04-EVALUATION.json"
+      ]
+    },
+    {
+      "id": "final_evidence_set",
+      "status": "passed",
+      "detail": "Exactly 8 native and 8 tool-assisted final runs are registered",
+      "evidence": [
+        "experiments/eval/swr04-smoke-full-best-native_only-final.json",
+        "experiments/eval/swr04-smoke-full-best-tool_assisted-final.json",
+        "experiments/eval/swr04-smoke-full-final-native_only-final.json",
+        "experiments/eval/swr04-smoke-full-final-tool_assisted-final.json",
+        "experiments/eval/swr04-swr02-best-native_only-final.json",
+        "experiments/eval/swr04-swr02-best-tool_assisted-final.json",
+        "experiments/eval/swr04-swr02-final-native_only-final.json",
+        "experiments/eval/swr04-swr02-final-tool_assisted-final.json",
+        "experiments/eval/swr04-swr03-best-native_only-final.json",
+        "experiments/eval/swr04-swr03-best-tool_assisted-final.json",
+        "experiments/eval/swr04-swr03-final-native_only-final.json",
+        "experiments/eval/swr04-swr03-final-tool_assisted-final.json",
+        "experiments/eval/swr04-trained300-best-native_only-final.json",
+        "experiments/eval/swr04-trained300-best-tool_assisted-final.json",
+        "experiments/eval/swr04-trained300-final-native_only-final.json",
+        "experiments/eval/swr04-trained300-final-tool_assisted-final.json"
+      ]
+    },
+    {
+      "id": "native_execution",
+      "status": "passed",
+      "detail": "Native runs processed 8x17 items; failed_items=0; correct=0; parsed=4",
+      "evidence": [
+        "SW-R04-EVALUATION.json"
+      ]
+    },
+    {
+      "id": "native_capability_quality",
+      "status": "failed",
+      "detail": "Native correct total=0/136; no capability threshold or claim is inferred",
+      "evidence": [
+        "SW-R04-EVALUATION.json",
+        "SW-R04-CAPABILITY-EVIDENCE.md"
+      ]
+    },
+    {
+      "id": "tool_model_execution",
+      "status": "failed",
+      "detail": "Tool-assisted correct=0/24; parsed calls=0/24; executed tools=0",
+      "evidence": [
+        "SW-R04-EVALUATION.json"
+      ]
+    },
+    {
+      "id": "native_context_probes",
+      "status": "passed",
+      "detail": "Finite logits and nonzero KV caches verified at all probed lengths; full-window decode skip recorded",
+      "evidence": [
+        "experiments/eval/swr04-trained300-final-context-probe.json",
+        "experiments/eval/swr04-swr03-final-context-probe.json"
+      ]
+    },
+    {
+      "id": "restricted_tool_known_answer_selftest",
+      "status": "passed",
+      "detail": "Arithmetic and printed-Python known-answer engine tests passed; no model involved",
+      "evidence": [
+        "experiments/eval/swr04-tool-selftest-final.json"
+      ]
+    },
+    {
+      "id": "python_filesystem_isolation",
+      "status": "blocked",
+      "detail": "Python filesystem_isolation=False; no filesystem sandbox qualification is claimed",
+      "evidence": [
+        "experiments/eval/swr04-tool-selftest-final.json"
+      ]
+    },
+    {
+      "id": "pretrained_candidate_qualification",
+      "status": "blocked",
+      "detail": "Pinned metadata only; no pretrained weights/runtime were loaded and no local candidate result exists",
+      "evidence": [
+        "configs/pretrained_candidates.json"
+      ]
+    },
+    {
+      "id": "full_test_suite",
+      "status": "passed",
+      "detail": "309 passed; full suite log parsed",
+      "evidence": [
+        "experiments/eval/swr04-pytest-final.log"
+      ]
+    }
+  ],
+  "overall_gate": {
+    "status": "completed_with_qualifications",
+    "evidence_infrastructure": "passed",
+    "native_capability": "failed",
+    "tool_model_capability": "failed",
+    "python_filesystem_isolation": "unqualified",
+    "pretrained_candidates": "blocked_unverified",
+    "hardware": "partially_qualified_cpu_only",
+    "production_ready": false,
+    "reason": "The final native matrix and audit artifacts are complete, but every native checkpoint scored 0/17, tool-assisted models parsed no valid calls, and no pretrained candidate was locally evaluated. Production promotion remains blocked."
+  },
+  "decisions": {
+    "native_capability_qualified": false,
+    "tool_capability_qualified": false,
+    "pretrained_capability_qualified": false,
+    "production_models": [],
+    "production_ready": false
+  },
+  "required_followup": "Provide a separately qualified model and a verified local pretrained runtime/artifact set (or an endpoint with artifact attestation) before any capability or deployment claim. Preserve the failed native and tool-assisted runs.",
+  "evidence_index": [
+    "experiments/eval/swr04-smoke-full-best-native_only-final.json",
+    "experiments/eval/swr04-smoke-full-best-tool_assisted-final.json",
+    "experiments/eval/swr04-smoke-full-final-native_only-final.json",
+    "experiments/eval/swr04-smoke-full-final-tool_assisted-final.json",
+    "experiments/eval/swr04-swr02-best-native_only-final.json",
+    "experiments/eval/swr04-swr02-best-tool_assisted-final.json",
+    "experiments/eval/swr04-swr02-final-native_only-final.json",
+    "experiments/eval/swr04-swr02-final-tool_assisted-final.json",
+    "experiments/eval/swr04-swr03-best-native_only-final.json",
+    "experiments/eval/swr04-swr03-best-tool_assisted-final.json",
+    "experiments/eval/swr04-swr03-final-native_only-final.json",
+    "experiments/eval/swr04-swr03-final-tool_assisted-final.json",
+    "experiments/eval/swr04-trained300-best-native_only-final.json",
+    "experiments/eval/swr04-trained300-best-tool_assisted-final.json",
+    "experiments/eval/swr04-trained300-final-native_only-final.json",
+    "experiments/eval/swr04-trained300-final-tool_assisted-final.json",
+    "configs/swr04_registry.json",
+    "configs/swr04_native_manifest.json",
+    "configs/pretrained_candidates.json",
+    "SW-R04-IMPLEMENTATION.md",
+    "SW-R04-EVALUATION.json",
+    "SW-R04-CAPABILITY-EVIDENCE.md",
+    "SW-R04-INDEPENDENT-VERIFICATION.json",
+    "experiments/eval/swr04-trained300-final-context-probe.json",
+    "experiments/eval/swr04-swr03-final-context-probe.json",
+    "experiments/eval/swr04-tool-selftest-final.json",
+    "experiments/eval/swr04-pytest-final.log"
+  ],
+  "evaluation_sha256": "1406cf34d66fffacf60fb606679ce849d96b9b22d432c79166a6c82266bd287a",
+  "registry_sha256": "a626091e8270033f71f985634531ae4adedf7b9a9812f7e9f38d4b666d7b56d2",
+  "independent_verification_sha256": "7b2ac55baa601b4860424aa5a4f723c99991120359a20346ded7412d4675269f",
+  "validation": {
+    "pytest_log": "experiments/eval/swr04-pytest-final.log",
+    "pytest_result": "309 passed; full suite log parsed",
+    "branch": "arena/052e533b-silverwing-ml"
+  }
+}

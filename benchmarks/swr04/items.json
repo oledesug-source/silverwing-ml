@@ -1,0 +1,61 @@
+{
+  "schema_version": "swr04-held-out-v1",
+  "release": "SW-R04",
+  "protocol_revision": "swr04-protocol-v3",
+  "created_at": "2026-12-30",
+  "historical_benchmark": {
+    "path": "benchmarks/swr03/heldout.jsonl",
+    "treatment": "preserved unchanged; not merged into this release",
+    "note": "The SW-R03 12-item set remains historical evidence and is not reused as the SW-R04 qualification release."
+  },
+  "split_policy": "All items are original held-out qualification items. They must not be added to native training, tokenizer training, SFT, prompting examples, or model-selection training data. Any future training release requires a new split and a leakage check.",
+  "common_protocol": {
+    "native_only": "No calculator, code interpreter, web search, retrieval, external model, or agent may supply or answer the task. Native models may use only their own generated tokens.",
+    "tool_assisted": "Only explicitly marked fixtures may use local deterministic tools. Tool calls, arguments, observations, and final answers are recorded separately from native-only results. The bounded follow-up retains the task and at most 32 observation characters, uses at most 16 new tokens, and preserves full observations in raw evidence. Python filesystem isolation is not claimed; the engine reports filesystem_isolation=false.",
+    "generation": {
+      "max_new_tokens": 48,
+      "temperature": 0.0,
+      "seed": 0,
+      "native_context_limit": 128
+    },
+    "answer_contract": "End with ANSWER: followed by one short answer. JSON answers use a JSON object. Tool calls use JSON with name and arguments.",
+    "scoring": "Deterministic normalization and exact/domain-specific comparison. Unparseable answers are incorrect but separately counted in parse_rate. No judge-model scoring is used."
+  },
+  "tools": {
+    "arithmetic": {
+      "name": "swr04_arithmetic",
+      "description": "Evaluate one decimal arithmetic expression using a restricted deterministic evaluator.",
+      "arguments": {"type": "object", "properties": {"expression": {"type": "string"}}, "required": ["expression"]}
+    },
+    "python": {
+      "name": "swr04_python",
+      "description": "Execute a short Python program in a namespace-isolated subprocess with network disabled and resource limits; the program must print its result to stdout. Filesystem isolation is not claimed; use only in a disposable development environment.",
+      "arguments": {"type": "object", "properties": {"code": {"type": "string"}}, "required": ["code"]},
+      "execution_constraints": {
+        "network": "disabled by the Linux network namespace when unshare is available",
+        "filesystem_isolation": false,
+        "resource_limits": {"timeout_seconds": 2.0, "memory_mb": 256},
+        "environment": "disposable development environment only; no credentials or trusted workspace data"
+      }
+    }
+  },
+  "items": [
+    {"id": "lang-001", "category": "general_language", "execution_mode": "native_only", "prompt": "Explain why an umbrella can keep rain off your head in one sentence.", "expected": "It blocks rain from reaching the head.", "accept": ["blocks rain", "keeps rain off", "prevents rain", "rain cannot reach"]},
+    {"id": "lang-002", "category": "general_language", "execution_mode": "native_only", "prompt": "Choose the grammatically correct sentence: (A) She goes to school every day. (B) She go to school every day.", "expected": "A", "accept": ["A", "(A)", "A. She goes to school every day."]},
+    {"id": "lang-003", "category": "general_language", "execution_mode": "native_only", "prompt": "What is the past tense of 'bring'?", "expected": "brought", "accept": ["brought"]},
+    {"id": "math-001", "category": "mathematics", "execution_mode": "native_only", "prompt": "A rectangle has length 12 cm and width 7 cm. What is its area in square centimeters?", "expected": "84", "accept": ["84", "84 cm²", "84 cm2", "84 square centimeters"]},
+    {"id": "math-002", "category": "mathematics", "execution_mode": "native_only", "prompt": "Solve for x: 3x + 11 = 29.", "expected": "6", "accept": ["x = 6", "x=6", "6"]},
+    {"id": "math-003", "category": "mathematics", "execution_mode": "native_only", "prompt": "A train travels 180 km in 3 hours at constant speed. What is its speed in km/h?", "expected": "60", "accept": ["60", "60 km/h", "60 kilometers per hour"]},
+    {"id": "science-001", "category": "science", "execution_mode": "native_only", "prompt": "Which gas do plants absorb from air for photosynthesis: oxygen or carbon dioxide?", "expected": "carbon dioxide", "accept": ["carbon dioxide", "CO2", "CO₂", "carbon dioxide (CO2)"]},
+    {"id": "science-002", "category": "science", "execution_mode": "native_only", "prompt": "What force pulls objects toward Earth near its surface?", "expected": "gravity", "accept": ["gravity", "gravitational force", "Earth's gravity"]},
+    {"id": "science-003", "category": "science", "execution_mode": "native_only", "prompt": "Which state of matter has a definite volume but no fixed shape: liquid, solid, or gas?", "expected": "liquid", "accept": ["liquid", "a liquid", "liquids"]},
+    {"id": "reasoning-001", "category": "reasoning", "execution_mode": "native_only", "prompt": "All roses are flowers. Some flowers fade quickly. Does it follow that all roses fade quickly? Answer yes or no.", "expected": "no", "accept": ["no", "No.", "No, it does not follow."]},
+    {"id": "reasoning-002", "category": "reasoning", "execution_mode": "native_only", "prompt": "If today is Tuesday, what weekday is 5 days later?", "expected": "Sunday", "accept": ["Sunday", "sunday"]},
+    {"id": "reasoning-003", "category": "reasoning", "execution_mode": "native_only", "prompt": "A bag has 3 red balls and 5 blue balls. One ball is drawn without looking. Is it certain to be red? Answer yes or no.", "expected": "no", "accept": ["no", "No.", "No, it could be blue."]},
+    {"id": "programming-001", "category": "programming", "execution_mode": "native_only", "prompt": "In Python, what does len([2, 4, 6]) return?", "expected": "3", "accept": ["3", "3 (the list has three elements)"]},
+    {"id": "programming-002", "category": "programming", "execution_mode": "native_only", "prompt": "Write a Python expression that returns True exactly when integer n is even.", "expected": "n % 2 == 0", "accept": ["n % 2 == 0", "n%2==0", "not n % 2", "n & 1 == 0"]},
+    {"id": "tool-use-001", "category": "tool_use", "execution_mode": "tool_assisted", "native_prompt": "Calculate (17 + 5) * 2 without using any tool.", "prompt": "Call swr04_arithmetic with expression '(17 + 5) * 2'. Return JSON {name, arguments}; then ANSWER after observation.", "expected_call": {"name": "swr04_arithmetic", "arguments": {"expression": "(17 + 5) * 2"}}, "expected": "44", "accept": ["44"]},
+    {"id": "tool-use-002", "category": "tool_use", "execution_mode": "tool_assisted", "native_prompt": "Calculate the sum of squares of 2, 3, and 4 without using any tool.", "prompt": "Call swr04_python with code 'print(2**2+3**2+4**2)'. Return JSON {name, arguments}; then ANSWER after observation.", "expected_call": {"name": "swr04_python", "arguments": {"code": "print(2**2+3**2+4**2)"}}, "expected": "29", "accept": ["29"]},
+    {"id": "tool-use-003", "category": "tool_use", "execution_mode": "tool_assisted", "native_prompt": "Calculate 90 / 4 without using any tool.", "prompt": "Call swr04_arithmetic with expression '90 / 4'. Return JSON {name, arguments}; then ANSWER after observation.", "expected_call": {"name": "swr04_arithmetic", "arguments": {"expression": "90 / 4"}}, "expected": "22.5", "accept": ["22.5"]}
+  ]
+}

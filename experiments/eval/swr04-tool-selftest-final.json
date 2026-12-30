@@ -1,0 +1,95 @@
+{
+  "schema_version": "swr04-tool-selftest-v1",
+  "permission_granted": true,
+  "native_model_involved": false,
+  "items": [
+    {
+      "call": {
+        "name": "swr04_arithmetic",
+        "arguments": {
+          "expression": "(17 + 5) * 2"
+        }
+      },
+      "expected": "44",
+      "result": {
+        "call": {
+          "name": "swr04_arithmetic",
+          "arguments": {
+            "expression": "(17 + 5) * 2"
+          }
+        },
+        "ok": true,
+        "raw_output": "{\"ok\": true, \"output\": {\"answer\": \"44\", \"method\": \"whitelisted exact expression\"}, \"tool\": \"swr04_arithmetic\"}",
+        "output": {
+          "answer": "44",
+          "method": "whitelisted exact expression"
+        },
+        "elapsed_seconds": 0.2663599770003202,
+        "error": null
+      }
+    },
+    {
+      "call": {
+        "name": "swr04_arithmetic",
+        "arguments": {
+          "expression": "90 / 4"
+        }
+      },
+      "expected": "45/2",
+      "result": {
+        "call": {
+          "name": "swr04_arithmetic",
+          "arguments": {
+            "expression": "90 / 4"
+          }
+        },
+        "ok": true,
+        "raw_output": "{\"ok\": true, \"output\": {\"answer\": \"45/2\", \"method\": \"whitelisted exact expression\"}, \"tool\": \"swr04_arithmetic\"}",
+        "output": {
+          "answer": "45/2",
+          "method": "whitelisted exact expression"
+        },
+        "elapsed_seconds": 0.000125838999338157,
+        "error": null
+      }
+    },
+    {
+      "call": {
+        "name": "swr04_python",
+        "arguments": {
+          "code": "print(sum(x*x for x in (2, 3, 4)))"
+        }
+      },
+      "expected": "29",
+      "result": {
+        "call": {
+          "name": "swr04_python",
+          "arguments": {
+            "code": "print(sum(x*x for x in (2, 3, 4)))"
+          }
+        },
+        "ok": true,
+        "raw_output": "{\"ok\": true, \"output\": {\"exit_code\": 0, \"filesystem_isolation\": false, \"namespace\": \"user+net+mount+pid\", \"ok\": true, \"resource_limits\": {\"memory_mb\": 256, \"timeout_seconds\": 2.0}, \"stderr\": \"\", \"stdout\": \"29\\n\"}, \"tool\": \"swr04_python\"}",
+        "output": {
+          "ok": true,
+          "exit_code": 0,
+          "stdout": "29\n",
+          "stderr": "",
+          "namespace": "user+net+mount+pid",
+          "resource_limits": {
+            "timeout_seconds": 2.0,
+            "memory_mb": 256
+          },
+          "filesystem_isolation": false
+        },
+        "elapsed_seconds": 0.017442094000216457,
+        "error": null
+      }
+    }
+  ],
+  "all_arithmetic_passed": true,
+  "python_passed": true,
+  "python_filesystem_isolation": false,
+  "filesystem_isolation_qualified": false,
+  "production_ready": false
+}

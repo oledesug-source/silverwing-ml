@@ -1,0 +1,98 @@
+{
+  "schema_version": "swr04-native-context-probe-v1",
+  "model": {
+    "model_id": "swr03-final-context",
+    "checkpoint_path": "experiments/checkpoints/swr03-native/final.pt",
+    "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+    "model_config_path": "configs/swr03_model.yaml",
+    "model_config_digest": "021946feff4ec81a92dacd7b756e769c4bf1e171ab0de426350c529e37785bff",
+    "tokenizer_dir": "experiments/tokenizer",
+    "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+    "dataset_hash": "9a0391bd1a8518eda86b55638211f558a557b94896cfd12868102f335ffc2125",
+    "run_id": "20261230T180037Z",
+    "step": 120,
+    "git_commit": "d91cb36a32b4e14f1d13897f60e699a7fe5a351e",
+    "num_parameters": 2392704,
+    "device": "cpu",
+    "prompt_template": null,
+    "native_tools_used": false,
+    "production_ready": false,
+    "checkpoint_bytes": 28742410
+  },
+  "method": "one checkpoint per process; full prefill then one cached decode; no generation quality claim",
+  "items": [
+    {
+      "length": 32,
+      "block_size": 128,
+      "prefill_seconds": 0.007570237999971141,
+      "cache_bytes": 32768,
+      "logits_shape": [
+        1,
+        32,
+        16384
+      ],
+      "finite_logits": true,
+      "error": null,
+      "decode_seconds": 0.0030374670004675863,
+      "finite_next_logits": true,
+      "memory": {
+        "peak_rss_bytes": 449253376
+      }
+    },
+    {
+      "length": 64,
+      "block_size": 128,
+      "prefill_seconds": 0.008150327999828733,
+      "cache_bytes": 65536,
+      "logits_shape": [
+        1,
+        64,
+        16384
+      ],
+      "finite_logits": true,
+      "error": null,
+      "decode_seconds": 0.0028898249993289937,
+      "finite_next_logits": true,
+      "memory": {
+        "peak_rss_bytes": 450490368
+      }
+    },
+    {
+      "length": 96,
+      "block_size": 128,
+      "prefill_seconds": 0.00830574500014336,
+      "cache_bytes": 98304,
+      "logits_shape": [
+        1,
+        96,
+        16384
+      ],
+      "finite_logits": true,
+      "error": null,
+      "decode_seconds": 0.0030926919998819358,
+      "finite_next_logits": true,
+      "memory": {
+        "peak_rss_bytes": 459714560
+      }
+    },
+    {
+      "length": 128,
+      "block_size": 128,
+      "prefill_seconds": 0.007570499000394193,
+      "cache_bytes": 131072,
+      "logits_shape": [
+        1,
+        128,
+        16384
+      ],
+      "finite_logits": true,
+      "error": null,
+      "decode_seconds": null,
+      "decode_skipped": "context window is full",
+      "memory": {
+        "peak_rss_bytes": 465932288
+      }
+    }
+  ],
+  "production_ready": false
+}

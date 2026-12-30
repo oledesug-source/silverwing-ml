@@ -1,0 +1,1130 @@
+{
+  "schema_version": "swr04-evaluation-v1",
+  "status": "completed_with_qualifications",
+  "generated_at": "2026-12-30T18:45:18.757206+00:00",
+  "scope": {
+    "branch": "arena/052e533b-silverwing-ml",
+    "base_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+    "new_training_performed": false,
+    "pretrained_weights_downloaded": false,
+    "pretrained_runtime_loaded": false,
+    "device": "cpu"
+  },
+  "release": {
+    "path": "benchmarks/swr04/items.json",
+    "sha256": "acafb2a19df303d13664da27be79a62ece792e766ad0dd8a89a28f103f5c6a2e",
+    "schema_version": "swr04-held-out-v1",
+    "protocol_revision": "swr04-protocol-v3",
+    "scorer": "swr04-exact-held-out-scorer-v2",
+    "item_count": 17
+  },
+  "implementation_doc": "SW-R04-IMPLEMENTATION.md",
+  "native_matrix": [
+    {
+      "checkpoint": "swr02-final",
+      "mode": "native_only",
+      "metrics": {
+        "n": 17,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 17,
+        "failed_items": 0,
+        "mean_item_seconds": 0.10275499282349354,
+        "total_generated_tokens": 816,
+        "generated_tokens_known_sum": 816,
+        "total_prompt_tokens": 737,
+        "generated_token_measurements": 17,
+        "mean_generated_tokens": 48.0,
+        "prompt_token_measurements": 17,
+        "mean_prompt_tokens": 43.35294117647059,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": null
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-swr02-final-native_only-final.json",
+        "sha256": "0d22ce237f32e56ac2490fa1220bbc9cc12253ab405e382a244df07dc6b1f79b",
+        "metrics": {
+          "n": 17,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 17,
+          "failed_items": 0,
+          "mean_item_seconds": 0.10275499282349354,
+          "total_generated_tokens": 816,
+          "generated_tokens_known_sum": 816,
+          "total_prompt_tokens": 737,
+          "generated_token_measurements": 17,
+          "mean_generated_tokens": 48.0,
+          "prompt_token_measurements": 17,
+          "mean_prompt_tokens": 43.35294117647059,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": null
+        }
+      }
+    },
+    {
+      "checkpoint": "swr02-best",
+      "mode": "native_only",
+      "metrics": {
+        "n": 17,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 17,
+        "failed_items": 0,
+        "mean_item_seconds": 0.11368854917653902,
+        "total_generated_tokens": 816,
+        "generated_tokens_known_sum": 816,
+        "total_prompt_tokens": 737,
+        "generated_token_measurements": 17,
+        "mean_generated_tokens": 48.0,
+        "prompt_token_measurements": 17,
+        "mean_prompt_tokens": 43.35294117647059,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": null
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-swr02-best-native_only-final.json",
+        "sha256": "110cc43fd66f5f4a8b8c3b1d95ad96377c1d87b82dc4bc066e0e57b608461da3",
+        "metrics": {
+          "n": 17,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 17,
+          "failed_items": 0,
+          "mean_item_seconds": 0.11368854917653902,
+          "total_generated_tokens": 816,
+          "generated_tokens_known_sum": 816,
+          "total_prompt_tokens": 737,
+          "generated_token_measurements": 17,
+          "mean_generated_tokens": 48.0,
+          "prompt_token_measurements": 17,
+          "mean_prompt_tokens": 43.35294117647059,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": null
+        }
+      }
+    },
+    {
+      "checkpoint": "swr03-final",
+      "mode": "native_only",
+      "metrics": {
+        "n": 17,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 17,
+        "failed_items": 0,
+        "mean_item_seconds": 0.08072276252946989,
+        "total_generated_tokens": 816,
+        "generated_tokens_known_sum": 816,
+        "total_prompt_tokens": 737,
+        "generated_token_measurements": 17,
+        "mean_generated_tokens": 48.0,
+        "prompt_token_measurements": 17,
+        "mean_prompt_tokens": 43.35294117647059,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": null
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-swr03-final-native_only-final.json",
+        "sha256": "acbfc1bc1a5e0d52663c1595985e2a27110035c51b95942620de029c045c0a7c",
+        "metrics": {
+          "n": 17,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 17,
+          "failed_items": 0,
+          "mean_item_seconds": 0.08072276252946989,
+          "total_generated_tokens": 816,
+          "generated_tokens_known_sum": 816,
+          "total_prompt_tokens": 737,
+          "generated_token_measurements": 17,
+          "mean_generated_tokens": 48.0,
+          "prompt_token_measurements": 17,
+          "mean_prompt_tokens": 43.35294117647059,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": null
+        }
+      }
+    },
+    {
+      "checkpoint": "swr03-best",
+      "mode": "native_only",
+      "metrics": {
+        "n": 17,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 17,
+        "failed_items": 0,
+        "mean_item_seconds": 0.09762420394123611,
+        "total_generated_tokens": 816,
+        "generated_tokens_known_sum": 816,
+        "total_prompt_tokens": 737,
+        "generated_token_measurements": 17,
+        "mean_generated_tokens": 48.0,
+        "prompt_token_measurements": 17,
+        "mean_prompt_tokens": 43.35294117647059,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": null
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-swr03-best-native_only-final.json",
+        "sha256": "ff5f13d38c612298430ca67df6848e64158d7e864ccd13a5e220dfb0085d3d96",
+        "metrics": {
+          "n": 17,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 17,
+          "failed_items": 0,
+          "mean_item_seconds": 0.09762420394123611,
+          "total_generated_tokens": 816,
+          "generated_tokens_known_sum": 816,
+          "total_prompt_tokens": 737,
+          "generated_token_measurements": 17,
+          "mean_generated_tokens": 48.0,
+          "prompt_token_measurements": 17,
+          "mean_prompt_tokens": 43.35294117647059,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": null
+        }
+      }
+    },
+    {
+      "checkpoint": "trained300-final",
+      "mode": "native_only",
+      "metrics": {
+        "n": 17,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 17,
+        "failed_items": 0,
+        "mean_item_seconds": 0.5932398282941316,
+        "total_generated_tokens": 299,
+        "generated_tokens_known_sum": 299,
+        "total_prompt_tokens": 737,
+        "generated_token_measurements": 17,
+        "mean_generated_tokens": 17.58823529411765,
+        "prompt_token_measurements": 17,
+        "mean_prompt_tokens": 43.35294117647059,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": null
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-trained300-final-native_only-final.json",
+        "sha256": "6a76e85202a1fb7d7982c45f4c8187d660435bc59d000d0c6ced65458fc0eef7",
+        "metrics": {
+          "n": 17,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 17,
+          "failed_items": 0,
+          "mean_item_seconds": 0.5932398282941316,
+          "total_generated_tokens": 299,
+          "generated_tokens_known_sum": 299,
+          "total_prompt_tokens": 737,
+          "generated_token_measurements": 17,
+          "mean_generated_tokens": 17.58823529411765,
+          "prompt_token_measurements": 17,
+          "mean_prompt_tokens": 43.35294117647059,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": null
+        }
+      }
+    },
+    {
+      "checkpoint": "trained300-best",
+      "mode": "native_only",
+      "metrics": {
+        "n": 17,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 17,
+        "failed_items": 0,
+        "mean_item_seconds": 0.5928149868234814,
+        "total_generated_tokens": 299,
+        "generated_tokens_known_sum": 299,
+        "total_prompt_tokens": 737,
+        "generated_token_measurements": 17,
+        "mean_generated_tokens": 17.58823529411765,
+        "prompt_token_measurements": 17,
+        "mean_prompt_tokens": 43.35294117647059,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": null
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-trained300-best-native_only-final.json",
+        "sha256": "fcd199d93b0bba7a31ac88f98863664feee7603013efd84d676df4884b8e50c4",
+        "metrics": {
+          "n": 17,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 17,
+          "failed_items": 0,
+          "mean_item_seconds": 0.5928149868234814,
+          "total_generated_tokens": 299,
+          "generated_tokens_known_sum": 299,
+          "total_prompt_tokens": 737,
+          "generated_token_measurements": 17,
+          "mean_generated_tokens": 17.58823529411765,
+          "prompt_token_measurements": 17,
+          "mean_prompt_tokens": 43.35294117647059,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": null
+        }
+      }
+    },
+    {
+      "checkpoint": "smoke-full-final",
+      "mode": "native_only",
+      "metrics": {
+        "n": 17,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 2,
+        "parse_rate": 0.11764705882352941,
+        "unparsed": 15,
+        "failed_items": 0,
+        "mean_item_seconds": 1.604946308882384,
+        "total_generated_tokens": 816,
+        "generated_tokens_known_sum": 816,
+        "total_prompt_tokens": 737,
+        "generated_token_measurements": 17,
+        "mean_generated_tokens": 48.0,
+        "prompt_token_measurements": 17,
+        "mean_prompt_tokens": 43.35294117647059,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": null
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-smoke-full-final-native_only-final.json",
+        "sha256": "a6e99525f0a46a677d71f19a22177530861d510c370ac83b8aa01149b8b196c9",
+        "metrics": {
+          "n": 17,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 2,
+          "parse_rate": 0.11764705882352941,
+          "unparsed": 15,
+          "failed_items": 0,
+          "mean_item_seconds": 1.604946308882384,
+          "total_generated_tokens": 816,
+          "generated_tokens_known_sum": 816,
+          "total_prompt_tokens": 737,
+          "generated_token_measurements": 17,
+          "mean_generated_tokens": 48.0,
+          "prompt_token_measurements": 17,
+          "mean_prompt_tokens": 43.35294117647059,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": null
+        }
+      }
+    },
+    {
+      "checkpoint": "smoke-full-best",
+      "mode": "native_only",
+      "metrics": {
+        "n": 17,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 2,
+        "parse_rate": 0.11764705882352941,
+        "unparsed": 15,
+        "failed_items": 0,
+        "mean_item_seconds": 1.5746473083529375,
+        "total_generated_tokens": 816,
+        "generated_tokens_known_sum": 816,
+        "total_prompt_tokens": 737,
+        "generated_token_measurements": 17,
+        "mean_generated_tokens": 48.0,
+        "prompt_token_measurements": 17,
+        "mean_prompt_tokens": 43.35294117647059,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": null
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-smoke-full-best-native_only-final.json",
+        "sha256": "6ee778b3cbc92976dc8b6b8acb6548b0a7bc5bd3567cc1c5516a67d47bd39743",
+        "metrics": {
+          "n": 17,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 2,
+          "parse_rate": 0.11764705882352941,
+          "unparsed": 15,
+          "failed_items": 0,
+          "mean_item_seconds": 1.5746473083529375,
+          "total_generated_tokens": 816,
+          "generated_tokens_known_sum": 816,
+          "total_prompt_tokens": 737,
+          "generated_token_measurements": 17,
+          "mean_generated_tokens": 48.0,
+          "prompt_token_measurements": 17,
+          "mean_prompt_tokens": 43.35294117647059,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": null
+        }
+      }
+    }
+  ],
+  "tool_assisted_matrix": [
+    {
+      "checkpoint": "swr02-final",
+      "mode": "tool_assisted",
+      "metrics": {
+        "n": 3,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 3,
+        "failed_items": 3,
+        "mean_item_seconds": 0.07472899100018064,
+        "total_generated_tokens": 144,
+        "generated_tokens_known_sum": 144,
+        "total_prompt_tokens": 217,
+        "generated_token_measurements": 3,
+        "mean_generated_tokens": 48.0,
+        "prompt_token_measurements": 3,
+        "mean_prompt_tokens": 72.33333333333333,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": 0.0
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-swr02-final-tool_assisted-final.json",
+        "sha256": "08c0478ad37e22698cbbd03ccaf8cecddc3e2ed7dbbf8b09f5f494c48f372ee7",
+        "metrics": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 3,
+          "failed_items": 3,
+          "mean_item_seconds": 0.07472899100018064,
+          "total_generated_tokens": 144,
+          "generated_tokens_known_sum": 144,
+          "total_prompt_tokens": 217,
+          "generated_token_measurements": 3,
+          "mean_generated_tokens": 48.0,
+          "prompt_token_measurements": 3,
+          "mean_prompt_tokens": 72.33333333333333,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": 0.0
+        }
+      }
+    },
+    {
+      "checkpoint": "swr02-best",
+      "mode": "tool_assisted",
+      "metrics": {
+        "n": 3,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 3,
+        "failed_items": 3,
+        "mean_item_seconds": 0.10514521400000376,
+        "total_generated_tokens": 144,
+        "generated_tokens_known_sum": 144,
+        "total_prompt_tokens": 217,
+        "generated_token_measurements": 3,
+        "mean_generated_tokens": 48.0,
+        "prompt_token_measurements": 3,
+        "mean_prompt_tokens": 72.33333333333333,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": 0.0
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-swr02-best-tool_assisted-final.json",
+        "sha256": "902a32c19abd905b7bab3243d70c2a0aa9a94b0f0d4bd2ddc705ca31d5c6903c",
+        "metrics": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 3,
+          "failed_items": 3,
+          "mean_item_seconds": 0.10514521400000376,
+          "total_generated_tokens": 144,
+          "generated_tokens_known_sum": 144,
+          "total_prompt_tokens": 217,
+          "generated_token_measurements": 3,
+          "mean_generated_tokens": 48.0,
+          "prompt_token_measurements": 3,
+          "mean_prompt_tokens": 72.33333333333333,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": 0.0
+        }
+      }
+    },
+    {
+      "checkpoint": "swr03-final",
+      "mode": "tool_assisted",
+      "metrics": {
+        "n": 3,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 3,
+        "failed_items": 3,
+        "mean_item_seconds": 0.08880471433318841,
+        "total_generated_tokens": 144,
+        "generated_tokens_known_sum": 144,
+        "total_prompt_tokens": 217,
+        "generated_token_measurements": 3,
+        "mean_generated_tokens": 48.0,
+        "prompt_token_measurements": 3,
+        "mean_prompt_tokens": 72.33333333333333,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": 0.0
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-swr03-final-tool_assisted-final.json",
+        "sha256": "e48520ff06c7ba166376c2d71437ab700fe86806c5ad9731ce1059f7df935373",
+        "metrics": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 3,
+          "failed_items": 3,
+          "mean_item_seconds": 0.08880471433318841,
+          "total_generated_tokens": 144,
+          "generated_tokens_known_sum": 144,
+          "total_prompt_tokens": 217,
+          "generated_token_measurements": 3,
+          "mean_generated_tokens": 48.0,
+          "prompt_token_measurements": 3,
+          "mean_prompt_tokens": 72.33333333333333,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": 0.0
+        }
+      }
+    },
+    {
+      "checkpoint": "swr03-best",
+      "mode": "tool_assisted",
+      "metrics": {
+        "n": 3,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 3,
+        "failed_items": 3,
+        "mean_item_seconds": 0.07679857400004646,
+        "total_generated_tokens": 144,
+        "generated_tokens_known_sum": 144,
+        "total_prompt_tokens": 217,
+        "generated_token_measurements": 3,
+        "mean_generated_tokens": 48.0,
+        "prompt_token_measurements": 3,
+        "mean_prompt_tokens": 72.33333333333333,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": 0.0
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-swr03-best-tool_assisted-final.json",
+        "sha256": "f445c951b6adf53c19cbcb7a245f1700339ba2106b7764362b239e772f467794",
+        "metrics": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 3,
+          "failed_items": 3,
+          "mean_item_seconds": 0.07679857400004646,
+          "total_generated_tokens": 144,
+          "generated_tokens_known_sum": 144,
+          "total_prompt_tokens": 217,
+          "generated_token_measurements": 3,
+          "mean_generated_tokens": 48.0,
+          "prompt_token_measurements": 3,
+          "mean_prompt_tokens": 72.33333333333333,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": 0.0
+        }
+      }
+    },
+    {
+      "checkpoint": "trained300-final",
+      "mode": "tool_assisted",
+      "metrics": {
+        "n": 3,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 3,
+        "failed_items": 3,
+        "mean_item_seconds": 0.1242518906665282,
+        "total_generated_tokens": 0,
+        "generated_tokens_known_sum": 0,
+        "total_prompt_tokens": 217,
+        "generated_token_measurements": 3,
+        "mean_generated_tokens": 0.0,
+        "prompt_token_measurements": 3,
+        "mean_prompt_tokens": 72.33333333333333,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": 0.0
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-trained300-final-tool_assisted-final.json",
+        "sha256": "243a8482fe3eb1187ee9968be25ba8c1402e5de4c2a6d0edfaabbf7c69ce041a",
+        "metrics": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 3,
+          "failed_items": 3,
+          "mean_item_seconds": 0.1242518906665282,
+          "total_generated_tokens": 0,
+          "generated_tokens_known_sum": 0,
+          "total_prompt_tokens": 217,
+          "generated_token_measurements": 3,
+          "mean_generated_tokens": 0.0,
+          "prompt_token_measurements": 3,
+          "mean_prompt_tokens": 72.33333333333333,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": 0.0
+        }
+      }
+    },
+    {
+      "checkpoint": "trained300-best",
+      "mode": "tool_assisted",
+      "metrics": {
+        "n": 3,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 3,
+        "failed_items": 3,
+        "mean_item_seconds": 0.131751627999923,
+        "total_generated_tokens": 0,
+        "generated_tokens_known_sum": 0,
+        "total_prompt_tokens": 217,
+        "generated_token_measurements": 3,
+        "mean_generated_tokens": 0.0,
+        "prompt_token_measurements": 3,
+        "mean_prompt_tokens": 72.33333333333333,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": 0.0
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-trained300-best-tool_assisted-final.json",
+        "sha256": "fad58bad69f9fbb3da7ff747c13a2e52ee8389822f9e90278180e5e7b1e224b1",
+        "metrics": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 3,
+          "failed_items": 3,
+          "mean_item_seconds": 0.131751627999923,
+          "total_generated_tokens": 0,
+          "generated_tokens_known_sum": 0,
+          "total_prompt_tokens": 217,
+          "generated_token_measurements": 3,
+          "mean_generated_tokens": 0.0,
+          "prompt_token_measurements": 3,
+          "mean_prompt_tokens": 72.33333333333333,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": 0.0
+        }
+      }
+    },
+    {
+      "checkpoint": "smoke-full-final",
+      "mode": "tool_assisted",
+      "metrics": {
+        "n": 3,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 3,
+        "failed_items": 3,
+        "mean_item_seconds": 1.726476702000279,
+        "total_generated_tokens": 144,
+        "generated_tokens_known_sum": 144,
+        "total_prompt_tokens": 217,
+        "generated_token_measurements": 3,
+        "mean_generated_tokens": 48.0,
+        "prompt_token_measurements": 3,
+        "mean_prompt_tokens": 72.33333333333333,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": 0.0
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-smoke-full-final-tool_assisted-final.json",
+        "sha256": "71ac297b852f66eb3969e705c9c48e490b519fb13b3def9d2c9a417572ded2cb",
+        "metrics": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 3,
+          "failed_items": 3,
+          "mean_item_seconds": 1.726476702000279,
+          "total_generated_tokens": 144,
+          "generated_tokens_known_sum": 144,
+          "total_prompt_tokens": 217,
+          "generated_token_measurements": 3,
+          "mean_generated_tokens": 48.0,
+          "prompt_token_measurements": 3,
+          "mean_prompt_tokens": 72.33333333333333,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": 0.0
+        }
+      }
+    },
+    {
+      "checkpoint": "smoke-full-best",
+      "mode": "tool_assisted",
+      "metrics": {
+        "n": 3,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parsed": 0,
+        "parse_rate": 0.0,
+        "unparsed": 3,
+        "failed_items": 3,
+        "mean_item_seconds": 1.6478429599998587,
+        "total_generated_tokens": 144,
+        "generated_tokens_known_sum": 144,
+        "total_prompt_tokens": 217,
+        "generated_token_measurements": 3,
+        "mean_generated_tokens": 48.0,
+        "prompt_token_measurements": 3,
+        "mean_prompt_tokens": 72.33333333333333,
+        "tool_calls_parsed": 0,
+        "tool_calls_executed": 0,
+        "tool_call_accuracy": 0.0
+      },
+      "evidence": {
+        "path": "experiments/eval/swr04-smoke-full-best-tool_assisted-final.json",
+        "sha256": "92970b03d25d4da44fc766568a8074b242c6eff1cca18b165d90c0ab7dcc3388",
+        "metrics": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0,
+          "parsed": 0,
+          "parse_rate": 0.0,
+          "unparsed": 3,
+          "failed_items": 3,
+          "mean_item_seconds": 1.6478429599998587,
+          "total_generated_tokens": 144,
+          "generated_tokens_known_sum": 144,
+          "total_prompt_tokens": 217,
+          "generated_token_measurements": 3,
+          "mean_generated_tokens": 48.0,
+          "prompt_token_measurements": 3,
+          "mean_prompt_tokens": 72.33333333333333,
+          "tool_calls_parsed": 0,
+          "tool_calls_executed": 0,
+          "tool_call_accuracy": 0.0
+        }
+      }
+    }
+  ],
+  "context_probes": [
+    {
+      "path": "experiments/eval/swr04-trained300-final-context-probe.json",
+      "sha256": "6b2aaa4ce27a9bc87b8ec172389a6e6283af5be4f5c6f00b68a257885bc2010b",
+      "items": [
+        {
+          "length": 32,
+          "block_size": 2048,
+          "prefill_seconds": 0.1212832619994515,
+          "cache_bytes": 786432,
+          "logits_shape": [
+            1,
+            32,
+            16384
+          ],
+          "finite_logits": true,
+          "error": null,
+          "decode_seconds": 0.035609878999821376,
+          "finite_next_logits": true,
+          "memory": {
+            "peak_rss_bytes": 2095357952
+          }
+        },
+        {
+          "length": 128,
+          "block_size": 2048,
+          "prefill_seconds": 0.25210838899965893,
+          "cache_bytes": 3145728,
+          "logits_shape": [
+            1,
+            128,
+            16384
+          ],
+          "finite_logits": true,
+          "error": null,
+          "decode_seconds": 0.035247751000497374,
+          "finite_next_logits": true,
+          "memory": {
+            "peak_rss_bytes": 2095357952
+          }
+        },
+        {
+          "length": 512,
+          "block_size": 2048,
+          "prefill_seconds": 0.841414352999891,
+          "cache_bytes": 12582912,
+          "logits_shape": [
+            1,
+            512,
+            16384
+          ],
+          "finite_logits": true,
+          "error": null,
+          "decode_seconds": 0.043061704999672656,
+          "finite_next_logits": true,
+          "memory": {
+            "peak_rss_bytes": 2095357952
+          }
+        },
+        {
+          "length": 2048,
+          "block_size": 2048,
+          "prefill_seconds": 6.824512317999506,
+          "cache_bytes": 50331648,
+          "logits_shape": [
+            1,
+            2048,
+            16384
+          ],
+          "finite_logits": true,
+          "error": null,
+          "decode_seconds": null,
+          "decode_skipped": "context window is full",
+          "memory": {
+            "peak_rss_bytes": 2095357952
+          }
+        }
+      ],
+      "method": "one checkpoint per process; full prefill then one cached decode; no generation quality claim"
+    },
+    {
+      "path": "experiments/eval/swr04-swr03-final-context-probe.json",
+      "sha256": "9207702328f7166a31506978901e7337b7293ba3cbfc945c230146784b6a2add",
+      "items": [
+        {
+          "length": 32,
+          "block_size": 128,
+          "prefill_seconds": 0.007570237999971141,
+          "cache_bytes": 32768,
+          "logits_shape": [
+            1,
+            32,
+            16384
+          ],
+          "finite_logits": true,
+          "error": null,
+          "decode_seconds": 0.0030374670004675863,
+          "finite_next_logits": true,
+          "memory": {
+            "peak_rss_bytes": 449253376
+          }
+        },
+        {
+          "length": 64,
+          "block_size": 128,
+          "prefill_seconds": 0.008150327999828733,
+          "cache_bytes": 65536,
+          "logits_shape": [
+            1,
+            64,
+            16384
+          ],
+          "finite_logits": true,
+          "error": null,
+          "decode_seconds": 0.0028898249993289937,
+          "finite_next_logits": true,
+          "memory": {
+            "peak_rss_bytes": 450490368
+          }
+        },
+        {
+          "length": 96,
+          "block_size": 128,
+          "prefill_seconds": 0.00830574500014336,
+          "cache_bytes": 98304,
+          "logits_shape": [
+            1,
+            96,
+            16384
+          ],
+          "finite_logits": true,
+          "error": null,
+          "decode_seconds": 0.0030926919998819358,
+          "finite_next_logits": true,
+          "memory": {
+            "peak_rss_bytes": 459714560
+          }
+        },
+        {
+          "length": 128,
+          "block_size": 128,
+          "prefill_seconds": 0.007570499000394193,
+          "cache_bytes": 131072,
+          "logits_shape": [
+            1,
+            128,
+            16384
+          ],
+          "finite_logits": true,
+          "error": null,
+          "decode_seconds": null,
+          "decode_skipped": "context window is full",
+          "memory": {
+            "peak_rss_bytes": 465932288
+          }
+        }
+      ],
+      "method": "one checkpoint per process; full prefill then one cached decode; no generation quality claim"
+    }
+  ],
+  "restricted_tool_selftest": {
+    "path": "experiments/eval/swr04-tool-selftest-final.json",
+    "sha256": "a2b65ccd9ea6beaf1804c418d1f426d7f01e01abb91f100a7d67730477000cca",
+    "result": {
+      "schema_version": "swr04-tool-selftest-v1",
+      "permission_granted": true,
+      "native_model_involved": false,
+      "items": [
+        {
+          "call": {
+            "name": "swr04_arithmetic",
+            "arguments": {
+              "expression": "(17 + 5) * 2"
+            }
+          },
+          "expected": "44",
+          "result": {
+            "call": {
+              "name": "swr04_arithmetic",
+              "arguments": {
+                "expression": "(17 + 5) * 2"
+              }
+            },
+            "ok": true,
+            "raw_output": "{\"ok\": true, \"output\": {\"answer\": \"44\", \"method\": \"whitelisted exact expression\"}, \"tool\": \"swr04_arithmetic\"}",
+            "output": {
+              "answer": "44",
+              "method": "whitelisted exact expression"
+            },
+            "elapsed_seconds": 0.2663599770003202,
+            "error": null
+          }
+        },
+        {
+          "call": {
+            "name": "swr04_arithmetic",
+            "arguments": {
+              "expression": "90 / 4"
+            }
+          },
+          "expected": "45/2",
+          "result": {
+            "call": {
+              "name": "swr04_arithmetic",
+              "arguments": {
+                "expression": "90 / 4"
+              }
+            },
+            "ok": true,
+            "raw_output": "{\"ok\": true, \"output\": {\"answer\": \"45/2\", \"method\": \"whitelisted exact expression\"}, \"tool\": \"swr04_arithmetic\"}",
+            "output": {
+              "answer": "45/2",
+              "method": "whitelisted exact expression"
+            },
+            "elapsed_seconds": 0.000125838999338157,
+            "error": null
+          }
+        },
+        {
+          "call": {
+            "name": "swr04_python",
+            "arguments": {
+              "code": "print(sum(x*x for x in (2, 3, 4)))"
+            }
+          },
+          "expected": "29",
+          "result": {
+            "call": {
+              "name": "swr04_python",
+              "arguments": {
+                "code": "print(sum(x*x for x in (2, 3, 4)))"
+              }
+            },
+            "ok": true,
+            "raw_output": "{\"ok\": true, \"output\": {\"exit_code\": 0, \"filesystem_isolation\": false, \"namespace\": \"user+net+mount+pid\", \"ok\": true, \"resource_limits\": {\"memory_mb\": 256, \"timeout_seconds\": 2.0}, \"stderr\": \"\", \"stdout\": \"29\\n\"}, \"tool\": \"swr04_python\"}",
+            "output": {
+              "ok": true,
+              "exit_code": 0,
+              "stdout": "29\n",
+              "stderr": "",
+              "namespace": "user+net+mount+pid",
+              "resource_limits": {
+                "timeout_seconds": 2.0,
+                "memory_mb": 256
+              },
+              "filesystem_isolation": false
+            },
+            "elapsed_seconds": 0.017442094000216457,
+            "error": null
+          }
+        }
+      ],
+      "all_arithmetic_passed": true,
+      "python_passed": true,
+      "python_filesystem_isolation": false,
+      "filesystem_isolation_qualified": false,
+      "production_ready": false
+    }
+  },
+  "pretrained_candidates": {
+    "registry": {
+      "path": "configs/pretrained_candidates.json",
+      "sha256": "be4dc46aa1f30882a112bf2721799556da7a0a4a2c00247dae3302c9c4788e6d",
+      "status": "pinned_metadata_only_not_evaluated",
+      "candidate_count": 8
+    },
+    "status": "blocked_no_local_weights_or_verified_runtime",
+    "candidates": [
+      {
+        "key": "qwen3-0.6b",
+        "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+        "adapter_status": "unverified_runtime_not_installed",
+        "local_result": null,
+        "benchmark_status": "not_run"
+      },
+      {
+        "key": "qwen3-1.7b",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "adapter_status": "unverified_runtime_not_installed",
+        "local_result": null,
+        "benchmark_status": "not_run"
+      },
+      {
+        "key": "smollm3-3b",
+        "revision": "fcdab600285a1a9288ed2b08a38e2499bb9cca79",
+        "adapter_status": "unverified_runtime_not_installed",
+        "local_result": null,
+        "benchmark_status": "not_run"
+      },
+      {
+        "key": "qwen2.5-coder-1.5b-instruct",
+        "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+        "adapter_status": "unverified_runtime_not_installed",
+        "local_result": null,
+        "benchmark_status": "not_run"
+      },
+      {
+        "key": "olala-v1.0-mini-7a1b",
+        "revision": "8528ab5107fb64fd5f8e74d57cfa9d8dfa81d1d7",
+        "adapter_status": "unverified_custom_runtime_required",
+        "local_result": null,
+        "benchmark_status": "not_run"
+      },
+      {
+        "key": "qwen3-1.7b-gguf-q4-k-m",
+        "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
+        "adapter_status": "blocked_http_server_artifact_not_attested",
+        "local_result": null,
+        "benchmark_status": "not_run"
+      },
+      {
+        "key": "smollm3-3b-gguf-q4-k-m",
+        "revision": "4965cb60b150737b68a0408c36aeefb65078f894",
+        "adapter_status": "blocked_http_server_artifact_not_attested",
+        "local_result": null,
+        "benchmark_status": "not_run"
+      },
+      {
+        "key": "olala-v1.0-mini-7a1b-gguf-q5-k-m",
+        "revision": "dc293de5b62d3233f74501ee79e112983cfb8af6",
+        "adapter_status": "blocked_http_server_artifact_not_attested_and_custom_runtime_required",
+        "local_result": null,
+        "benchmark_status": "not_run"
+      }
+    ]
+  },
+  "limitations": [
+    "All eight preserved native checkpoints scored 0/17 in the native-only track.",
+    "Tool-assisted model runs parsed 0/3 valid calls and executed 0 tools; this is a model result, not a tool-engine failure.",
+    "The restricted arithmetic/Python engine passed separate known-answer tests; no model tool capability is inferred from that selftest. Python filesystem isolation is false and remains unqualified.",
+    "No pretrained candidate was downloaded or loaded; advertised upstream scores are not used.",
+    "CPU-only measurements are not accelerator or production qualification.",
+    "The newly authored release has no semantic leakage or generalization claim."
+  ],
+  "native_capability_qualified": false,
+  "production_ready": false
+}
