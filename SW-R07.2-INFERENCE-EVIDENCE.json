@@ -1,0 +1,29 @@
+{
+  "schema_version": "swr07-2-inference-evidence-v1",
+  "generated_at": "2026-12-30T20:59:33.042458+00:00",
+  "status": "not_run_upstream_blocked",
+  "model_loading_attempted": false,
+  "model_loaded": false,
+  "requests_sent": 0,
+  "raw_generations": [],
+  "tracks": {
+    "track_a_unadapted": {
+      "status": "not_run",
+      "requests_sent": 0,
+      "raw_output_path": null
+    },
+    "track_b_silverwing_native": {
+      "status": "not_run",
+      "requests_sent": 0,
+      "raw_output_path": null
+    },
+    "track_c_tool_assisted": {
+      "status": "not_run",
+      "requests_sent": 0,
+      "raw_output_path": null
+    }
+  },
+  "inference_verified": false,
+  "production_ready": false,
+  "note": "No model was loaded and no inference request was sent. Tracks are kept separate and have no scores or outputs."
+}

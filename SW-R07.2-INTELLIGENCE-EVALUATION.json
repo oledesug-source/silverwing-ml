@@ -1,0 +1,37 @@
+{
+  "schema_version": "swr07-2-intelligence-evaluation-v1",
+  "generated_at": "2026-12-30T20:59:33.042458+00:00",
+  "status": "not_run_upstream_blocked",
+  "benchmark": {
+    "source": "benchmarks/swr07 candidate set; not executed for Diah",
+    "candidate_item_count": 17,
+    "native_item_count": 14,
+    "tool_item_count": 3,
+    "semantic_independence": "unverified",
+    "diah_items_executed": 0
+  },
+  "tracks": {
+    "track_a_unadapted": {
+      "status": "not_run",
+      "items_evaluated": 0,
+      "score": null,
+      "raw_generations": []
+    },
+    "track_b_silverwing_native": {
+      "status": "not_run",
+      "items_evaluated": 0,
+      "score": null,
+      "raw_generations": []
+    },
+    "track_c_tool_assisted": {
+      "status": "not_run",
+      "items_evaluated": 0,
+      "score": null,
+      "raw_generations": []
+    }
+  },
+  "scores": null,
+  "capability_qualified": false,
+  "production_ready": false,
+  "note": "No intelligence evaluation was run. The existing candidate benchmark is not Diah evidence, and exact-overlap checks do not clear semantic independence."
+}

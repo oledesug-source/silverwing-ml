@@ -1,0 +1,76 @@
+{
+  "schema_version": "swr07-2-completion-gate-v1",
+  "generated_at": "2026-12-30T20:59:33.042458+00:00",
+  "status": "blocked_external_dependencies_before_model_execution",
+  "stages": {
+    "configuration_discovery": {
+      "status": "partial_accessible_scope_only",
+      "passed": false,
+      "evidence": "SW-R07.2-DIAH-REPOSITORY-DISCOVERY.md",
+      "detail": "Accessible repositories and local history were searched; no Diah repository or usable Ollama configuration was located."
+    },
+    "artifact_recovery": {
+      "status": "blocked_no_repository_runtime_or_endpoint",
+      "passed": false,
+      "evidence": "SW-R07.2-OLLAMA-MODEL-RECOVERY.json",
+      "detail": "No Qwen3 1.7B artifact, manifest, or immutable digest was recovered; no download was attempted."
+    },
+    "model_loading": {
+      "status": "not_run_upstream_blocked",
+      "passed": false,
+      "evidence": "SW-R07.2-INFERENCE-EVIDENCE.json",
+      "detail": "No model loading was attempted."
+    },
+    "inference": {
+      "status": "not_run_upstream_blocked",
+      "passed": false,
+      "evidence": "SW-R07.2-INFERENCE-EVIDENCE.json",
+      "detail": "Zero requests were sent and no raw generations exist."
+    },
+    "intelligence_evaluation": {
+      "status": "not_run_upstream_blocked",
+      "passed": false,
+      "evidence": "SW-R07.2-INTELLIGENCE-EVALUATION.json",
+      "detail": "Tracks A, B, and C were not evaluated; semantic benchmark independence remains unverified."
+    },
+    "tool_use": {
+      "status": "not_run_upstream_blocked",
+      "passed": false,
+      "evidence": "SW-R07.2-TOOL-USE-RESULTS.json",
+      "detail": "No model-controlled calls or executions occurred; independent security isolation was not evaluated for a model run."
+    },
+    "silverwing_integration": {
+      "status": "not_run_upstream_blocked",
+      "passed": false,
+      "evidence": "SW-R07.2-SILVERWING-INTEGRATION.md",
+      "detail": "No development integration, registry entry, adapter, or checkpoint was created."
+    },
+    "diah_integration": {
+      "status": "blocked_diah_repository_unresolved",
+      "passed": false,
+      "evidence": "SW-R07.2-DIAH-COMPATIBILITY.md",
+      "detail": "Diah implementation, runtime, and compatibility remain unknown; no production modification was made."
+    },
+    "production_qualification": {
+      "status": "blocked_upstream_evidence_missing",
+      "passed": false,
+      "evidence": "SW-R07.2-RESOURCE-QUALIFICATION.json",
+      "detail": "No model resource, capability, integration, or production qualification evidence exists."
+    }
+  },
+  "model_recovered": false,
+  "model_loaded": false,
+  "inference_verified": false,
+  "development_only_integration_created": false,
+  "capability_qualified": false,
+  "checkpoint_promoted": false,
+  "production_ready": false,
+  "required_to_unblock": [
+    "Provide the actual Diah repository location and an authorised internal Ollama endpoint/access route, or confirm that infrastructure is unavailable.",
+    "Verify service health, model inventory and immutable digest, persistent storage, and initialization before any download or inference.",
+    "Verify transfer destination, storage, network conditions, and obtain approval for any model transfer or production change.",
+    "After real inference succeeds, produce separate Track A/B/C raw evidence, independent benchmark review, resource measurements, and security isolation evidence before qualification."
+  ],
+  "owner_action": "Supply repository/endpoint access information without credentials, or confirm that the infrastructure is unavailable.",
+  "note": "This is a blocked discovery snapshot, not a completed SW-R07.2 programme or a model-capability claim."
+}

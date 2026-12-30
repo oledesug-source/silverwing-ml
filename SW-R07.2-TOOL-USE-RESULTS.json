@@ -1,0 +1,15 @@
+{
+  "schema_version": "swr07-2-tool-use-results-v1",
+  "generated_at": "2026-12-30T20:59:33.042458+00:00",
+  "status": "not_run_upstream_blocked",
+  "model_controlled_tool_calls": 0,
+  "model_controlled_tool_use_verified": false,
+  "manually_supplied_calls_counted": false,
+  "filesystem_python_executions": 0,
+  "security_isolation_status": "not_evaluated",
+  "security_isolation_qualified": false,
+  "successful_task_completion": null,
+  "valid_structured_calls": null,
+  "production_ready": false,
+  "note": "No model-generated tool call or tool execution occurred. Fixtures, manually supplied calls, and infrastructure self-tests are not model-controlled tool-use evidence; filesystem/Python execution requires independent security isolation."
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "swr07-2-resource-qualification-v1",
+  "generated_at": "2026-12-30T20:59:33.042458+00:00",
+  "status": "blocked_no_diah_model_resource_evidence",
+  "host_probe": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "cpu_count": 2,
+    "mem_total_kib": 4034452,
+    "free_disk_bytes": 6602788864,
+    "disk_path": "/home/user",
+    "torch_version": "2.5.1+cu124",
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "ollama_cli_found": false,
+    "docker_socket_found": false
+  },
+  "diah_model_resources": {
+    "artifact_bytes": null,
+    "required_disk_bytes": null,
+    "required_memory_bytes": null,
+    "required_accelerator": null,
+    "persistent_storage_verified": false,
+    "destination_verified": false
+  },
+  "transfer": {
+    "attempted": false,
+    "network_conditions_verified": false,
+    "storage_verified": false
+  },
+  "model_resource_qualified": false,
+  "gpu_qualified": false,
+  "production_ready": false,
+  "note": "Host measurements are not Diah model resource qualification. No model artifact or authorized transfer was available to measure."
+}

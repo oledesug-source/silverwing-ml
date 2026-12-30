@@ -1,0 +1,45 @@
+{
+  "schema_version": "swr07-2-ollama-model-recovery-v1",
+  "generated_at": "2026-12-30T20:59:33.042458+00:00",
+  "status": "blocked_no_accessible_diah_repository_or_ollama_runtime",
+  "scope": "Accessible workspace, filesystem, and authenticated GitHub owner inventory only; absence here is not proof of absence elsewhere.",
+  "diah_repository": {
+    "location": null,
+    "located": false,
+    "accessible_checkout": false,
+    "evidence": [
+      "SW-R07.2-DIAH-REPOSITORY-DISCOVERY.md",
+      "No Diah checkout was located under /home/user in the discovery probes.",
+      "No Diah/Ollama implementation was found in the accessible Silverwing current trees; commit-message history searches found no matches."
+    ]
+  },
+  "ollama_runtime": {
+    "cli_found": false,
+    "running_process_found": false,
+    "docker_cli_found": false,
+    "docker_socket_found": false,
+    "authorized_endpoint": null,
+    "service_health_verified": false,
+    "model_inventory_verified": false
+  },
+  "requested_model": {
+    "alias": "qwen3:1.7b",
+    "artifact_recovered": false,
+    "artifact_path": null,
+    "artifact_sha256": null,
+    "manifest": null,
+    "immutable_digest": null,
+    "persistent_storage_verified": false
+  },
+  "download": {
+    "attempted": false,
+    "destination_verified": false,
+    "storage_verified": false,
+    "network_conditions_verified": false
+  },
+  "model_loading_attempted": false,
+  "model_loaded": false,
+  "inference_performed": false,
+  "production_modified": false,
+  "note": "No weights, model digest, loading result, or inference result were established. Configuration or an alias is not artifact recovery."
+}
