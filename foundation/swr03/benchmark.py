@@ -14,7 +14,7 @@ from typing import Any
 
 from .abstractions import ModelAdapter
 
-SCORER_VERSION = "swr03-exact-native-scorer-v1"
+SCORER_VERSION = "swr03-exact-native-scorer-v2"
 _NUMBER = re.compile(r"(?<![\w.])[-+]?\d+(?:\s*/\s*\d+)?(?:\.\d+)?(?:[eE][-+]?\d+)?%?")
 _TASK_TYPES = {"numeric", "exact_match", "json", "boolean", "classification"}
 
@@ -47,7 +47,7 @@ def _exact_text(value: Any) -> str:
     return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", str(value)).strip())
 
 
-def score_native_response(response: Any, reference: Any, task_type: str) -> dict[str, Any]:
+def score_native_response(response: Any, reference: Any, task_type: str, labels: Any = None) -> dict[str, Any]:
     """Score without SymPy, tools, fuzzy matching, or neural assistance.
 
     Numeric answers use exact rational equality and the final numeric token.
@@ -84,13 +84,31 @@ def score_native_response(response: Any, reference: Any, task_type: str) -> dict
     if task_type in {"boolean", "classification"}:
         predicted = _exact_text(response).casefold()
         expected = _exact_text(reference).casefold()
-        parsed = bool(predicted) and bool(expected)
+        if task_type == "boolean":
+            # Boolean answers have a fixed inventory; an optional labels
+            # field must not make arbitrary text parseable.
+            allowed = {"yes", "true", "1", "no", "false", "0"}
+            parsed = predicted in allowed and expected in allowed
+            scoring = "normalized_boolean_recognized_values"
+        else:
+            # Classification is only parseable when the benchmark supplies
+            # its label inventory.  Without one, arbitrary nonempty text must
+            # not be counted as a successful classification parse.
+            if not isinstance(labels, (list, tuple, set)) or not labels:
+                parsed = False
+                scoring = "normalized_classification_label_inventory_required"
+            else:
+                if any(not isinstance(label, str) or not label for label in labels):
+                    raise ValueError("labels must contain non-empty strings")
+                allowed = {_exact_text(label).casefold() for label in labels}
+                parsed = predicted in allowed and expected in allowed
+                scoring = "normalized_classification_with_label_inventory"
         return {
             "parsed": parsed,
             "correct": bool(parsed and predicted == expected),
             "predicted_value": predicted,
             "reference_value": expected,
-            "scoring": "normalized_classification",
+            "scoring": scoring,
         }
     predicted_text = _exact_text(response)
     expected_text = _exact_text(reference)
@@ -133,6 +151,11 @@ def load_items(path: str | Path) -> list[dict[str, Any]]:
             raise ValueError(f"benchmark row missing prompt/reference: {path}")
         if row.get("task_type", "exact_match") not in _TASK_TYPES:
             raise ValueError(f"unsupported task type in {path}")
+        if "labels" in row and (
+            not isinstance(row["labels"], (list, tuple)) or not row["labels"]
+            or any(not isinstance(label, str) or not label for label in row["labels"])
+        ):
+            raise ValueError(f"labels must be a non-empty string list in {path}")
     return rows
 
 
@@ -169,6 +192,7 @@ class NativeBenchmarkRunner:
                 "prompt": row["prompt"],
                 "reference": row["reference"],
                 "task_type": row.get("task_type", "exact_match"),
+                "labels": row.get("labels"),
                 "verification": row.get("verification"),
                 "mode": "native_no_tools",
                 "response": None,
@@ -188,7 +212,9 @@ class NativeBenchmarkRunner:
                 response = generated.get("generated_text")
                 if response is None:
                     response = generated.get("raw_output", "")
-                parsing = score_native_response(response, row["reference"], record["task_type"])
+                parsing = score_native_response(
+                    response, row["reference"], record["task_type"], labels=row.get("labels")
+                )
                 record.update({
                     "response": response,
                     "native": generated,

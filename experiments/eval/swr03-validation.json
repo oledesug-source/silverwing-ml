@@ -1,0 +1,43 @@
+{
+  "schema_version": "swr03-full-validation-v1",
+  "validated_at": "2026-12-30T18:05:38.196869+00:00",
+  "validation_examples": 10,
+  "validation_blocks": 10,
+  "supervised_tokens_validation": 38,
+  "initial": {
+    "checkpoint": "experiments/checkpoints/swr02-native/final.pt",
+    "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+    "strict_load": true,
+    "run_id": "20261230T172947Z",
+    "step": 240,
+    "model_config_digest": "4de7c3fabc1c64e977b7012d9729c641f6e7609a6f65ec35dc94a91540252e43",
+    "dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+    "full_validation": {
+      "loss": 7.914750676406057,
+      "perplexity": 2737.3639558756304,
+      "targets": 38,
+      "blocks": 10
+    },
+    "finite_logits": true
+  },
+  "final": {
+    "checkpoint": "experiments/checkpoints/swr03-native/final.pt",
+    "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+    "strict_load": true,
+    "run_id": "20261230T180037Z",
+    "step": 120,
+    "model_config_digest": "021946feff4ec81a92dacd7b756e769c4bf1e171ab0de426350c529e37785bff",
+    "dataset_hash": "9a0391bd1a8518eda86b55638211f558a557b94896cfd12868102f335ffc2125",
+    "full_validation": {
+      "loss": 6.335086446059377,
+      "perplexity": 564.0181580248769,
+      "targets": 38,
+      "blocks": 10
+    },
+    "finite_logits": true
+  },
+  "loss_change": -1.5796642303466797,
+  "trainer_subset_note": "The training report evaluates 8 blocks/24 targets; this report evaluates all 10 blocks/38 targets.",
+  "quality_qualified": false,
+  "production_ready": false
+}

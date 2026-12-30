@@ -1,0 +1,375 @@
+{
+  "schema_version": "swr03-service-smoke-v1",
+  "health_before": {
+    "status": "no_model",
+    "loaded": false,
+    "active_model_id": null,
+    "environment": "development",
+    "available_models": [
+      "swr02-compact-baseline",
+      "swr03-compact-adapted"
+    ],
+    "production_ready": false,
+    "native_tools_used": false
+  },
+  "switched_model": {
+    "model_id": "swr03-compact-adapted",
+    "checkpoint_path": "experiments/checkpoints/swr03-native/final.pt",
+    "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+    "model_config_path": "configs/swr03_model.yaml",
+    "model_config_digest": "021946feff4ec81a92dacd7b756e769c4bf1e171ab0de426350c529e37785bff",
+    "tokenizer_dir": "experiments/tokenizer",
+    "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+    "dataset_hash": "9a0391bd1a8518eda86b55638211f558a557b94896cfd12868102f335ffc2125",
+    "run_id": "20261230T180037Z",
+    "step": 120,
+    "git_commit": "d91cb36a32b4e14f1d13897f60e699a7fe5a351e",
+    "num_parameters": 2392704,
+    "device": "cpu",
+    "prompt_template": "Question: {prompt}\nAnswer: ",
+    "native_tools_used": false,
+    "production_ready": false
+  },
+  "health_after": {
+    "status": "ok",
+    "loaded": true,
+    "active_model_id": "swr03-compact-adapted",
+    "environment": "development",
+    "available_models": [
+      "swr02-compact-baseline",
+      "swr03-compact-adapted"
+    ],
+    "production_ready": false,
+    "native_tools_used": false
+  },
+  "generation": {
+    "raw_output": ".\n\n\n",
+    "raw_text": ".\n\n\n",
+    "generated_text": ".",
+    "text": ".",
+    "token_ids": [
+      50,
+      14,
+      14,
+      14
+    ],
+    "generated_token_ids": [
+      50,
+      14,
+      14,
+      14
+    ],
+    "input_prompt": "Compute 13 + 17.",
+    "prompt_text": "Question: Compute 13 + 17.\nAnswer: ",
+    "prompt_token_ids": [
+      85,
+      121,
+      355,
+      340,
+      508,
+      795,
+      10980,
+      50,
+      14,
+      352
+    ],
+    "elapsed_seconds": 0.021901240999795846,
+    "decoding": {
+      "temperature": 0.0,
+      "top_k": 0,
+      "top_p": 1.0,
+      "max_new_tokens": 4,
+      "stop_on_eos": true
+    },
+    "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+    "model_id": "swr03-compact-adapted"
+  },
+  "stream_events": [
+    {
+      "token_id": 50,
+      "token_ids": [
+        50
+      ],
+      "raw_text": ".",
+      "raw_output": ".",
+      "elapsed_seconds": 0.01177264199941419,
+      "input_prompt": "Compute 13 + 17.",
+      "prompt_text": "Question: Compute 13 + 17.\nAnswer: ",
+      "prompt_token_ids": [
+        85,
+        121,
+        355,
+        340,
+        508,
+        795,
+        10980,
+        50,
+        14,
+        352
+      ],
+      "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+      "model_id": "swr03-compact-adapted"
+    },
+    {
+      "token_id": 14,
+      "token_ids": [
+        50,
+        14
+      ],
+      "raw_text": ".\n",
+      "raw_output": ".\n",
+      "elapsed_seconds": 0.025707929999953194,
+      "input_prompt": "Compute 13 + 17.",
+      "prompt_text": "Question: Compute 13 + 17.\nAnswer: ",
+      "prompt_token_ids": [
+        85,
+        121,
+        355,
+        340,
+        508,
+        795,
+        10980,
+        50,
+        14,
+        352
+      ],
+      "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+      "model_id": "swr03-compact-adapted"
+    },
+    {
+      "token_id": 14,
+      "token_ids": [
+        50,
+        14,
+        14
+      ],
+      "raw_text": ".\n\n",
+      "raw_output": ".\n\n",
+      "elapsed_seconds": 0.03713867399983428,
+      "input_prompt": "Compute 13 + 17.",
+      "prompt_text": "Question: Compute 13 + 17.\nAnswer: ",
+      "prompt_token_ids": [
+        85,
+        121,
+        355,
+        340,
+        508,
+        795,
+        10980,
+        50,
+        14,
+        352
+      ],
+      "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+      "model_id": "swr03-compact-adapted"
+    },
+    {
+      "token_id": 14,
+      "token_ids": [
+        50,
+        14,
+        14,
+        14
+      ],
+      "raw_text": ".\n\n\n",
+      "raw_output": ".\n\n\n",
+      "elapsed_seconds": 0.051617578999866964,
+      "input_prompt": "Compute 13 + 17.",
+      "prompt_text": "Question: Compute 13 + 17.\nAnswer: ",
+      "prompt_token_ids": [
+        85,
+        121,
+        355,
+        340,
+        508,
+        795,
+        10980,
+        50,
+        14,
+        352
+      ],
+      "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+      "model_id": "swr03-compact-adapted"
+    },
+    {
+      "done": true,
+      "model_id": "swr03-compact-adapted",
+      "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3"
+    }
+  ],
+  "evaluation": {
+    "schema_version": "swr03-native-benchmark-v1",
+    "started_at": "2026-12-30T18:05:34.117538+00:00",
+    "completed_at": "2026-12-30T18:05:34.137954+00:00",
+    "elapsed_seconds": 0.02037238899993099,
+    "configuration": {
+      "benchmark_path": "benchmarks/swr03/heldout.jsonl",
+      "benchmark_sha256": "a84d1f15d16f77458312f7443a7d90f66dde9ae7beeab5931fa468acdcca65eb",
+      "max_new_tokens": 4,
+      "limit": 1,
+      "mode": "native_no_tools",
+      "external_tools_used": false,
+      "scorer": "swr03-exact-native-scorer-v2",
+      "checkpoint": {
+        "model_id": "swr03-compact-adapted",
+        "checkpoint_path": "experiments/checkpoints/swr03-native/final.pt",
+        "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+        "model_config_path": "configs/swr03_model.yaml",
+        "model_config_digest": "021946feff4ec81a92dacd7b756e769c4bf1e171ab0de426350c529e37785bff",
+        "tokenizer_dir": "experiments/tokenizer",
+        "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+        "dataset_hash": "9a0391bd1a8518eda86b55638211f558a557b94896cfd12868102f335ffc2125",
+        "run_id": "20261230T180037Z",
+        "step": 120,
+        "git_commit": "d91cb36a32b4e14f1d13897f60e699a7fe5a351e",
+        "num_parameters": 2392704,
+        "device": "cpu",
+        "prompt_template": "Question: {prompt}\nAnswer: ",
+        "native_tools_used": false,
+        "production_ready": false
+      }
+    },
+    "metrics": {
+      "n": 1,
+      "parsed": 0,
+      "correct": 0,
+      "unparsed": 1,
+      "accuracy": 0.0,
+      "parse_rate": 0.0,
+      "failed_items": 0,
+      "mean_item_seconds": 0.020343993000096816
+    },
+    "category_metrics": {
+      "arithmetic": {
+        "n": 1,
+        "parsed": 0,
+        "correct": 0,
+        "unparsed": 1,
+        "accuracy": 0.0,
+        "parse_rate": 0.0,
+        "failed_items": 0,
+        "mean_item_seconds": 0.020343993000096816
+      }
+    },
+    "track_metrics": {
+      "arithmetic": {
+        "n": 1,
+        "parsed": 0,
+        "correct": 0,
+        "unparsed": 1,
+        "accuracy": 0.0,
+        "parse_rate": 0.0,
+        "failed_items": 0,
+        "mean_item_seconds": 0.020343993000096816
+      }
+    },
+    "items": [
+      {
+        "item_id": "test-arithmetic-01",
+        "category": "arithmetic",
+        "track": "arithmetic",
+        "prompt": "Compute 13 + 17.",
+        "reference": "30",
+        "task_type": "numeric",
+        "labels": null,
+        "verification": "exact integer arithmetic",
+        "mode": "native_no_tools",
+        "response": ".",
+        "native": {
+          "raw_output": ".\n\n\n",
+          "raw_text": ".\n\n\n",
+          "generated_text": ".",
+          "text": ".",
+          "token_ids": [
+            50,
+            14,
+            14,
+            14
+          ],
+          "generated_token_ids": [
+            50,
+            14,
+            14,
+            14
+          ],
+          "input_prompt": "Compute 13 + 17.",
+          "prompt_text": "Question: Compute 13 + 17.\nAnswer: ",
+          "prompt_token_ids": [
+            85,
+            121,
+            355,
+            340,
+            508,
+            795,
+            10980,
+            50,
+            14,
+            352
+          ],
+          "elapsed_seconds": 0.020174969999970926,
+          "decoding": {
+            "temperature": 0.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "max_new_tokens": 4,
+            "stop_on_eos": true
+          },
+          "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+          "model_id": "swr03-compact-adapted"
+        },
+        "raw_output": ".\n\n\n",
+        "token_ids": [
+          50,
+          14,
+          14,
+          14
+        ],
+        "prompt_token_ids": [
+          85,
+          121,
+          355,
+          340,
+          508,
+          795,
+          10980,
+          50,
+          14,
+          352
+        ],
+        "parsing": {
+          "parsed": false,
+          "correct": false,
+          "predicted_value": null,
+          "reference_value": "30",
+          "scoring": "exact_rational_final_number_percent_as_fraction"
+        },
+        "correctness": false,
+        "timing": {
+          "total_seconds": 0.020343993000096816
+        },
+        "error": null,
+        "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+        "model_id": "swr03-compact-adapted",
+        "raw_text": ".\n\n\n",
+        "generated_text": ".",
+        "generated_token_ids": [
+          50,
+          14,
+          14,
+          14
+        ],
+        "prompt_text": "Question: Compute 13 + 17.\nAnswer: ",
+        "decoding": {
+          "temperature": 0.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "max_new_tokens": 4,
+          "stop_on_eos": true
+        },
+        "native_elapsed_seconds": 0.020174969999970926
+      }
+    ]
+  },
+  "production_ready": false,
+  "native_capability_qualified": false
+}

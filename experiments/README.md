@@ -232,6 +232,33 @@ Regenerate with `scripts/swr02_make_training_subset.py --force`.
 
 Raw benchmark reports contain prompt/generated IDs and text, parsing/correctness, per-item timing, and checkpoint provenance. Small SW-R02 JSON reports and initialization/training sidecars are committed for auditability; large derived corpora and `.pt` checkpoints are intentionally not committed, and their hashes and paths remain the provenance record here.
 
+### swr03-synthetic-compact-adaptation-v1 — bounded CPU adaptation and native evaluation
+
+| Field | Value |
+|-------|-------|
+| `run_id` | `20261230T180037Z` |
+| `git_commit` | `d91cb36a32b4e14f1d13897f60e699a7fe5a351e` (training code/commit; evaluation-only updates are later commits) |
+| `train_config_digest` | `e6d731d6d2fc088370385cfec66756188187c108f87b7332340541ac8a74950b` |
+| `dataset_version` | `swr03-synthetic-v1` |
+| `model_version` | `silverwing-swr03-compact-v1`; 2 layers; 2,392,704 unique parameters |
+| `model_config_digest` | `021946feff4ec81a92dacd7b756e769c4bf1e171ab0de426350c529e37785bff` |
+| `tokenizer` | tokenizer-v1 (`22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e`) |
+| `dataset` | `benchmarks/swr03/training.jsonl`; 25 train/10 validation; SHA-256 `9a0391bd1a8518eda86b55638211f558a557b94896cfd12868102f335ffc2125` |
+| `heldout` | `benchmarks/swr03/heldout.jsonl`; 12 items; SHA-256 `a84d1f15d16f77458312f7443a7d90f66dde9ae7beeab5931fa468acdcca65eb` |
+| `init_from` | `experiments/checkpoints/swr02-native/final.pt`; SHA-256 `ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6` |
+| `seed` | `42`; CPU; batch 1; gradient accumulation 2; block 128 |
+| `start_time` / `end_time` | `2026-12-30T18:00:37.104132+00:00` / `2026-12-30T18:00:51.330357+00:00` |
+| `steps` / `tokens seen` | 120 / 30,720; 14.149 seconds; 2,171.17 tokens/s |
+| `checkpoint` | `experiments/checkpoints/swr03-native/final.pt`; SHA-256 `970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3` |
+| `best_checkpoint` | `experiments/checkpoints/swr03-native/best.pt`; SHA-256 `0231fe065119db1c4bf1b9cef515e8003b5cfb05bdac38c5b3197141bc6f31e9` |
+| `full_validation` | initial 7.914750676406057 -> final 6.335086446059377; 10 blocks/38 targets; loss improvement is not capability evidence |
+| `evaluation_report` | `experiments/eval/swr03-baseline-heldout-v2.json`, `swr03-adapted-heldout-v2.json`, `swr03-validation.json` |
+| `final_reports` | `SW-R03-EVALUATION.json`, `SW-R03-COMPLETION-GATE.json`, `SW-R03-INDEPENDENT-VERIFICATION.json` |
+| `benchmark_result` | v2 native held-out: baseline 0/12 correct, adapted 0/12 correct; parsed 1/12 for each; v1 reports preserved separately |
+| `service_registry` | development contains baseline/adapted models; production is empty; `production_ready: false` |
+| `promotion_result` | **rejected for native capability/production use**; bounded synthetic adaptation only |
+| `failed_attempt` | `experiments/checkpoints/swr03-native-attempt-1/` preserved; hashed failure record `experiments/eval/swr03-training-attempt-1.json` |
+
 ## Required manifest fields
 
 | Field                | Meaning                                                        |

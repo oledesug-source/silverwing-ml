@@ -1,0 +1,257 @@
+{
+  "assessment": "SW-R03 — Bounded Native Adaptation, Evidence, and Serving Contracts",
+  "schema_version": "1.0",
+  "generated_at": "2026-12-30T18:06:26.369324+00:00",
+  "schema": {
+    "description": "Self-describing SW-R03 deliverable/completion gate. Report completion is separate from native capability and production qualification.",
+    "check_status_enum": [
+      "passed",
+      "failed",
+      "blocked"
+    ],
+    "decision_semantics": {
+      "deliverable_set_gate": "Whether all ten required reports exist and are internally linked.",
+      "core_execution_gate": "Whether data, training, compatibility, regression, service, independent, and test checks passed.",
+      "native_capability_gate": "Whether the adapted checkpoint parsed and solved the held-out native benchmark; it did not.",
+      "hardware_gate": "CPU-only execution is partial; no accelerator qualification is claimed.",
+      "overall_gate": "Completed with qualifications does not mean production ready."
+    }
+  },
+  "scope": {
+    "branch": "arena/052e533b-silverwing-ml",
+    "base_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+    "training_commit": "d91cb36a32b4e14f1d13897f60e699a7fe5a351e",
+    "new_training_performed": true,
+    "historical_weights_recovered": false,
+    "device": "cpu"
+  },
+  "deliverables": [
+    {
+      "id": "implementation",
+      "path": "SW-R03-IMPLEMENTATION.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "dataset-provenance",
+      "path": "SW-R03-DATASET-PROVENANCE.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "training-provenance",
+      "path": "SW-R03-TRAINING-PROVENANCE.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "checkpoint-validation",
+      "path": "SW-R03-CHECKPOINT-VALIDATION.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "capability-evidence",
+      "path": "SW-R03-CAPABILITY-EVIDENCE.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "serving",
+      "path": "SW-R03-SERVING.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "operations",
+      "path": "SW-R03-OPERATIONS.md",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "independent-verification",
+      "path": "SW-R03-INDEPENDENT-VERIFICATION.json",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "evaluation",
+      "path": "SW-R03-EVALUATION.json",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    },
+    {
+      "id": "completion-gate",
+      "path": "SW-R03-COMPLETION-GATE.json",
+      "required": true,
+      "present": true,
+      "status": "complete"
+    }
+  ],
+  "checks": [
+    {
+      "id": "deliverable_set",
+      "status": "passed",
+      "evidence": [
+        "SW-R03-IMPLEMENTATION.md",
+        "SW-R03-DATASET-PROVENANCE.md",
+        "SW-R03-TRAINING-PROVENANCE.md",
+        "SW-R03-CHECKPOINT-VALIDATION.md",
+        "SW-R03-CAPABILITY-EVIDENCE.md",
+        "SW-R03-SERVING.md",
+        "SW-R03-OPERATIONS.md",
+        "SW-R03-INDEPENDENT-VERIFICATION.json",
+        "SW-R03-EVALUATION.json",
+        "SW-R03-COMPLETION-GATE.json"
+      ],
+      "detail": "10/10 required SW-R03 deliverables present."
+    },
+    {
+      "id": "dataset_provenance",
+      "status": "passed",
+      "evidence": [
+        "benchmarks/swr03/manifest.json",
+        "SW-R03-DATASET-PROVENANCE.md"
+      ],
+      "detail": "Synthetic release hashes, disjoint splits, exact SW-R02 overlap check, and available corpus audits recorded; semantic independence is not claimed."
+    },
+    {
+      "id": "training_execution",
+      "status": "passed",
+      "evidence": [
+        "experiments/checkpoints/swr03-native/training_report.json",
+        "experiments/eval/swr03-training.log"
+      ],
+      "detail": "Completed 120/120 steps and 30720 tokens on CPU with strict initialization provenance."
+    },
+    {
+      "id": "full_validation_execution",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr03-validation.json"
+      ],
+      "detail": "Full validation loss 7.914750676406057 -> 6.335086446059377 over 10 blocks/38 targets; not capability evidence."
+    },
+    {
+      "id": "large_checkpoint_compatibility",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr03-checkpoint-strict.json",
+        "SW-R03-CHECKPOINT-VALIDATION.md"
+      ],
+      "detail": "One large checkpoint passed strict loading, finite parameter/logit, and cache/full-forward checks without modification; quality remains unqualified."
+    },
+    {
+      "id": "foundation_regressions",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr03-masking-validation.json",
+        "experiments/eval/swr03-generator-validation.json",
+        "tests/test_swr03.py"
+      ],
+      "detail": "Dedicated masking, unequal-length/pad-ID batch, context overflow, streaming, training/resume, registry, and service regressions are present."
+    },
+    {
+      "id": "service_workflow",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr03-service-smoke.json",
+        "SW-R03-SERVING.md"
+      ],
+      "detail": "Development model switch, health, generation, streaming, and one-item evaluation completed; production namespace is empty."
+    },
+    {
+      "id": "native_capability_quality",
+      "status": "failed",
+      "evidence": [
+        "experiments/eval/swr03-baseline-heldout-v2.json",
+        "experiments/eval/swr03-adapted-heldout-v2.json",
+        "SW-R03-CAPABILITY-EVIDENCE.md"
+      ],
+      "detail": "Native held-out correct: baseline 0/12, adapted 0/12. No native capability claim is made."
+    },
+    {
+      "id": "hardware_qualification",
+      "status": "blocked",
+      "evidence": [
+        "SW-R03-TRAINING-PROVENANCE.md",
+        "SW-R03-COMPLETION-GATE.json"
+      ],
+      "detail": "CPU-only bounded execution; no accelerator telemetry or hardware qualification is available."
+    },
+    {
+      "id": "independent_verification",
+      "status": "passed",
+      "evidence": [
+        "SW-R03-INDEPENDENT-VERIFICATION.json",
+        "experiments/eval/swr03-independent-verification.json"
+      ],
+      "detail": "Independent artifact/hash/metric/workflow verification passed."
+    },
+    {
+      "id": "full_test_suite",
+      "status": "passed",
+      "evidence": [
+        "experiments/eval/swr03-pytest.log"
+      ],
+      "detail": "Full pytest summary: 294 passed."
+    },
+    {
+      "id": "production_promotion",
+      "status": "blocked",
+      "evidence": [
+        "configs/swr03_registry.json",
+        "SW-R03-SERVING.md"
+      ],
+      "detail": "Production registry is empty; no model is qualified or promoted."
+    }
+  ],
+  "overall_gate": {
+    "status": "completed_with_qualifications",
+    "deliverable_set": "passed",
+    "core_execution": "passed",
+    "native_capability": "failed",
+    "hardware": "partially_qualified_cpu_only",
+    "production_ready": false,
+    "reason": "The experimental implementation, bounded run, and evidence set are complete with qualifications; native held-out accuracy is 0/12 for both checkpoints and production/hardware qualification remains blocked."
+  },
+  "decisions": {
+    "new_training_performed": true,
+    "historical_weights_recovered": false,
+    "native_capability_qualified": false,
+    "production_ready": false,
+    "production_models": []
+  },
+  "required_followup": "Provide a separately qualified model and accelerator/production environment before any capability or deployment claim. Preserve the failed native benchmarks and failed attempt.",
+  "evidence_index": [
+    "benchmarks/swr03/manifest.json",
+    "experiments/checkpoints/swr03-native/training_report.json",
+    "experiments/eval/swr03-validation.json",
+    "experiments/eval/swr03-checkpoint-strict.json",
+    "experiments/eval/swr03-baseline-heldout-v2.json",
+    "experiments/eval/swr03-adapted-heldout-v2.json",
+    "experiments/eval/swr03-baseline-heldout.json",
+    "experiments/eval/swr03-adapted-heldout.json",
+    "experiments/eval/swr03-service-smoke.json",
+    "experiments/eval/swr03-training-attempt-1.json",
+    "experiments/eval/swr03-pytest.log"
+  ],
+  "evaluation_sha256": "330ab8836448720051f26d5ab25dccb5824aa6b8475f123b466a143fc5610552",
+  "independent_verification_sha256": "e8d2d201fa590111d2401c2dcb2b63cc68cbbbf302b54e29761b529991507735",
+  "validation": {
+    "pytest_command": "PYTHONPATH=. .venv/bin/python -m pytest -q",
+    "pytest_result": "294 passed",
+    "branch": "arena/052e533b-silverwing-ml",
+    "head_at_report_generation": "d91cb36a32b4e14f1d13897f60e699a7fe5a351e",
+    "json_and_asset_verification": "see SW-R03-INDEPENDENT-VERIFICATION.json"
+  }
+}

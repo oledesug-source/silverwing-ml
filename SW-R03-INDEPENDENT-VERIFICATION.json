@@ -1,0 +1,65 @@
+{
+  "schema_version": "swr03-independent-verification-v1",
+  "generated_at": "2026-12-30T18:06:26.044965+00:00",
+  "ok": true,
+  "checks": [
+    {
+      "id": "json_artifacts_parse",
+      "status": "passed",
+      "detail": "parsed 17 SW-R03 JSON artifacts",
+      "evidence": []
+    },
+    {
+      "id": "dataset_hashes_and_splits",
+      "status": "passed",
+      "detail": "dataset hashes, 35 training/validation records, 12 held-out items, split and corpus audits verified",
+      "evidence": []
+    },
+    {
+      "id": "training_provenance",
+      "status": "passed",
+      "detail": "training commit d91cb36a32b4e14f1d13897f60e699a7fe5a351e, 120 steps, hashes and provenance verified",
+      "evidence": []
+    },
+    {
+      "id": "checkpoint_hashes",
+      "status": "passed",
+      "detail": "initial/final/best, large checkpoint, and preserved failed-attempt hashes verified without large model loading",
+      "evidence": []
+    },
+    {
+      "id": "compact_strict_validation",
+      "status": "passed",
+      "detail": "full validation bindings and an independent strict compact-final load verified",
+      "evidence": []
+    },
+    {
+      "id": "benchmark_v2_metrics_and_v1_preservation",
+      "status": "passed",
+      "detail": "baseline: parsed=1/12 correct=0/12; adapted: parsed=1/12 correct=0/12; raw IDs, metrics, current bindings, and v1 preservation verified",
+      "evidence": []
+    },
+    {
+      "id": "registry_and_service_smoke",
+      "status": "passed",
+      "detail": "development-only registry, checkpoint hashes, health/switch, generation/streaming, and smoke evaluation verified",
+      "evidence": []
+    },
+    {
+      "id": "foundation_regression_evidence",
+      "status": "passed",
+      "detail": "masking round-trips, unequal/pad batch fallback, context rejection, and streaming conformance verified",
+      "evidence": []
+    },
+    {
+      "id": "full_test_suite",
+      "status": "passed",
+      "detail": "full pytest log contains 294 passed and no failed summary",
+      "evidence": []
+    }
+  ],
+  "limitations": [
+    "Verification establishes artifact integrity and workflow execution, not native capability or production readiness.",
+    "The large checkpoint was hashed and inspected by its separate strict-validation report; it was not loaded by this verifier."
+  ]
+}

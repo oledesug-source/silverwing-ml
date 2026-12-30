@@ -1,0 +1,20 @@
+step 20/120 loss 5.7048 lr 9.91e-05 grad 8.432439804077148
+step 40/120 loss 6.8384 lr 8.68e-05 grad 7.30286169052124
+step 40 validation loss 6.5372
+step 60/120 loss 5.0411 lr 6.41e-05 grad 8.072800636291504
+step 80/120 loss 5.7545 lr 3.84e-05 grad 7.677516460418701
+step 80 validation loss 6.0211
+step 100/120 loss 4.8235 lr 1.81e-05 grad 7.362315654754639
+step 120/120 loss 4.6291 lr 1.00e-05 grad 7.58729362487793
+step 120 validation loss 5.9089
+{
+  "run_id": "20261230T180037Z",
+  "steps_done": 120,
+  "tokens_seen": 30720,
+  "final_train_loss": 4.629109621047974,
+  "final_eval_loss": 5.908889651298523,
+  "final_checkpoint": "experiments/checkpoints/swr03-native/final.pt",
+  "final_checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+  "production_ready": false,
+  "native_capability_qualified": false
+}

@@ -1,7 +1,38 @@
 {
   "schema_version": "swr03-model-registry-v1",
   "development": {
-    "models": {}
+    "models": {
+      "swr02-compact-baseline": {
+        "checkpoint_path": "experiments/checkpoints/swr02-native/final.pt",
+        "model_config_path": "configs/swr02_model.yaml",
+        "tokenizer_dir": "experiments/tokenizer",
+        "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+        "dataset_hash": "f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6",
+        "prompt_template": "Question: {prompt}\nAnswer: ",
+        "temperature": 0.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "stop_on_eos": true,
+        "production_ready": false,
+        "role": "swr02_compact_baseline",
+        "environment": "development"
+      },
+      "swr03-compact-adapted": {
+        "checkpoint_path": "experiments/checkpoints/swr03-native/final.pt",
+        "model_config_path": "configs/swr03_model.yaml",
+        "tokenizer_dir": "experiments/tokenizer",
+        "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+        "dataset_hash": "9a0391bd1a8518eda86b55638211f558a557b94896cfd12868102f335ffc2125",
+        "prompt_template": "Question: {prompt}\nAnswer: ",
+        "temperature": 0.0,
+        "top_k": 0,
+        "top_p": 1.0,
+        "stop_on_eos": true,
+        "production_ready": false,
+        "role": "swr03_bounded_compact_adaptation",
+        "environment": "development"
+      }
+    }
   },
   "production": {
     "models": {}

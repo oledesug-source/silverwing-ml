@@ -92,6 +92,11 @@ def test_exact_native_scorer_has_no_float_or_fuzzy_tolerance():
     assert not score_native_response("alpha", "Alpha", "exact_match")["correct"]
     assert score_native_response('{"a": 1}', {"a": 1}, "json")["correct"]
     assert not score_native_response('{"a": 2}', {"a": 1}, "json")["correct"]
+    assert not score_native_response(".", "positive", "classification", labels=["positive", "negative"])["parsed"]
+    assert score_native_response("Positive", "positive", "classification", labels=["positive", "negative"])["correct"]
+    assert not score_native_response("positive", "positive", "classification")["parsed"]
+    assert not score_native_response("maybe", "yes", "boolean")["parsed"]
+    assert not score_native_response("maybe", "yes", "boolean", labels=["maybe", "yes"])["parsed"]
 
 
 def test_benchmark_runner_preserves_raw_ids_and_failed_items(tmp_path: Path):

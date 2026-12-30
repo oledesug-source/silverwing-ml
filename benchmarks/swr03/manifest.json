@@ -7,7 +7,7 @@
   "training_path": "benchmarks/swr03/training.jsonl",
   "training_sha256": "9a0391bd1a8518eda86b55638211f558a557b94896cfd12868102f335ffc2125",
   "heldout_path": "benchmarks/swr03/heldout.jsonl",
-  "heldout_sha256": "2a74a65784abf23ac48a71416dd31697d8f2a21ccdda42892bb7fb51211003f5",
+  "heldout_sha256": "a84d1f15d16f77458312f7443a7d90f66dde9ae7beeab5931fa468acdcca65eb",
   "counts": {
     "train": 25,
     "validation": 10,

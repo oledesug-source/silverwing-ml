@@ -1,0 +1,452 @@
+{
+  "assessment": "SW-R03 — Bounded Native Adaptation, Evidence, and Serving Contracts",
+  "schema_version": "swr03-evaluation-v1",
+  "status": "completed_with_qualifications",
+  "generated_at": "2026-12-30T18:06:26.365486+00:00",
+  "scope": {
+    "branch": "arena/052e533b-silverwing-ml",
+    "base_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+    "training_commit": "d91cb36a32b4e14f1d13897f60e699a7fe5a351e",
+    "new_training_performed": true,
+    "historical_weights_recovered": false,
+    "device": "cpu"
+  },
+  "model": {
+    "name": "silverwing-swr03-compact-v1",
+    "unique_parameters": 2392704,
+    "model_config_digest": "021946feff4ec81a92dacd7b756e769c4bf1e171ab0de426350c529e37785bff",
+    "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+    "init_from": "experiments/checkpoints/swr02-native/final.pt",
+    "init_checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+    "final_checkpoint": "experiments/checkpoints/swr03-native/final.pt",
+    "final_checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+    "best_checkpoint": "experiments/checkpoints/swr03-native/best.pt",
+    "best_checkpoint_sha256": "0231fe065119db1c4bf1b9cef515e8003b5cfb05bdac38c5b3197141bc6f31e9"
+  },
+  "dataset": {
+    "version": "swr03-synthetic-v1",
+    "training_path": "benchmarks/swr03/training.jsonl",
+    "training_sha256": "9a0391bd1a8518eda86b55638211f558a557b94896cfd12868102f335ffc2125",
+    "heldout_path": "benchmarks/swr03/heldout.jsonl",
+    "heldout_sha256": "a84d1f15d16f77458312f7443a7d90f66dde9ae7beeab5931fa468acdcca65eb",
+    "counts": {
+      "train": 25,
+      "validation": 10,
+      "heldout": 12,
+      "train_tracks": {
+        "arithmetic": 16,
+        "classification": 4,
+        "exact_text": 3,
+        "json": 2
+      },
+      "validation_tracks": {
+        "arithmetic": 6,
+        "classification": 2,
+        "exact_text": 1,
+        "json": 1
+      },
+      "heldout_tracks": {
+        "arithmetic": 8,
+        "classification": 2,
+        "exact_text": 1,
+        "json": 1
+      }
+    },
+    "split_disjointness": {
+      "duplicate_normalized_prompts": [],
+      "train_validation_overlap": [],
+      "train_heldout_overlap": [],
+      "validation_heldout_overlap": [],
+      "ok": true
+    },
+    "corpus_contamination_audits": {
+      "experiments/swr02/training-corpus": {
+        "available": true,
+        "ok": true,
+        "items_checked": 12,
+        "flagged_count": 0,
+        "flagged_items": {},
+        "method": "short items: exact contiguous normalized tokens; long items: full normalized n-gram overlap",
+        "corpus_records": 304
+      },
+      "experiments/corpus": {
+        "available": true,
+        "ok": true,
+        "items_checked": 12,
+        "flagged_count": 0,
+        "flagged_items": {},
+        "method": "short items: exact contiguous normalized tokens; long items: full normalized n-gram overlap",
+        "corpus_records": 3196
+      },
+      "experiments/swr02/math-corrected-corpus": {
+        "available": true,
+        "ok": true,
+        "items_checked": 12,
+        "flagged_count": 0,
+        "flagged_items": {},
+        "method": "short items: exact contiguous normalized tokens; long items: full normalized n-gram overlap",
+        "corpus_records": 3200
+      }
+    },
+    "limitations": [
+      "Exact/n-gram audits do not establish semantic independence or generalization.",
+      "Synthetic fixtures are for bounded engineering evaluation, not a claim of native intelligence."
+    ]
+  },
+  "training": {
+    "run_id": "20261230T180037Z",
+    "steps_done": 120,
+    "max_steps": 120,
+    "tokens_seen": 30720,
+    "elapsed_seconds": 14.149,
+    "throughput_tokens_per_sec": 2171.17,
+    "final_train_loss": 4.629109621047974,
+    "trainer_validation": {
+      "loss": 5.908889651298523,
+      "perplexity": 368.2969902085337,
+      "targets": 24,
+      "blocks": 8
+    },
+    "full_validation": {
+      "initial": {
+        "loss": 7.914750676406057,
+        "perplexity": 2737.3639558756304,
+        "targets": 38,
+        "blocks": 10
+      },
+      "final": {
+        "loss": 6.335086446059377,
+        "perplexity": 564.0181580248769,
+        "targets": 38,
+        "blocks": 10
+      },
+      "loss_change": -1.5796642303466797,
+      "blocks": 10,
+      "targets": 38
+    },
+    "validation_history": [
+      {
+        "step": 40,
+        "loss": 6.537226438522339,
+        "perplexity": 690.3691389489234,
+        "targets": 24,
+        "blocks": 8
+      },
+      {
+        "step": 80,
+        "loss": 6.021058718363444,
+        "perplexity": 412.0145722914365,
+        "targets": 24,
+        "blocks": 8
+      },
+      {
+        "step": 120,
+        "loss": 5.908889651298523,
+        "perplexity": 368.2969902085337,
+        "targets": 24,
+        "blocks": 8
+      }
+    ],
+    "training_report": "experiments/checkpoints/swr03-native/training_report.json",
+    "telemetry_sha256": "6753ca77f4442e6042089edb2cc2e20c0a26ffe9962f7199875a5f25f427c248"
+  },
+  "benchmark": {
+    "path": "benchmarks/swr03/heldout.jsonl",
+    "sha256": "a84d1f15d16f77458312f7443a7d90f66dde9ae7beeab5931fa468acdcca65eb",
+    "mode": "native_no_tools",
+    "external_tools_used": false,
+    "baseline_v2": {
+      "metrics": {
+        "n": 12,
+        "parsed": 1,
+        "correct": 0,
+        "unparsed": 11,
+        "accuracy": 0.0,
+        "parse_rate": 0.08333333333333333,
+        "failed_items": 0,
+        "mean_item_seconds": 0.03402162624987189
+      },
+      "track_metrics": {
+        "arithmetic": {
+          "n": 8,
+          "parsed": 0,
+          "correct": 0,
+          "unparsed": 8,
+          "accuracy": 0.0,
+          "parse_rate": 0.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.03400311837492609
+        },
+        "classification": {
+          "n": 2,
+          "parsed": 0,
+          "correct": 0,
+          "unparsed": 2,
+          "accuracy": 0.0,
+          "parse_rate": 0.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.035570234500028164
+        },
+        "exact_text": {
+          "n": 1,
+          "parsed": 1,
+          "correct": 0,
+          "unparsed": 0,
+          "accuracy": 0.0,
+          "parse_rate": 1.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.032822115999806556
+        },
+        "json": {
+          "n": 1,
+          "parsed": 0,
+          "correct": 0,
+          "unparsed": 1,
+          "accuracy": 0.0,
+          "parse_rate": 0.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.032271982999191096
+        }
+      },
+      "raw_report": "experiments/eval/swr03-baseline-heldout-v2.json",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+      "benchmark_sha256": "a84d1f15d16f77458312f7443a7d90f66dde9ae7beeab5931fa468acdcca65eb",
+      "scorer": "swr03-exact-native-scorer-v2"
+    },
+    "adapted_v2": {
+      "metrics": {
+        "n": 12,
+        "parsed": 1,
+        "correct": 0,
+        "unparsed": 11,
+        "accuracy": 0.0,
+        "parse_rate": 0.08333333333333333,
+        "failed_items": 0,
+        "mean_item_seconds": 0.03087641649987442
+      },
+      "track_metrics": {
+        "arithmetic": {
+          "n": 8,
+          "parsed": 0,
+          "correct": 0,
+          "unparsed": 8,
+          "accuracy": 0.0,
+          "parse_rate": 0.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.030509275874806008
+        },
+        "classification": {
+          "n": 2,
+          "parsed": 0,
+          "correct": 0,
+          "unparsed": 2,
+          "accuracy": 0.0,
+          "parse_rate": 0.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.03170999750000192
+        },
+        "exact_text": {
+          "n": 1,
+          "parsed": 1,
+          "correct": 0,
+          "unparsed": 0,
+          "accuracy": 0.0,
+          "parse_rate": 1.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.032548123999731615
+        },
+        "json": {
+          "n": 1,
+          "parsed": 0,
+          "correct": 0,
+          "unparsed": 1,
+          "accuracy": 0.0,
+          "parse_rate": 0.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.03047467200030951
+        }
+      },
+      "raw_report": "experiments/eval/swr03-adapted-heldout-v2.json",
+      "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+      "benchmark_sha256": "a84d1f15d16f77458312f7443a7d90f66dde9ae7beeab5931fa468acdcca65eb",
+      "scorer": "swr03-exact-native-scorer-v2"
+    },
+    "baseline_v1_preserved": {
+      "metrics": {
+        "n": 12,
+        "parsed": 3,
+        "correct": 0,
+        "unparsed": 9,
+        "accuracy": 0.0,
+        "parse_rate": 0.25,
+        "failed_items": 0,
+        "mean_item_seconds": 0.031079401000094247
+      },
+      "track_metrics": {
+        "arithmetic": {
+          "n": 8,
+          "parsed": 0,
+          "correct": 0,
+          "unparsed": 8,
+          "accuracy": 0.0,
+          "parse_rate": 0.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.030704721000233803
+        },
+        "classification": {
+          "n": 2,
+          "parsed": 2,
+          "correct": 0,
+          "unparsed": 0,
+          "accuracy": 0.0,
+          "parse_rate": 1.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.031594315999427636
+        },
+        "exact_text": {
+          "n": 1,
+          "parsed": 1,
+          "correct": 0,
+          "unparsed": 0,
+          "accuracy": 0.0,
+          "parse_rate": 1.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.031288975999814284
+        },
+        "json": {
+          "n": 1,
+          "parsed": 0,
+          "correct": 0,
+          "unparsed": 1,
+          "accuracy": 0.0,
+          "parse_rate": 0.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.03283743600059097
+        }
+      },
+      "raw_report": "experiments/eval/swr03-baseline-heldout.json",
+      "checkpoint_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+      "benchmark_sha256": "2a74a65784abf23ac48a71416dd31697d8f2a21ccdda42892bb7fb51211003f5",
+      "scorer": "swr03-exact-native-scorer-v1"
+    },
+    "adapted_v1_preserved": {
+      "metrics": {
+        "n": 12,
+        "parsed": 3,
+        "correct": 0,
+        "unparsed": 9,
+        "accuracy": 0.0,
+        "parse_rate": 0.25,
+        "failed_items": 0,
+        "mean_item_seconds": 0.03136426141653222
+      },
+      "track_metrics": {
+        "arithmetic": {
+          "n": 8,
+          "parsed": 0,
+          "correct": 0,
+          "unparsed": 8,
+          "accuracy": 0.0,
+          "parse_rate": 0.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.03165164812480725
+        },
+        "classification": {
+          "n": 2,
+          "parsed": 2,
+          "correct": 0,
+          "unparsed": 0,
+          "accuracy": 0.0,
+          "parse_rate": 1.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.03132237299996632
+        },
+        "exact_text": {
+          "n": 1,
+          "parsed": 1,
+          "correct": 0,
+          "unparsed": 0,
+          "accuracy": 0.0,
+          "parse_rate": 1.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.030152854000334628
+        },
+        "json": {
+          "n": 1,
+          "parsed": 0,
+          "correct": 0,
+          "unparsed": 1,
+          "accuracy": 0.0,
+          "parse_rate": 0.0,
+          "failed_items": 0,
+          "mean_item_seconds": 0.03036035199966136
+        }
+      },
+      "raw_report": "experiments/eval/swr03-adapted-heldout.json",
+      "checkpoint_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+      "benchmark_sha256": "2a74a65784abf23ac48a71416dd31697d8f2a21ccdda42892bb7fb51211003f5",
+      "scorer": "swr03-exact-native-scorer-v1"
+    },
+    "native_capability": "failed",
+    "native_capability_qualified": false
+  },
+  "checkpoint_validation": {
+    "large_checkpoint": "experiments/checkpoints/trained-300/final.pt",
+    "large_checkpoint_sha256": "f4817b9c9bea839ebc5b42e76b699f50b7891506a5d70c217f3c6a47124ab950",
+    "strict_state_dict": true,
+    "finite_parameters": true,
+    "finite_logits": true,
+    "cache_equivalence": {
+      "max_abs_diff": 0.0,
+      "allclose": true,
+      "atol": 0.0001,
+      "rtol": 1e-05
+    },
+    "quality_qualified": false,
+    "report": "experiments/eval/swr03-checkpoint-strict.json"
+  },
+  "serving": {
+    "registry": "configs/swr03_registry.json",
+    "development_models": [
+      "swr02-compact-baseline",
+      "swr03-compact-adapted"
+    ],
+    "production_models": [],
+    "smoke_report": "experiments/eval/swr03-service-smoke.json",
+    "health_after": {
+      "status": "ok",
+      "loaded": true,
+      "active_model_id": "swr03-compact-adapted",
+      "environment": "development",
+      "available_models": [
+        "swr02-compact-baseline",
+        "swr03-compact-adapted"
+      ],
+      "production_ready": false,
+      "native_tools_used": false
+    },
+    "production_ready": false
+  },
+  "hardware": {
+    "cpu": "qualified_bounded",
+    "accelerator": "not_available",
+    "overall": "partially_qualified_cpu_only"
+  },
+  "independent_verification": {
+    "ok": true,
+    "checks": 9,
+    "report": "SW-R03-INDEPENDENT-VERIFICATION.json"
+  },
+  "overall_gate": {
+    "status": "completed_with_qualifications",
+    "native_capability": "failed",
+    "hardware": "partially_qualified_cpu_only",
+    "production_ready": false,
+    "reason": "Bounded execution and evidence workflows completed, but both native held-out evaluations are 0/12 correct and hardware/production qualification is unavailable."
+  },
+  "limitations": [
+    "Synthetic bounded adaptation and validation loss are not evidence of general intelligence.",
+    "Strict checkpoint loading and service workflow success are not capability or production qualification.",
+    "No accelerator, paid compute, historical weight recovery, HTTP deployment, or Diah integration is claimed."
+  ]
+}

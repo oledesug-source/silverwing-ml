@@ -54,7 +54,7 @@ def _classification(split: str, index: int, text: str, response: str) -> dict:
         return {
             "id": f"{split}-{index:02d}", "prompt": instruction, "reference": response,
             "task_type": "classification", "category": "sentiment", "track": "classification",
-            "verification": "exact normalized label",
+            "labels": ["positive", "negative"], "verification": "exact normalized label",
         }
     return {"id": f"{split}-{index:02d}", "split": split, "instruction": instruction, "response": response, "track": "classification"}
 
@@ -162,8 +162,13 @@ def main() -> None:
     train_prompts = {_normalize(row["instruction"]) for row in train}
     validation_prompts = {_normalize(row["instruction"]) for row in validation}
     test_prompts = {_normalize(row["prompt"]) for row in test}
-    if train_prompts & validation_prompts or train_prompts & test_prompts or validation_prompts & test_prompts:
-        raise ValueError("SW-R03 split prompt overlap")
+    pairwise_overlaps = {
+        "train_validation_overlap": sorted(train_prompts & validation_prompts),
+        "train_heldout_overlap": sorted(train_prompts & test_prompts),
+        "validation_heldout_overlap": sorted(validation_prompts & test_prompts),
+    }
+    if any(pairwise_overlaps.values()):
+        raise ValueError(f"SW-R03 split prompt overlap: {pairwise_overlaps}")
 
     existing_benchmark_overlap = []
     for path in sorted((root / "benchmarks/swr02").glob("*.jsonl")):
@@ -218,10 +223,8 @@ def main() -> None:
         },
         "split_disjointness": {
             "duplicate_normalized_prompts": duplicates,
-            "train_validation_overlap": sorted(train_prompts & validation_prompts),
-            "train_heldout_overlap": sorted(train_prompts & test_prompts),
-            "validation_heldout_overlap": sorted(validation_prompts & test_prompts),
-            "ok": not duplicates,
+            **pairwise_overlaps,
+            "ok": not duplicates and not any(pairwise_overlaps.values()),
         },
         "existing_swr02_exact_prompt_overlap": existing_benchmark_overlap,
         "corpus_contamination_audits": corpus_audits,
