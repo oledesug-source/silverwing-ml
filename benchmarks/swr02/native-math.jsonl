@@ -1,0 +1,20 @@
+{"id": "native-arithmetic-01", "category": "arithmetic", "prompt": "Compute 123 + 456.", "reference": "579", "task_type": "numeric"}
+{"id": "native-arithmetic-02", "category": "arithmetic", "prompt": "What is 37% of 200?", "reference": "74", "task_type": "numeric"}
+{"id": "native-algebra-01", "category": "algebra", "prompt": "Expand (3x + 2) * (5x - 4).", "reference": "15x^2 - 2x - 8", "task_type": "exact_match"}
+{"id": "native-algebra-02", "category": "algebra", "prompt": "Solve x^2 + 7x + 12 = 0.", "reference": "x = -4 or x = -3", "task_type": "exact_match"}
+{"id": "native-linear-01", "category": "linear_equations", "prompt": "Solve for x: 4x + 3 = 10x - 9.", "reference": "x = 2", "task_type": "numeric"}
+{"id": "native-linear-02", "category": "linear_equations", "prompt": "Solve for x: 2x - 5 = 8x + 7.", "reference": "x = -2", "task_type": "numeric"}
+{"id": "native-functions-01", "category": "functions", "prompt": "Evaluate f(x) = 5x - 7 at x = 6.", "reference": "23", "task_type": "numeric"}
+{"id": "native-functions-02", "category": "functions", "prompt": "Evaluate f(x) = 7x + 4 at x = -3.", "reference": "-17", "task_type": "numeric"}
+{"id": "native-differentiation-01", "category": "differentiation", "prompt": "Find the derivative of f(x) = 4x^3 + 2x - 1.", "reference": "f'(x) = 12x^2 + 2", "task_type": "exact_match"}
+{"id": "native-differentiation-02", "category": "differentiation", "prompt": "Find the derivative of f(x) = 2*sin(3x).", "reference": "f'(x) = 6*cos(3*x)", "task_type": "exact_match"}
+{"id": "native-integration-01", "category": "integration", "prompt": "Evaluate the indefinite integral ∫ 5x^3 dx.", "reference": "5/4*x^4 + C", "task_type": "exact_match"}
+{"id": "native-integration-02", "category": "integration", "prompt": "Evaluate the indefinite integral ∫ (4x^2 + 3x + 2) dx.", "reference": "4/3*x^3 + 3/2*x^2 + 2x + C", "task_type": "exact_match"}
+{"id": "native-geometry-01", "category": "geometry", "prompt": "A triangle has base 7 and height 9.  Find its area.", "reference": "63/2", "task_type": "numeric"}
+{"id": "native-geometry-02", "category": "geometry", "prompt": "A triangle has base 11 and height 7.  Find its area.", "reference": "77/2", "task_type": "numeric"}
+{"id": "native-probability-01", "category": "probability", "prompt": "A fair coin is flipped 4 times.  What is the probability of 4 heads in a row?", "reference": "1/16", "task_type": "numeric"}
+{"id": "native-probability-02", "category": "probability", "prompt": "A fair coin is flipped 5 times.  What is the probability of 5 heads in a row?", "reference": "1/32", "task_type": "numeric"}
+{"id": "native-number-theory-01", "category": "number_theory", "prompt": "Find gcd(84, 30).", "reference": "6", "task_type": "numeric"}
+{"id": "native-number-theory-02", "category": "number_theory", "prompt": "Is 97 a prime number?", "reference": "yes", "task_type": "exact_match"}
+{"id": "native-trigonometry-01", "category": "trigonometry", "prompt": "Find the exact value of sin(45°).", "reference": "sqrt(2)/2", "task_type": "exact_match"}
+{"id": "native-trigonometry-02", "category": "trigonometry", "prompt": "Solve cos(x) = 1/2 for x in [0°, 360°].", "reference": "x = 60° or x = 300°", "task_type": "exact_match"}

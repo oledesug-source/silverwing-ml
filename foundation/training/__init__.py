@@ -5,7 +5,7 @@ every checkpoint and the training report pin the git commit, model config
 digest, tokenizer hash and corpus dataset hash.
 """
 
-from .checkpoint import load_checkpoint, save_checkpoint
+from .checkpoint import checkpoint_sha256, load_checkpoint, save_checkpoint
 from .config import TRAINING_VERSION, TrainConfig
 from .data import PretrainingData
 from .optimizer import build_optimizer
@@ -27,6 +27,7 @@ __all__ = [
     "require_clean_repo",
     "save_checkpoint",
     "load_checkpoint",
+    "checkpoint_sha256",
     "BEST_FILENAME",
     "FINAL_FILENAME",
     "evaluate",

@@ -84,11 +84,18 @@ def _gen_arithmetic(rng: random.Random) -> Problem:
             f"{a}/{b} + {c}/{d} = ({a}*{d} + {c}*{b})/{den} = {num}/{den} = {_frac(num, den)}.",
         )
     p, x = rng.randint(5, 75), rng.choice([50, 100, 200, 400, 800, 1000])
-    val = int(round(p * x / 100))
+    # Percentages are exact rational values.  The original generator rounded
+    # with Python's banker's rounding and could silently change both the
+    # answer and its worked solution.  Keep integers integral and emit every
+    # other value as a lowest-term fraction; no implicit decimal rounding is
+    # part of this corpus format.
+    value = Fraction(p * x, 100)
+    answer = _frac(value.numerator, value.denominator)
+    exact = str(value.numerator) if value.denominator == 1 else f"{value.numerator}/{value.denominator}"
     return Problem(
         f"What is {p}% of {x}?",
-        str(val),
-        f"{p}% of {x} = ({p}/100) * {x} = {p * x / 100:.0f}.",
+        answer,
+        f"{p}% of {x} = ({p}/100) * {x} = {exact}.",
     )
 
 
@@ -234,7 +241,13 @@ def _integral_str(a: int, b: int, c: int) -> str:
     if b:
         terms.append(f"{_frac(b, 2)}x^2")
     if c:
-        terms.append(str(c))
+        # The integral of a constant c is c*x, not the constant c itself.
+        if c == 1:
+            terms.append("x")
+        elif c == -1:
+            terms.append("-x")
+        else:
+            terms.append(f"{c}x")
     if not terms:
         return "0"
     out = terms[0]

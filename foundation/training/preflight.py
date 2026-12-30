@@ -36,6 +36,10 @@ class TrainingInputs:
             "validation_documents": self.validation_data.n_documents,
             "validation_tokens": self.validation_data.num_tokens(),
             "validation_blocks": self.validation_data.n_blocks,
+            "train_truncated": self.train_data.truncated,
+            "validation_truncated": self.validation_data.truncated,
+            "train_requested_max_tokens": self.train_data.requested_max_tokens,
+            "validation_requested_max_tokens": self.validation_data.requested_max_tokens,
         }
 
 
@@ -89,6 +93,8 @@ def preflight_train(cfg: TrainConfig) -> TrainingInputs:
         split="train",
         block_size=cfg.block_size,
         max_tokens=cfg.max_tokens,
+        strict=True,
+        verify_content=cfg.verify_dataset,
     )
     validation_data = PretrainingData(
         cfg.corpus_dir,
@@ -96,6 +102,8 @@ def preflight_train(cfg: TrainConfig) -> TrainingInputs:
         split="validation",
         block_size=cfg.block_size,
         max_tokens=cfg.max_tokens,
+        strict=True,
+        verify_content=cfg.verify_dataset,
     )
     if train_data.n_blocks == 0:
         raise ValueError(f"train split is empty in {cfg.corpus_dir}")

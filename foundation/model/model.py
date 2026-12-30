@@ -52,6 +52,16 @@ class SilverwingDecoder(nn.Module):
         use_cache: bool = False,
         past_key_values: list[tuple[torch.Tensor, torch.Tensor]] | None = None,
     ) -> torch.Tensor | tuple[torch.Tensor, list[tuple[torch.Tensor, torch.Tensor]]]:
+        if input_ids.ndim != 2:
+            raise ValueError("input_ids must have shape (batch, sequence)")
+        if input_ids.shape[1] <= 0 or input_ids.shape[1] > self.cfg.block_size:
+            raise ValueError(f"sequence length must be between 1 and {self.cfg.block_size}")
+        if past_key_values is not None:
+            if len(past_key_values) != len(self.blocks):
+                raise ValueError("past_key_values does not match the model layer count")
+            past_length = past_key_values[0][0].shape[-2] if past_key_values and past_key_values[0] else 0
+            if past_length + input_ids.shape[1] > self.cfg.block_size:
+                raise ValueError("cached sequence exceeds the model block_size")
         x = self.token_embedding(input_ids)
         layers = [x] if hidden_states else None
 

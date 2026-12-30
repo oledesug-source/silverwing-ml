@@ -40,10 +40,12 @@ class ContaminationDetector:
     threshold: float = 0.6
     max_document_ngrams: int = 5000
     _benchmarks: dict[str, set[tuple[str, ...]]] = field(default_factory=dict)
+    _benchmark_tokens: dict[str, list[list[str]]] = field(default_factory=dict)
 
     def add_benchmark(self, text: str, name: str = "benchmark") -> None:
         tokens = normalize_tokens(text)
         self._benchmarks[name] = self._benchmarks.get(name, set()) | set(ngrams(tokens, self.n))
+        self._benchmark_tokens.setdefault(name, []).append(tokens)
 
     @property
     def benchmark_names(self) -> list[str]:
@@ -56,17 +58,39 @@ class ContaminationDetector:
         return merged
 
     def contamination_ratio(self, text: str) -> float:
-        grams = ngrams(normalize_tokens(text), self.n)
+        tokens = normalize_tokens(text)
+        grams = ngrams(tokens, self.n)
         if not grams:
-            return 0.0
+            if not tokens:
+                return 0.0
+            # Short documents cannot form an n-gram.  Require the complete
+            # normalized token sequence rather than reporting a false zero.
+            return float(any(
+                len(tokens) <= len(benchmark) and any(
+                    benchmark[start : start + len(tokens)] == tokens
+                    for start in range(len(benchmark) - len(tokens) + 1)
+                )
+                for benchmark_tokens in self._benchmark_tokens.values()
+                for benchmark in benchmark_tokens
+            ))
         sampled = grams[: self.max_document_ngrams]
         hits = sum(1 for gram in sampled if gram in self._union())
         return hits / len(sampled)
 
     def per_benchmark_ratios(self, text: str) -> dict[str, float]:
-        grams = ngrams(normalize_tokens(text), self.n)
+        tokens = normalize_tokens(text)
+        grams = ngrams(tokens, self.n)
         if not grams:
-            return {name: 0.0 for name in self._benchmarks}
+            ratios = {}
+            for name, benchmark_tokens in self._benchmark_tokens.items():
+                ratios[name] = float(any(
+                    tokens and len(tokens) <= len(benchmark) and any(
+                        benchmark[start : start + len(tokens)] == tokens
+                        for start in range(len(benchmark) - len(tokens) + 1)
+                    )
+                    for benchmark in benchmark_tokens
+                ))
+            return ratios
         sampled = grams[: self.max_document_ngrams]
         return {
             name: sum(1 for gram in sampled if gram in grams) / len(sampled)

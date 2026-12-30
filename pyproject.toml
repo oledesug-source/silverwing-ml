@@ -6,11 +6,16 @@ requires-python = ">=3.11"
 dependencies = [
     "numpy>=2.0",
     "pyyaml>=6.0",
+    "sympy>=1.12",
 ]
 
 [project.optional-dependencies]
 core = [
     "torch>=2.1",
+]
+engines = [
+    "scipy>=1.11",
+    "qiskit>=1.0",
 ]
 dev = [
     "pytest>=8.0",

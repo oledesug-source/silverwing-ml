@@ -16,6 +16,7 @@ GUARDED_PATHS = [
     "scripts",
     "tests",
     "benchmarks",
+    "silverwing_platform",
     "pyproject.toml",
     "requirements.txt",
 ]

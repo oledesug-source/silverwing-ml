@@ -15,7 +15,7 @@ import torch.nn.functional as F
 
 from ..model import build_model
 from ..tokenizer import TokenizerV2
-from .checkpoint import capture_rng_state, load_checkpoint, restore_rng_state, save_checkpoint
+from .checkpoint import capture_rng_state, checkpoint_sha256, load_checkpoint, restore_rng_state, save_checkpoint
 from .config import TrainConfig
 from .data import PretrainingData
 from .optimizer import build_optimizer
@@ -98,7 +98,14 @@ def train(cfg: TrainConfig, log: Callable[[str], None] = print) -> dict:
     if cfg.init_from:
         if not Path(cfg.init_from).exists():
             raise ValueError(f"init_from checkpoint does not exist: {cfg.init_from}")
-        load_checkpoint(cfg.init_from, model, None, cfg.device)
+        load_checkpoint(
+            cfg.init_from,
+            model,
+            None,
+            cfg.device,
+            expected_model_config_digest=model_cfg.digest(),
+            expected_tokenizer_hash=tokenizer_hash,
+        )
 
     optimizer, opt_report = build_optimizer(model, cfg.lr, cfg.weight_decay, cfg.betas, cfg.eps)
 
@@ -231,6 +238,9 @@ def train(cfg: TrainConfig, log: Callable[[str], None] = print) -> dict:
         "best_eval_loss": best_eval if best_eval != float("inf") else None,
         "best_checkpoint": str(best_path) if best_path else None,
         "final_checkpoint": str(final_path),
+        "final_checkpoint_sha256": checkpoint_sha256(final_path),
+        "best_checkpoint_sha256": checkpoint_sha256(best_path) if best_path else None,
+        "init_checkpoint_sha256": checkpoint_sha256(cfg.init_from) if cfg.init_from and Path(cfg.init_from).exists() else None,
         "optimizer": opt_report,
         "device": cfg.device,
         "elapsed_seconds": round(elapsed, 3),
