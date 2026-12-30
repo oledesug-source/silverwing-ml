@@ -6,8 +6,8 @@ training:
   batch_size: 2
   grad_accum_steps: 1
   block_size: 128
-  max_steps: 120
-  warmup_steps: 12
+  max_steps: 240
+  warmup_steps: 24
   lr: 0.0003
   min_lr_ratio: 0.1
   weight_decay: 0.1
@@ -15,10 +15,10 @@ training:
   eps: 1.0e-8
   grad_clip: 1.0
   seed: 42
-  log_steps: 10
-  eval_steps: 20
+  log_steps: 20
+  eval_steps: 40
   eval_sequences: 8
-  save_steps: 60
+  save_steps: 80
   verify_dataset: true
   expected_dataset_hash: f9ea5c5f85510d46233ea617726311e793ddb3694bc03c2d99e2200d378cdfb6
   require_validation: true
