@@ -1,0 +1,14 @@
+{
+  "schema": "sw10-regen-probe-v1",
+  "target": "P0 pretrain (historical report experiments/checkpoints/training_report.json)",
+  "command": "scripts/train.py --config configs/training.yaml --corpus-dir <staged historical-CRLF shards + manifest> --tokenizer-dir experiments/tokenizer --checkpoint-dir /tmp/sw10/probe-trained300 --max-steps 300 --device cpu --no-clean-repo-check",
+  "recorded_final_eval_loss": 5.113317489624023,
+  "result": "INCOMPLETE",
+  "reached_step": 200,
+  "exit_code": 120,
+  "log": "empty (no training log lines were written to stdout/stderr)",
+  "cause": "not determined; process RSS was about 2.9-3.1 GB of 3.9 GB total RAM during the run, so memory pressure is the leading suspect",
+  "checkpoints_written": ["/tmp/sw10/probe-trained300/step-00000200.pt", "/tmp/sw10/probe-trained300/best.pt"],
+  "equivalence_established": false,
+  "note": "No loss comparison is possible yet. Equivalence is not established. These checkpoints are not substitutes for the historical artifacts."
+}
