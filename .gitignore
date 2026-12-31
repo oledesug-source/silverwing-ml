@@ -62,3 +62,6 @@ experiments/smoke-imports/
 
 # Training-run ledger: local by default. Publishing requires a PRIVATE repository (scripts/run_ledger.py).
 runs/
+
+# local training-data exports (not for publication)
+datasets_local/

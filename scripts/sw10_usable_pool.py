@@ -69,6 +69,9 @@ def text_of(rec: dict) -> str:
     return f"{rec.get('instruction', '')}\n{rec.get('response', '')}"
 
 
+EXPORT_DIR = Path(sys.argv[sys.argv.index("--export") + 1]) if "--export" in sys.argv else None
+
+
 def main() -> int:
     legacy = TokenizerV2.load(ROOT / "experiments" / "tokenizer")
     corrected = TokenizerV2(merges=legacy.merges, special_tokens=legacy.special_tokens, version=legacy.version,
@@ -86,6 +89,7 @@ def main() -> int:
     ORDER = ["tool_use", "coding", "reasoning_traces", "sft_arithmetic_algebra", "preference_dpo",
              "continued_pretraining_math_text", "science"]
     pools: dict[str, dict] = {}
+    export_rows: dict[str, list] = {}
     global_seen: set[str] = set()  # cross-pool exact dedup for SFT-family pools only
     for pool in ORDER:
         paths = PATHS[pool]
@@ -121,12 +125,20 @@ def main() -> int:
                             verify_arithmetic_claims(rec.get("rejected", ""))["claims_wrong"] == 0:
                         stats["rejected_not_wrong_not_dropped"] += 1
                 seen.add(key)
+                if EXPORT_DIR is not None:
+                    export_rows.setdefault(pool, []).append(rec)
                 if pool in ("sft_arithmetic_algebra", "reasoning_traces", "tool_use", "coding"):
                     global_seen.add(key)
                 kept_records += 1
                 kept_tokens += len(corrected.encode(t)) + 1
         pools[pool] = {"source_files": paths, "records_kept": kept_records, "tokens_corrected_v2_stream": kept_tokens,
                        "filter_counts": dict(stats)}
+
+    if EXPORT_DIR is not None:
+        EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+        for pool, rows in export_rows.items():
+            (EXPORT_DIR / f"{pool}.jsonl").write_text(
+                "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
 
     report = {
         "schema": "sw10-usable-pool-v1",
