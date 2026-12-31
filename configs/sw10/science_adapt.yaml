@@ -1,0 +1,26 @@
+training:
+  training_type: Scientific adaptation (SFT)
+  method: lora
+  base_precision: bf16
+  lora_rank: 32
+  sequence_length: 2048
+  micro_batch: 1
+  gradient_accumulation: 16
+  learning_rate: 0.0001
+  optimizer: adamw_torch
+  precision_compute: bf16
+  epochs: 2
+  dataset: science_corpus_NONE_VERIFIED
+  split_train: train
+  split_eval: validation
+  base_architecture: qwen3.5-4b
+  gate_requirements:
+    base_weights_sha256_pinned: true
+    dataset_release_pinned: true
+    gpu_vram_at_least_estimate: true
+  tokenizer: foundation-native (Qwen3.5); the Silverwing tokenizer is NOT used with
+    foundation models
+  blocked_by:
+  - no_verified_scientific_corpus_in_inventory
+  gradient_checkpointing: true
+notes: SW-R10F configuration. Not runnable until scripts/sw10_training_gate.py passes.

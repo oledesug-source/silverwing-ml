@@ -1,0 +1,76 @@
+{
+  "schema": "sw10-completion-gate-v1",
+  "generated_at": "2026-12-31T12:32:57.926246+00:00",
+  "overall_status": "INCOMPLETE",
+  "requirements": {
+    "historical_tokenizer_compatibility_protected": {
+      "status": "PASS",
+      "evidence": "tests/test_swr10_tokenizer_identity.py; SW-R09 tokenizer evidence"
+    },
+    "corrected_tokenizer_identity_reproducible": {
+      "status": "PASS",
+      "evidence": "experiments/sw-r10/tokenizer-identities.json; scripts/sw10_tokenizer_release.py"
+    },
+    "new_verified_dataset_release": {
+      "status": "PASS (licence review pending)",
+      "evidence": "experiments/sw-r10/SW-R10-CORPUS-RELEASE.json"
+    },
+    "available_datasets_inventoried": {
+      "status": "PASS",
+      "evidence": "experiments/sw-r10/SW-R10-DATASET-INVENTORY.json (63 JSONL files)"
+    },
+    "dataset_quality_and_contamination_measured": {
+      "status": "PASS (limits stated)",
+      "evidence": "experiments/sw-r10/SW-R10-DATA-QUALITY.json"
+    },
+    "historical_checkpoint_references_reconciled": {
+      "status": "PASS (0 of 30 recovered)",
+      "evidence": "experiments/sw-r10/SW-R10-CHECKPOINT-RECOVERY.json"
+    },
+    "foundation_acquisition_packages_reproducible": {
+      "status": "PARTIAL",
+      "evidence": "revisions, file lists and hashes unverified: endpoint unreachable"
+    },
+    "gpu_requirements_established": {
+      "status": "PARTIAL",
+      "evidence": "analytic estimates only; no GPU to measure"
+    },
+    "training_readiness_measured_honestly": {
+      "status": "PASS (NOT READY)",
+      "evidence": "experiments/sw-r10/SW-R10-GPU-READINESS.md; scripts/sw10_training_gate.py output"
+    }
+  },
+  "automated_checks": {
+    "historical_tokenizer_protected": true,
+    "corrected_tokenizer_identity_reproducible": true,
+    "verified_dataset_release": false,
+    "dataset_inventory_complete": true,
+    "dataset_quality_and_contamination_measured": true,
+    "historical_checkpoints_reconciled": true,
+    "foundation_acquisition_packages": true,
+    "gpu_requirements_established": true,
+    "training_readiness_measured_honestly": true
+  },
+  "qualification": {
+    "models": {
+      "checkpoint_integrity": "Q0",
+      "foundation_candidates": "Q0 (not acquired)",
+      "intelligence": "not qualified (no model has been loaded or evaluated)"
+    },
+    "data": {
+      "tokenizer": "Q3 (identity reproduced)",
+      "corpus_release": "Q1 (recovered and verified; licence review pending)"
+    }
+  },
+  "blocking": [
+    "No model weights are present or acquirable (huggingface.co unreachable; 0 of 30 historical references recovered)",
+    "Usable data across objectives is 468,400 corrected-v2 tokens; continued pretraining at target scale is impossible from this data",
+    "No CUDA GPU in this environment; GPU figures are analytic",
+    "External web source (corpus-quickstart, 12,736,576 corrected-v2 tokens) quarantined pending licence review"
+  ],
+  "claims": {
+    "intelligence_qualified": false,
+    "production_ready": false,
+    "training_started": false
+  }
+}

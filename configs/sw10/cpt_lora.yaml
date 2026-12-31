@@ -1,0 +1,27 @@
+training:
+  training_type: Continued pretraining (LoRA, packed)
+  method: lora
+  base_precision: bf16
+  lora_rank: 64
+  sequence_length: 2048
+  micro_batch: 1
+  gradient_accumulation: 32
+  learning_rate: 5.0e-05
+  optimizer: adamw_torch
+  precision_compute: bf16
+  epochs: 1
+  dataset: math_text_release
+  split_train: train
+  split_eval: validation
+  base_architecture: qwen3.5-4b
+  gate_requirements:
+    base_weights_sha256_pinned: true
+    dataset_release_pinned: true
+    gpu_vram_at_least_estimate: true
+  tokenizer: foundation-native (Qwen3.5); the Silverwing tokenizer is NOT used with
+    foundation models
+  blocked_by:
+  - dataset_volume_below_minimum (126,722 corrected-v2 tokens in silverwing-corpus-r10)
+  - dataset_licence_review_pending for external web text
+  gradient_checkpointing: true
+notes: SW-R10F configuration. Not runnable until scripts/sw10_training_gate.py passes.

@@ -1,0 +1,198 @@
+{
+  "schema": "sw10-gpu-readiness-v1",
+  "generated_at": "2026-12-31T12:26:23.659360+00:00",
+  "host": {
+    "cuda_gpu": false,
+    "cpu_count": 2,
+    "ram_gb": 3.9,
+    "disk_free_gb_at_generation": 4.6
+  },
+  "status": "NOT READY: no CUDA GPU in this environment; estimates are analytic only",
+  "estimates_are_measurements": false,
+  "configurations": [
+    {
+      "architecture": "qwen3.5-4b",
+      "parameters": 4700000000.0,
+      "parameters_source": "4.7B third-party; card says 4B (range given)",
+      "dimension_source": "model card",
+      "method": "lora",
+      "base_precision": "bf16",
+      "lora_rank": 64,
+      "trainable_parameters": 114294784,
+      "vram_gb": {
+        "base_weights": 9.4,
+        "trainable_optimizer_state": 1.83,
+        "activations_checkpointed": 0.42,
+        "logits_loss": 3.05,
+        "overhead": 1.5,
+        "total_estimate": 16.2
+      },
+      "system_ram_gb_recommended": 32,
+      "storage_gb": {
+        "base_weights": 9.4,
+        "checkpoints_and_adapters_per_run": 1.0,
+        "dataset": 0.1,
+        "headroom": 10
+      },
+      "formula": "weights = params x bytes(prec); optimizer = trainable x 16 B; activations = B x (S x h x 2 x L [+ 10x if no ckpt] + S x h x 16); logits = B x S x V x 6",
+      "config": "configs/sw10/cpt_lora.yaml",
+      "training_type": "Continued pretraining (LoRA, packed)",
+      "gpu_vram_required_gb": 18.6,
+      "minimum_gpu_class": "24 GB (RTX 4090 / L4 class)"
+    },
+    {
+      "architecture": "qwen3.5-4b",
+      "parameters": 4700000000.0,
+      "parameters_source": "4.7B third-party; card says 4B (range given)",
+      "dimension_source": "model card",
+      "method": "lora",
+      "base_precision": "bf16",
+      "lora_rank": 32,
+      "trainable_parameters": 57147392,
+      "vram_gb": {
+        "base_weights": 9.4,
+        "trainable_optimizer_state": 0.91,
+        "activations_checkpointed": 0.42,
+        "logits_loss": 3.05,
+        "overhead": 1.5,
+        "total_estimate": 15.29
+      },
+      "system_ram_gb_recommended": 32,
+      "storage_gb": {
+        "base_weights": 9.4,
+        "checkpoints_and_adapters_per_run": 1.0,
+        "dataset": 0.1,
+        "headroom": 10
+      },
+      "formula": "weights = params x bytes(prec); optimizer = trainable x 16 B; activations = B x (S x h x 2 x L [+ 10x if no ckpt] + S x h x 16); logits = B x S x V x 6",
+      "config": "configs/sw10/lora_sft.yaml",
+      "training_type": "LoRA supervised fine-tuning",
+      "gpu_vram_required_gb": 17.6,
+      "minimum_gpu_class": "24 GB (RTX 4090 / L4 class)"
+    },
+    {
+      "architecture": "qwen3.5-4b",
+      "parameters": 4700000000.0,
+      "parameters_source": "4.7B third-party; card says 4B (range given)",
+      "dimension_source": "model card",
+      "method": "lora",
+      "base_precision": "bf16",
+      "lora_rank": 32,
+      "trainable_parameters": 57147392,
+      "vram_gb": {
+        "base_weights": 9.4,
+        "trainable_optimizer_state": 0.91,
+        "activations_checkpointed": 0.42,
+        "logits_loss": 3.05,
+        "overhead": 1.5,
+        "total_estimate": 15.29
+      },
+      "system_ram_gb_recommended": 32,
+      "storage_gb": {
+        "base_weights": 9.4,
+        "checkpoints_and_adapters_per_run": 1.0,
+        "dataset": 0.1,
+        "headroom": 10
+      },
+      "formula": "weights = params x bytes(prec); optimizer = trainable x 16 B; activations = B x (S x h x 2 x L [+ 10x if no ckpt] + S x h x 16); logits = B x S x V x 6",
+      "config": "configs/sw10/math_adapt.yaml",
+      "training_type": "Mathematical adaptation (SFT, verified-arithmetic subset)",
+      "gpu_vram_required_gb": 17.6,
+      "minimum_gpu_class": "24 GB (RTX 4090 / L4 class)"
+    },
+    {
+      "architecture": "qwen3.5-4b",
+      "parameters": 4700000000.0,
+      "parameters_source": "4.7B third-party; card says 4B (range given)",
+      "dimension_source": "model card",
+      "method": "qlora",
+      "base_precision": "nf4",
+      "lora_rank": 16,
+      "trainable_parameters": 28573696,
+      "vram_gb": {
+        "base_weights": 2.47,
+        "trainable_optimizer_state": 0.46,
+        "activations_checkpointed": 0.42,
+        "logits_loss": 3.05,
+        "overhead": 1.5,
+        "total_estimate": 7.9
+      },
+      "system_ram_gb_recommended": 32,
+      "storage_gb": {
+        "base_weights": 9.4,
+        "checkpoints_and_adapters_per_run": 1.0,
+        "dataset": 0.1,
+        "headroom": 10
+      },
+      "formula": "weights = params x bytes(prec); optimizer = trainable x 16 B; activations = B x (S x h x 2 x L [+ 10x if no ckpt] + S x h x 16); logits = B x S x V x 6",
+      "config": "configs/sw10/qlora_sft.yaml",
+      "training_type": "QLoRA supervised fine-tuning",
+      "gpu_vram_required_gb": 9.1,
+      "minimum_gpu_class": "16 GB class (T4 lacks bf16; fp16 path needs separate validation)"
+    },
+    {
+      "architecture": "qwen3.5-4b",
+      "parameters": 4700000000.0,
+      "parameters_source": "4.7B third-party; card says 4B (range given)",
+      "dimension_source": "model card",
+      "method": "lora",
+      "base_precision": "bf16",
+      "lora_rank": 32,
+      "trainable_parameters": 57147392,
+      "vram_gb": {
+        "base_weights": 9.4,
+        "trainable_optimizer_state": 0.91,
+        "activations_checkpointed": 0.42,
+        "logits_loss": 3.05,
+        "overhead": 1.5,
+        "total_estimate": 15.29
+      },
+      "system_ram_gb_recommended": 32,
+      "storage_gb": {
+        "base_weights": 9.4,
+        "checkpoints_and_adapters_per_run": 1.0,
+        "dataset": 0.1,
+        "headroom": 10
+      },
+      "formula": "weights = params x bytes(prec); optimizer = trainable x 16 B; activations = B x (S x h x 2 x L [+ 10x if no ckpt] + S x h x 16); logits = B x S x V x 6",
+      "config": "configs/sw10/science_adapt.yaml",
+      "training_type": "Scientific adaptation (SFT)",
+      "gpu_vram_required_gb": 17.6,
+      "minimum_gpu_class": "24 GB (RTX 4090 / L4 class)"
+    },
+    {
+      "architecture": "qwen3.5-4b",
+      "parameters": 4700000000.0,
+      "parameters_source": "4.7B third-party; card says 4B (range given)",
+      "dimension_source": "model card",
+      "method": "lora",
+      "base_precision": "bf16",
+      "lora_rank": 16,
+      "trainable_parameters": 28573696,
+      "vram_gb": {
+        "base_weights": 9.4,
+        "trainable_optimizer_state": 0.46,
+        "activations_checkpointed": 0.42,
+        "logits_loss": 3.05,
+        "overhead": 1.5,
+        "total_estimate": 14.83
+      },
+      "system_ram_gb_recommended": 32,
+      "storage_gb": {
+        "base_weights": 9.4,
+        "checkpoints_and_adapters_per_run": 1.0,
+        "dataset": 0.1,
+        "headroom": 10
+      },
+      "formula": "weights = params x bytes(prec); optimizer = trainable x 16 B; activations = B x (S x h x 2 x L [+ 10x if no ckpt] + S x h x 16); logits = B x S x V x 6",
+      "config": "configs/sw10/tool_adapt.yaml",
+      "training_type": "Tool-use adaptation (SFT)",
+      "gpu_vram_required_gb": 17.1,
+      "minimum_gpu_class": "24 GB (RTX 4090 / L4 class)"
+    }
+  ],
+  "full_fine_tune_reference": {
+    "full_fine_tune_4B_mixed_precision_adam_gb": 64.0,
+    "note": "full fine-tuning is out of scope for a single 24 GB GPU"
+  }
+}
