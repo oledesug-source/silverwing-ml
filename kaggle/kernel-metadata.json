@@ -1,0 +1,15 @@
+{
+  "id": "<KAGGLE_USERNAME>/sw10-qwen-gpu-profile",
+  "title": "SW-R10.2 Qwen GPU profile",
+  "code_file": "sw10_qwen_gpu_profile.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
