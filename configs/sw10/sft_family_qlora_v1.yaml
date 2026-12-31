@@ -1,0 +1,40 @@
+# SW-R10.3 new identity: sw10-r10.3-sft-family-qlora-qwen35-4b-v1
+# Not a historical configuration. Historical configs (lora_sft, qlora_sft, ...) are unchanged.
+training:
+  identity: sw10-r10.3-sft-family-qlora-qwen35-4b-v1
+  training_type: supervised fine-tuning (text-only, loss on all tokens)
+  method: qlora
+  base_precision: nf4 4-bit, double quant, compute fp16 on T4 (bf16 if supported)
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_targets: [q_proj, k_proj, v_proj, o_proj]
+  sequence_length: 2048
+  micro_batch: 4
+  gradient_accumulation: 4
+  effective_batch_records: 16
+  learning_rate: 0.0001
+  lr_schedule: constant
+  optimizer: adamw_torch
+  epochs: 1
+  max_optimizer_steps: 466   # ceil(7442 / 16) = one full epoch; hard cap
+  gradient_checkpointing: true
+  seed: 1234
+  dataset: sw10-r10.3-sft-family-v1
+  dataset_pools: [sft_arithmetic_algebra, reasoning_traces, tool_use, coding]
+  dataset_expected_sha256:
+    train: bdcd3f9d09c3ce7fdf4214dfc255e30e787a35b0aace65885b79cbf2a4eee13c
+    validation: cdc542fcead245d658a5c710fde32f86d477fdf70727bc3f4f0a86a868759218
+  split_train: train
+  split_eval: validation
+  base_architecture: qwen3.5-4b
+  base_revision: "<PENDING: 40-hex commit SHA, from the Hugging Face model page>"
+  tokenizer: foundation-native (Qwen3.5); the Silverwing tokenizer is NOT used with foundation models
+  gate_requirements:
+    base_weights_sha256_pinned: true
+    dataset_release_pinned: true
+    gpu_vram_at_least_estimate: true
+  blocked_by: [base_revision_unpinned, dataset_release_unpinned]
+notes: >
+  Bounded single run, one epoch, no hyperparameter search. Executes at most once.
+  Reported as a validation measurement of this adapter only. It does not qualify any checkpoint.
