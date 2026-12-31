@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - arena/052e533b-silverwing-ml
+  workflow_dispatch:
+
+jobs:
+  swr07:
+    name: SW-R07 regression and evidence checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "numpy>=2.0" "pyyaml>=6.0" "sympy>=1.12" "pytest>=8.0"
+      - name: Compile Python sources
+        run: python -m compileall -q foundation scripts
+      - name: Run SW-R07 regression tests
+        run: PYTHONPATH=. python -m pytest tests/test_swr07.py -q
+      - name: Validate SW-R07.3 evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          gate = json.loads(Path("SW-R07.3-COMPLETION-GATE.json").read_text(encoding="utf-8"))
+          required_stages = {
+              "repository_access",
+              "diah_implementation_recovery",
+              "ollama_recovery",
+              "model_identity",
+              "inference",
+              "intelligence_evaluation",
+              "silverwing_integration",
+              "production_qualification",
+          }
+          assert required_stages <= set(gate["stages"])
+          for key in (
+              "model_recovered",
+              "model_loaded",
+              "inference_verified",
+              "development_only_integration_created",
+              "capability_qualified",
+              "checkpoint_promoted",
+              "production_ready",
+          ):
+              assert gate[key] is False, key
+          for path in Path(".").glob("SW-R07.3-*.json"):
+              json.loads(path.read_text(encoding="utf-8"))
+          PY
+      - name: Run SW-R07 blocked-snapshot consistency audit
+        run: PYTHONPATH=. python scripts/swr07_verify.py
