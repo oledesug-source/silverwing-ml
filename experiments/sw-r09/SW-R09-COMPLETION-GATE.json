@@ -1,0 +1,36 @@
+{
+  "schema_version": "sw-r09-completion-gate-v1",
+  "task": "SW-R09",
+  "overall_status": "INCOMPLETE",
+  "qualification": {
+    "checkpoint_integrity": "Q0",
+    "tokenizer_compatibility": "Q3 (reproduced for legacy-boundary-v1 against reference; policy decided)",
+    "inference_correctness": "Q3 (random-weight engine check passed; not a capability result)",
+    "language": "Q0",
+    "mathematics": "Q0",
+    "science": "Q0",
+    "programming": "Q0",
+    "general_reasoning": "Q0",
+    "tool_use": "Q0"
+  },
+  "gates": {
+    "SW-R09A_verify_sw08_state": "passed (CI success on ea578ec)",
+    "SW-R09B_asset_recovery_inventory": "partial: inventory complete; 0 of 30 weights recovered",
+    "SW-R09C_tokenizer_compatibility": "passed for legacy-boundary-v1; dataset-hash pin unresolved",
+    "SW-R09D_inference_correctness": "passed on random weights only",
+    "SW-R09E_native_requalification": "blocked: 0 candidates evaluated, 27 blocked",
+    "SW-R09F_strongest_checkpoint": "not determined",
+    "SW-R09G_failure_analysis": "written",
+    "SW-R09H_foundation_decision": "written: do not train; no foundation selected",
+    "SW-R09I_training_readiness": "NOT READY"
+  },
+  "blocking": [
+    "Checkpoint weights absent (0 of 30 recorded files local); huggingface.co unreachable",
+    "Dataset-hash pin c0498780 not reproduced from bytes",
+    "Corpus 0.0033 tokens/param; 6,015x below heuristic"
+  ],
+  "claims": {
+    "intelligence_qualified": false,
+    "production_ready": false
+  }
+}

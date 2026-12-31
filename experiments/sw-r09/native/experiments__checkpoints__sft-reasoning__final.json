@@ -1,0 +1,22 @@
+{
+  "schema_version": "sw-r09-native-requalification-v1",
+  "label": "experiments/checkpoints/sft-reasoning/final.pt",
+  "generated_at": "2026-12-31T12:04:38.187591+00:00",
+  "protocol": {
+    "scorer": "sw09-scorer-v1",
+    "decoding": "greedy",
+    "max_new_tokens": 48,
+    "tools": "none (native-only)",
+    "prompt_template": null,
+    "benchmark_dir": "/tmp/sw09/bench/benchmarks"
+  },
+  "candidate": {
+    "status": "blocked",
+    "reason": "checkpoint file not present in this environment",
+    "checkpoint": "experiments/checkpoints/sft-reasoning/final.pt",
+    "expected_sha256": null,
+    "scorer": "sw09-scorer-v1",
+    "items_evaluated": 0,
+    "results": null
+  }
+}

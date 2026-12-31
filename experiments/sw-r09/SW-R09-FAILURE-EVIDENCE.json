@@ -1,0 +1,54 @@
+{
+  "schema_version": "sw-r09-failure-evidence-v1",
+  "generated_at": "2026-12-31T12:03:47.922358+00:00",
+  "model": {
+    "config": "configs/model.yaml",
+    "num_parameters": 102255360
+  },
+  "training_corpus": {
+    "train_documents": 3064,
+    "train_tokens_legacy_plus_eos": 340014,
+    "historical_reported_tokens_in_corpus": 340014
+  },
+  "data_scale": {
+    "tokens_per_parameter": 0.00333,
+    "conventional_compute_optimal_tokens_20_per_param": 2045107200,
+    "shortfall_factor": 6014.8,
+    "note": "20 tokens/parameter is a conventional planning heuristic, not a Silverwing measurement."
+  },
+  "historical_training": {
+    "tokens_seen_512k_run": 512000,
+    "passes_over_train_corpus": 1.51,
+    "throughput_tokens_per_s_measured": 70.4,
+    "throughput_source": "experiments/checkpoints/training_report.json (origin/main)"
+  },
+  "vocabulary_utilisation": {
+    "legacy-boundary-v1": {
+      "vocab_size": 16384,
+      "distinct_ids_in_train": 8964,
+      "unused_ids": 7420,
+      "unused_fraction": 0.4529,
+      "ids_seen_at_most_twice": 562,
+      "train_tokens": 336950
+    },
+    "corrected-v2": {
+      "vocab_size": 16384,
+      "distinct_ids_in_train": 11583,
+      "unused_ids": 4801,
+      "unused_fraction": 0.293,
+      "ids_seen_at_most_twice": 883,
+      "train_tokens": 118041
+    }
+  },
+  "resource_estimates_cpu_2vcpu": {
+    "one_epoch_over_train_corpus_hours": 1.34,
+    "tokens_needed_for_20_per_param_hours": 8069.0,
+    "assumption": "throughput for the 102M architecture at the historical CPU rate; this machine has 2 vCPU and no CUDA"
+  },
+  "historical_eval_points": {
+    "102M_300_steps_final_eval_loss": 5.113317489624023,
+    "102M_1000_steps_cont_final_eval_loss": 3.3376710414886475,
+    "102M_sft_final_eval_loss": 2.5051615238189697,
+    "note": "Losses are on each run's own validation split; they are not comparable across splits."
+  }
+}

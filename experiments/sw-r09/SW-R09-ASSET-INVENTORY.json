@@ -1,0 +1,582 @@
+{
+  "schema_version": "sw-r09-asset-inventory-v1",
+  "generated_at": "2026-12-31T11:55:28.357608+00:00",
+  "refs": {
+    "main": "origin/main",
+    "historical": "origin/arena/052e533b-silverwing-ml",
+    "main_commit": "890857c2890804c397dbad822af73eef728d7a91",
+    "historical_commit": "62f7dd0f66b565741c3b50fc38a634b5a3fff07d"
+  },
+  "tokenizer": {
+    "present": true,
+    "recovered_from": "origin/main:experiments/tokenizer (git-ignored locally)",
+    "files": {
+      "experiments/tokenizer/config.json": {
+        "sha256": "86b75833bdd65abf42271300c3d63eb61ce05875b68c586e2b6ff0879d43ca19",
+        "bytes": 200
+      },
+      "experiments/tokenizer/merges.json": {
+        "sha256": "8dc32aec5a1c2b138a9e7596f60ec52a5a5b577bcc15378b4bd7a1bdf0f55dae",
+        "bytes": 822119
+      },
+      "experiments/tokenizer/vocab.json": {
+        "sha256": "9c1f68acdec771eb04d75f1de714b1f696c50fb638352cf85a4fba128918795a",
+        "bytes": 830553
+      },
+      "experiments/tokenizer/tokenizer_hash": {
+        "sha256": "164f8248da27a24498ed8576183af24fcbc1d37d368cb87a3401f7d72924f3cf",
+        "bytes": 64
+      },
+      "experiments/tokenizer/tokenizer_training_report.json": {
+        "sha256": "6ef6eb2b77a5a0624c52be75d47b9eb4f2e7fb53f5c9ec2655bf65bea89d816b",
+        "bytes": 660
+      }
+    },
+    "tokenizer_hash_recorded": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+    "tokenizer_hash_computed": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+    "hash_verified": true,
+    "artifact_version": "tokenizer-v1",
+    "encoding": "legacy-boundary-v1",
+    "vocab_size": 16384,
+    "used_by": "102M-architecture historical runs (12 reports)"
+  },
+  "corpus": {
+    "present": true,
+    "recovered_from": "origin/main:experiments/corpus (git-ignored locally)",
+    "files": {
+      "experiments/corpus/combined_train.jsonl": {
+        "sha256": "ab920cecb0439f0b9b7ab2a00f41097ee8cc87090f16797aa4a027e7b3b6140b",
+        "bytes": 6408284
+      },
+      "experiments/corpus/expanded_v2.jsonl": {
+        "sha256": "2b2498d5a823b269c90c40c7b0a75291d48c0022656dc5f0c1c4874656bbb4d4",
+        "bytes": 1729789
+      },
+      "experiments/corpus/test.0.jsonl": {
+        "sha256": "1827ab48b615b1c585c120feb97ba3e0f846dc7eb306101a7299ac882d0c45de",
+        "bytes": 115681
+      },
+      "experiments/corpus/train.0.jsonl": {
+        "sha256": "66b52b85cf1d25c1ebfde71fd9a30c5dd8bcf2addef41b2bc39868cbef8d063f",
+        "bytes": 4678495
+      },
+      "experiments/corpus/validation.0.jsonl": {
+        "sha256": "696bbc74c0d30f84829c9d745c24b59ba5d60948ef899c755762d940044dcc57",
+        "bytes": 86008
+      },
+      "experiments/corpus/manifest.json": {
+        "sha256": "0c899934d35a195de7b5b219dee57e02875ee7503337c069b7122b2c8b1bb50b",
+        "bytes": 1138
+      }
+    },
+    "manifest_dataset_hash": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+    "computed_dataset_hash": "c1dd72383c875bacb468a739dfe8ed3688b85c0d325b26bed7aaca3b26574ae3",
+    "root_hash_verified": false,
+    "split_errors": [
+      "dataset_hash mismatch: manifest != computed"
+    ],
+    "per_record_content_hash": {
+      "train": {
+        "records": 3064,
+        "content_hash_mismatches": 0,
+        "manifest_records": 3064
+      },
+      "validation": {
+        "records": 57,
+        "content_hash_mismatches": 0,
+        "manifest_records": 57
+      },
+      "test": {
+        "records": 75,
+        "content_hash_mismatches": 0,
+        "manifest_records": 75
+      }
+    },
+    "used_by": "102M-architecture historical runs (dataset_hash c0498780...)"
+  },
+  "main_branch_training_reports": {
+    "experiments/checkpoints/training_report.json": {
+      "run_id": "20260816T114210Z",
+      "model_name": "silverwing-decoder-v2",
+      "git_commit": "057daf345a25c7653b47967bcb4067d98e34fc60",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+      "num_parameters": 102255360,
+      "steps_done": 300,
+      "final_eval_loss": 5.113317489624023,
+      "final_perplexity": 166.22087722822235,
+      "best_checkpoint": "experiments\\checkpoints\\best.pt",
+      "final_checkpoint": "experiments\\checkpoints\\final.pt",
+      "init_from": null,
+      "dataset_path": null
+    },
+    "experiments/checkpoints/cont/training_report.json": {
+      "run_id": "20260816T142613Z",
+      "model_name": "silverwing-decoder-v2",
+      "git_commit": "fcbff35c4348a137a1bff0387a9c45415df564f0",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+      "num_parameters": 102255360,
+      "steps_done": 1000,
+      "final_eval_loss": 3.3376710414886475,
+      "final_perplexity": 28.15348200165255,
+      "best_checkpoint": "experiments\\checkpoints\\cont\\best.pt",
+      "final_checkpoint": "experiments\\checkpoints\\cont\\final.pt",
+      "init_from": "experiments/checkpoints/best.pt",
+      "dataset_path": null
+    },
+    "experiments/checkpoints/quickstart/training_report.json": {
+      "run_id": "20260819T133614Z",
+      "model_name": "silverwing-decoder-v2",
+      "git_commit": "984b70bba675fc6fa64f9e138a908f72f707a12e",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "8eec3e37fc454bf3c0880614a724afa7fae3869d97aef529f07ba0be60d4b796",
+      "num_parameters": 102255360,
+      "steps_done": 1000,
+      "final_eval_loss": 3.6588056087493896,
+      "final_perplexity": 38.814954931609286,
+      "best_checkpoint": "experiments\\checkpoints\\quickstart\\best.pt",
+      "final_checkpoint": "experiments\\checkpoints\\quickstart\\final.pt",
+      "init_from": null,
+      "dataset_path": null
+    },
+    "experiments/checkpoints/sft/sft_report.json": {
+      "run_id": "20260817T101956Z",
+      "model_name": "silverwing-decoder-v2",
+      "git_commit": "f9c4c59b82ce109a2db46384cbbe1b1ddb34895d",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "4a52bb9ded4d28b390a1d90bb62b244934a4bfb9ac5e0ed29ab2c10e001c12ed",
+      "num_parameters": 102255360,
+      "steps_done": null,
+      "final_eval_loss": 2.5051615238189697,
+      "final_perplexity": 12.245536751928448,
+      "best_checkpoint": "experiments\\checkpoints\\sft\\best.pt",
+      "final_checkpoint": "experiments\\checkpoints\\sft\\final.pt",
+      "init_from": "experiments\\checkpoints\\cont\\best.pt",
+      "dataset_path": "experiments\\sft\\sft-v1.jsonl"
+    },
+    "experiments/checkpoints/sft-combined/sft_report.json": {
+      "run_id": "20260817T190613Z",
+      "model_name": "silverwing-decoder-v2",
+      "git_commit": "03a8c95e8b33345be40c6b6f61bbacd5597af10b",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "f852c79442dc73ec6725eb9a4485a419f73897afc23cfec8569c2792369297d9",
+      "num_parameters": 102255360,
+      "steps_done": null,
+      "final_eval_loss": 2.7816696166992188,
+      "final_perplexity": 16.14595601393829,
+      "best_checkpoint": "experiments\\checkpoints\\sft-combined\\best.pt",
+      "final_checkpoint": "experiments\\checkpoints\\sft-combined\\final.pt",
+      "init_from": "F:\\AI\\Silverwing-ML\\experiments\\checkpoints\\cont2\\best.pt",
+      "dataset_path": "experiments\\sft\\sft-v1-combined.jsonl"
+    },
+    "experiments/checkpoints/sft-reasoning/sft_report.json": {
+      "run_id": "20260817T105305Z",
+      "model_name": "silverwing-decoder-v2",
+      "git_commit": "a6c30a4a5882ed88a5aa48930bfff026964b9fe5",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "121ad30b640031273b54db89a94cd8e101d035d251b0aafb67268b9bd50ba1a2",
+      "num_parameters": 102255360,
+      "steps_done": null,
+      "final_eval_loss": 3.091952085494995,
+      "final_perplexity": 22.02002101150418,
+      "best_checkpoint": "experiments\\checkpoints\\sft-reasoning\\best.pt",
+      "final_checkpoint": "experiments\\checkpoints\\sft-reasoning\\final.pt",
+      "init_from": "experiments/checkpoints/cont/best.pt",
+      "dataset_path": "experiments\\reasoning\\reasoning-v1-sft.jsonl"
+    },
+    "experiments/checkpoints/comprehensive-sft/sft_report.json": {
+      "run_id": "20260819T185931Z",
+      "model_name": "silverwing-decoder-v2",
+      "git_commit": "984b70bba675fc6fa64f9e138a908f72f707a12e",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "d969cce89a66834a457b2c733d5ccf2845d28cd2100de0a6d2a3adf0d0049b28",
+      "num_parameters": 102255360,
+      "steps_done": null,
+      "final_eval_loss": 3.8037657737731934,
+      "final_perplexity": 44.86983639464474,
+      "best_checkpoint": "experiments\\checkpoints\\comprehensive-sft\\best.pt",
+      "final_checkpoint": "experiments\\checkpoints\\comprehensive-sft\\final.pt",
+      "init_from": "experiments/checkpoints/quickstart/best.pt",
+      "dataset_path": "datasets\\processed\\silverwing-comprehensive-v1.jsonl"
+    },
+    "experiments/checkpoints/alignment/alignment_report.json": {
+      "run_id": "20260816T183121Z",
+      "model_name": "silverwing-decoder-v2",
+      "git_commit": "e743c7b165bc7f0753c3267cafe7d5b3adec48e1",
+      "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "dataset_hash": "91064afe313736ce94895fb383f96d281aca6959c21401b602e352b13456c770",
+      "num_parameters": 102255360,
+      "steps_done": null,
+      "final_eval_loss": 0.6901289820671082,
+      "final_perplexity": null,
+      "best_checkpoint": "experiments\\checkpoints\\alignment\\best.pt",
+      "final_checkpoint": "experiments\\checkpoints\\alignment\\final.pt",
+      "init_from": "experiments/checkpoints/best.pt",
+      "dataset_path": "experiments\\alignment\\dpo-v1.jsonl"
+    }
+  },
+  "weights": [
+    {
+      "path": "experiments/checkpoints/swr06-smollm2-lora-run1/adapter.pt",
+      "expected_sha256": "df1ff49428b24bc74c15d715b132d5afa05e33f02edb43cf207efe076dff677f",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage",
+      "recorded_in": [
+        "experiments/eval/swr06-adapted-training-report.json"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/smoke-full/best.pt",
+      "expected_sha256": "12db707764884a267a8ee4f14dec184be8fd005559417f5f7cc1a534abee82ad",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": false,
+      "label": "SYNTHETIC SMOKE (not a model asset)",
+      "recorded_in": [
+        "experiments/eval/swr04-smoke-full-best-native_only-final.json",
+        "experiments/eval/swr04-smoke-full-best-tool_assisted-final.json"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/smoke-full/final.pt",
+      "expected_sha256": "084bc42d3814ab06130f771d67725473923629b86efe65ab445f9d876fdb2f0d",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": false,
+      "label": "SYNTHETIC SMOKE (not a model asset)",
+      "recorded_in": [
+        "experiments/eval/swr04-smoke-full-final-native_only-final.json",
+        "experiments/eval/swr04-smoke-full-final-tool_assisted-final.json"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/swr02-initial/initial.pt",
+      "expected_sha256": "f452bfca1acfebb757b8821615ebdb1ea7bc80bd2b19240dc458d6f62376a9e8",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage",
+      "recorded_in": [
+        "experiments/eval/swr02-initial-validation.json"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/swr02-native/best.pt",
+      "expected_sha256": "b689ab49bdd764e77512e01293e04ad27b706c5eb3e987638d03130dc0fde654",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage",
+      "recorded_in": [
+        "experiments/eval/swr02-best-validation.json",
+        "experiments/eval/swr04-swr02-best-native_only-final.json",
+        "experiments/eval/swr04-swr02-best-tool_assisted-final.json"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/swr02-native/final.pt",
+      "expected_sha256": "ea447c5890a74e176c0f3c0fafc2c31a1c0fbb44105734f04bea20056c9a21d6",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage",
+      "recorded_in": [
+        "experiments/eval/swr02-capabilities-raw.json",
+        "experiments/eval/swr02-final-validation.json",
+        "experiments/eval/swr02-native-raw.json"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/swr03-native-attempt-1/best.pt",
+      "expected_sha256": "55ee254e6f00a04195dcd5f21c5988db06c8d819886973d70b630b5934ddf4c4",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage",
+      "recorded_in": [
+        "experiments/eval/swr03-training-attempt-1.json"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/swr03-native-attempt-1/step-00000040.pt",
+      "expected_sha256": "d6b4cc529845bb386ff5fba3b290984462e2d4d37952da1caced17d3ab91be84",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage",
+      "recorded_in": [
+        "experiments/eval/swr03-training-attempt-1.json"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/swr03-native/best.pt",
+      "expected_sha256": "0231fe065119db1c4bf1b9cef515e8003b5cfb05bdac38c5b3197141bc6f31e9",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage",
+      "recorded_in": [
+        "experiments/eval/swr04-swr03-best-native_only-final.json",
+        "experiments/eval/swr04-swr03-best-tool_assisted-final.json"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/swr03-native/final.pt",
+      "expected_sha256": "970c9db587e0690dcbb70a54f1a7ee6110eb3cb87e5b91e074e271e9077d3ba3",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage",
+      "recorded_in": [
+        "experiments/eval/swr03-adapted-heldout-v2.json",
+        "experiments/eval/swr03-adapted-heldout.json",
+        "experiments/eval/swr03-service-smoke.json"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/swr06-smollm2-lora-run1/adapter.pt",
+      "expected_sha256": "df1ff49428b24bc74c15d715b132d5afa05e33f02edb43cf207efe076dff677f",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage",
+      "recorded_in": [
+        "experiments/eval/swr06-checkpoint-integrity.json"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/trained-300/best.pt",
+      "expected_sha256": "f1af192fe4bd2384de56813d4228927af806af43504e5664fa1c80f93d12a31d",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage",
+      "recorded_in": [
+        "experiments/eval/swr04-trained300-best-native_only-final.json",
+        "experiments/eval/swr04-trained300-best-tool_assisted-final.json"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/trained-300/final.pt",
+      "expected_sha256": "f4817b9c9bea839ebc5b42e76b699f50b7891506a5d70c217f3c6a47124ab950",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage",
+      "recorded_in": [
+        "experiments/eval/swr04-trained300-final-context-probe.json",
+        "experiments/eval/swr04-trained300-final-native_only-final.json",
+        "experiments/eval/swr04-trained300-final-tool_assisted-final.json"
+      ]
+    },
+    {
+      "path": "models/swr06/SmolLM2-135M-Instruct.Q4_1.gguf",
+      "expected_sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage",
+      "recorded_in": [
+        "experiments/eval/swr06-acquisition.json",
+        "experiments/eval/swr06-adapted-training-report.json",
+        "experiments/eval/swr06-checkpoint-integrity.json"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/best.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/final.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/cont/best.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/cont/final.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/quickstart/best.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/quickstart/final.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/sft/best.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/sft/final.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/sft-combined/best.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/sft-combined/final.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/sft-reasoning/best.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/sft-reasoning/final.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/comprehensive-sft/best.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/comprehensive-sft/final.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/alignment/best.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    },
+    {
+      "path": "experiments/checkpoints/alignment/final.pt",
+      "expected_sha256": null,
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage (hash not recorded in reports)",
+      "recorded_in": [
+        "origin/main reports"
+      ]
+    }
+  ],
+  "weights_present_locally": 0,
+  "historical_model_files_on_disk": [],
+  "external_base_models": [
+    {
+      "path": "models/swr06/SmolLM2-135M-Instruct.Q4_1.gguf",
+      "expected_sha256": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53",
+      "present_locally": false,
+      "sha256_verified": null,
+      "production_asset": true,
+      "label": "production-lineage",
+      "recorded_in": [
+        "experiments/eval/swr06-acquisition.json",
+        "experiments/eval/swr06-adapted-training-report.json",
+        "experiments/eval/swr06-checkpoint-integrity.json"
+      ]
+    }
+  ]
+}

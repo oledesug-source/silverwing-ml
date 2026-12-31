@@ -1,0 +1,55 @@
+{
+  "schema_version": "sw-r09-corpus-release-v1",
+  "release_id": "corpus-recovered-v1",
+  "status": "recovered; content-verified; root digest differs from historical pin",
+  "generated_at": "2026-12-31T12:03:38.056127+00:00",
+  "source": {
+    "ref": "origin/main",
+    "commit": "890857c2890804c397dbad822af73eef728d7a91",
+    "path": "experiments/corpus",
+    "original_generation": "experiments/raw-math (absent locally), pipeline report 2026-08-16"
+  },
+  "historical_pin": {
+    "dataset_hash": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+    "used_by": "configs/training.yaml expected_dataset_hash; 102M runs",
+    "reproduced_from_bytes": false
+  },
+  "root_digest_from_bytes": "c1dd72383c875bacb468a739dfe8ed3688b85c0d325b26bed7aaca3b26574ae3",
+  "splits": {
+    "train": {
+      "records": 3064,
+      "records_content_verified": 3064,
+      "tokens_manifest": 813636
+    },
+    "validation": {
+      "records": 57,
+      "records_content_verified": 57,
+      "tokens_manifest": 14778
+    },
+    "test": {
+      "records": 75,
+      "records_content_verified": 75,
+      "tokens_manifest": 20200
+    }
+  },
+  "shards": {
+    "train.0.jsonl": {
+      "sha256": "66b52b85cf1d25c1ebfde71fd9a30c5dd8bcf2addef41b2bc39868cbef8d063f",
+      "bytes": 4678495
+    },
+    "validation.0.jsonl": {
+      "sha256": "696bbc74c0d30f84829c9d745c24b59ba5d60948ef899c755762d940044dcc57",
+      "bytes": 86008
+    },
+    "test.0.jsonl": {
+      "sha256": "1827ab48b615b1c585c120feb97ba3e0f846dc7eb306101a7299ac882d0c45de",
+      "bytes": 115681
+    }
+  },
+  "unlisted_files_present": [
+    "combined_train.jsonl",
+    "expanded_v2.jsonl"
+  ],
+  "note": "Unlisted files (combined_train.jsonl, expanded_v2.jsonl) are not part of the manifest and are not used by this release.",
+  "training_use": "A training run against this release requires an explicit config change to expected_dataset_hash = root_digest_from_bytes, recorded as a new run."
+}

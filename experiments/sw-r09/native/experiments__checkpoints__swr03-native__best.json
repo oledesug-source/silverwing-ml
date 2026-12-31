@@ -1,0 +1,22 @@
+{
+  "schema_version": "sw-r09-native-requalification-v1",
+  "label": "experiments/checkpoints/swr03-native/best.pt",
+  "generated_at": "2026-12-31T12:04:09.116656+00:00",
+  "protocol": {
+    "scorer": "sw09-scorer-v1",
+    "decoding": "greedy",
+    "max_new_tokens": 48,
+    "tools": "none (native-only)",
+    "prompt_template": null,
+    "benchmark_dir": "/tmp/sw09/bench/benchmarks"
+  },
+  "candidate": {
+    "status": "blocked",
+    "reason": "checkpoint file not present in this environment",
+    "checkpoint": "experiments/checkpoints/swr03-native/best.pt",
+    "expected_sha256": "0231fe065119db1c4bf1b9cef515e8003b5cfb05bdac38c5b3197141bc6f31e9",
+    "scorer": "sw09-scorer-v1",
+    "items_evaluated": 0,
+    "results": null
+  }
+}
