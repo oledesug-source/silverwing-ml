@@ -1,4 +1,5 @@
-numpy==2.5.1
+# Runtime and test dependencies for Python >=3.11 (see pyproject.toml).
+# Install a CPU or CUDA build of torch appropriate to the machine if the default is unsuitable.
 pyyaml==6.0.3
 torch>=2.1
 pytest>=8.0

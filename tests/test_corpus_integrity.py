@@ -13,7 +13,7 @@ from foundation.corpus.config import (
     pipeline_config_digest,
     source_configs_from_env,
 )
-from foundation.corpus.contamination import ContaminationDetector, build_default_detector
+from foundation.corpus.contamination import ContaminationAuditError, ContaminationDetector, build_default_detector
 from foundation.corpus.deduplication import MinHash
 from foundation.corpus.pipeline import CorpusPipeline
 from foundation.corpus.schema import DocumentRecord, Provenance, Split
@@ -113,9 +113,13 @@ def test_contamination_per_benchmark_and_report(tmp_path: Path):
     assert data["benchmarks"]["math"]["over_threshold"] == 1
 
 
-def test_default_detector_has_named_benchmark():
+def test_default_detector_is_unarmed_and_fails_closed():
+    """SW-R08J: no placeholder benchmark; an empty registry must not pass."""
     detector = build_default_detector()
-    assert "heldout-suite" in detector.benchmark_names
+    assert detector.benchmark_names == []
+    assert detector.is_armed is False
+    with pytest.raises(ContaminationAuditError):
+        detector.filter([make_record("d", "anything at all")])
 
 
 def test_minhash_normalize_catches_case_variants():

@@ -19,6 +19,7 @@ import torch
 import torch.nn.functional as F
 
 from ..model import ModelConfig, build_model
+from ..training.metrics import perplexity_from_loss
 from ..sft.dataset import IGNORE_INDEX, SftDataset, dataset_hash, load_examples
 from ..tokenizer import TokenizerV2
 from ..training.checkpoint import load_checkpoint, save_checkpoint
@@ -49,7 +50,7 @@ def _evaluate(
         )
     model.train()
     n_supervised = int((y != IGNORE_INDEX).sum().item())
-    return float(loss.item()), float(math.exp(loss.item())), n_supervised
+    return float(loss.item()), perplexity_from_loss(loss.item()), n_supervised
 
 
 def _train_stage(

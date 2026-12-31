@@ -57,7 +57,7 @@ Regenerate: `scripts/train_tokenizer.py` (trained on `experiments/corpus`).
 | `checkpoints`             | `experiments/checkpoints/{best,final}.pt` (+ `training_report.json`) |
 | `benchmark eval`          | math-benchmark-v1: `n=200, parsed=0` (see `experiments/eval/`)     |
 
-Regenerate: `.venv\Scripts\python.exe scripts\train.py --config configs\training.yaml` (tree must be clean; `require_clean_repo`).
+Regenerate: `python scripts/train.py --config configs/training.yaml` (tree must be clean; `require_clean_repo`).
 
 ### pretrain-0002 (continued pretraining, course adjustment) — corpus-v1, 1000 steps
 
@@ -77,7 +77,7 @@ Regenerate: `.venv\Scripts\python.exe scripts\train.py --config configs\training
 | `checkpoints`             | `experiments/checkpoints/cont/{best,final}.pt`                     |
 | `benchmark eval`          | math-benchmark-v1: `n=200, parsed=0` (corpus-format template produces `-- Practice 3.`) |
 
-Regenerate: `.venv\Scripts\python.exe scripts\train.py --config configs\training_cont.yaml` (tree must be clean).
+Regenerate: `python scripts/train.py --config configs/training_cont.yaml` (tree must be clean).
 
 ### pretrain-0003 (continued pretraining round 2) — corpus-v1, 2000 more steps
 
@@ -95,7 +95,7 @@ Regenerate: `.venv\Scripts\python.exe scripts\train.py --config configs\training
 | `elapsed`                 | see report (est ~4h at 79 tok/s)                                   |
 | `checkpoints`             | `experiments/checkpoints/cont2/{best,final}.pt`                    |
 
-Regenerate: `.venv\Scripts\python.exe scripts\train.py --config configs\training_cont2.yaml` (tree must be clean).
+Regenerate: `python scripts/train.py --config configs/training_cont2.yaml` (tree must be clean).
 
 ### sft-v1 (M11) — first SFT attempt, 50 pairs/topic
 
@@ -163,7 +163,7 @@ Regenerate: `scripts/train_sft.py --config configs/sft.yaml --init-from experime
 | `benchmark eval`          | math-benchmark-v1 w/ template: **`parsed=179/200` (89.5%)**, mae `207.86`, rmse `422.11` |
 | `vs weaker base (cont)`   | cont: parsed=180, mae=208.22, ppl=22.4; cont2: parsed=179, mae=207.86, ppl=16.2 |
 
-Regenerate: `scripts/train_sft.py --config configs/sft_combined.yaml` (from F:\AI\Silverwing-ML).
+Regenerate: `python scripts/train_sft.py --config configs/sft_combined.yaml` (from the repository root).
 
 **M11/M13 conclusion:** The model generates parseable numbers for 89.5% of benchmark prompts.
 MAE ~208 remains close to the dummy baseline (191), meaning the model learns the output format

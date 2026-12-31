@@ -107,9 +107,15 @@ class Attention(nn.Module):
             v_full = v_full.repeat_interleave(repeat, dim=1)
 
         att = q @ k_full.transpose(-2, -1) * (self.head_dim**-0.5)
-        if cache is None:
-            att = att.masked_fill(~self.causal_mask[:t, :t], torch.finfo(att.dtype).min)
-        # When using a cache, the keys are already in causal order so no explicit mask is needed
+        # Causal mask over all keys (cached prefix + current chunk). Query i of the
+        # chunk sits at absolute position past_len + i and may attend to keys
+        # j <= past_len + i. A plain T x T triangle would ignore the prefix.
+        past_len = 0 if cache is None else cache[0].shape[-2]
+        total = past_len + t
+        q_pos = torch.arange(past_len, total, device=att.device).unsqueeze(-1)
+        k_pos = torch.arange(total, device=att.device).unsqueeze(0)
+        allowed = k_pos <= q_pos  # (t, total)
+        att = att.masked_fill(~allowed, torch.finfo(att.dtype).min)
         att = F.softmax(att, dim=-1)
         att = F.dropout(att, p=cfg.dropout, training=self.training)
         y = att @ v_full

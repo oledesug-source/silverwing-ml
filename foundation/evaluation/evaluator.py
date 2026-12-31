@@ -12,6 +12,7 @@ Produces a unified ``EvalReport`` written to disk as JSON.
 
 from __future__ import annotations
 
+from foundation.training.metrics import perplexity_from_loss
 import json
 import math
 import platform
@@ -322,7 +323,7 @@ class Evaluator:
         if count == 0:
             return float("inf"), 0
         avg_loss = total_loss / count
-        return math.exp(avg_loss), count
+        return perplexity_from_loss(avg_loss), count
 
     def _run_benchmark(
         self,

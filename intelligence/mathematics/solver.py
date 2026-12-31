@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from enum import Enum
 
 from foundation.inference import Generator, GenerationResult
 
@@ -39,6 +40,45 @@ class MathProblem:
     difficulty: float = 1.0
 
 
+class VerificationStatus(str, Enum):
+    """Outcome of a verification pass. Only ``POSITIVE`` counts as success."""
+
+    POSITIVE = "positive"    # explicit leading "yes" with no negation anywhere
+    NEGATIVE = "negative"    # explicit leading "no"
+    AMBIGUOUS = "ambiguous"  # verdict unclear, self-contradictory, or hedged
+    INVALID = "invalid"      # empty / non-verdict output
+    MISSING = "missing"      # verification was not run
+
+
+_NEGATION_RE = re.compile(
+    r"\b(not|no|incorrect|wrong|false|fail|failed|fails|invalid|isn't|aren't|doesn't|never)\b"
+)
+_VERDICT_RE = re.compile(r"^\W*(yes|no)\b", re.IGNORECASE)
+
+
+def parse_verification(text: str | None) -> VerificationStatus:
+    """Classify a verification response without substring matching on verdicts.
+
+    Fail-closed: a result is ``POSITIVE`` only when the response opens with an
+    explicit ``yes`` and contains no negation or failure wording at all.
+    """
+    if text is None or not text.strip():
+        return VerificationStatus.INVALID
+    body = text.strip()
+    lead = _VERDICT_RE.match(body)
+    if lead is None:
+        # Content without an explicit yes/no verdict (e.g. "the result appears
+        # correct, but verification failed") is never a success.
+        return VerificationStatus.AMBIGUOUS
+    verdict = lead.group(1).lower()
+    rest = body[lead.end():]
+    if verdict == "no":
+        return VerificationStatus.NEGATIVE
+    if _NEGATION_RE.search(rest.lower()):
+        return VerificationStatus.AMBIGUOUS  # "Yes, but it is not correct"
+    return VerificationStatus.POSITIVE
+
+
 @dataclass
 class MathResult:
     """Result of solving a math problem."""
@@ -49,6 +89,7 @@ class MathResult:
     reasoning_steps: list[str] = field(default_factory=list)
     verified: bool | None = None
     verification_response: str = ""
+    verification_status: VerificationStatus = VerificationStatus.MISSING
 
     @property
     def correct(self) -> bool | None:
@@ -91,12 +132,11 @@ class MathSolver:
         answer = self._extract_answer(raw)
         steps = self._extract_steps(raw)
 
-        verified: bool | None = None
+        status = VerificationStatus.MISSING
         verification_response = ""
         if self._verify and answer:
-            verified, verification_response = self._verify_answer(
-                problem.text, raw
-            )
+            status, verification_response = self._verify_answer(problem.text, raw)
+        verified = _status_to_verified(status)
 
         return MathResult(
             problem=problem,
@@ -105,6 +145,7 @@ class MathSolver:
             reasoning_steps=steps,
             verified=verified,
             verification_response=verification_response,
+            verification_status=status,
         )
 
     def solve_batch(self, problems: list[MathProblem]) -> list[MathResult]:
@@ -146,7 +187,7 @@ class MathSolver:
 
     def _verify_answer(
         self, problem: str, solution: str
-    ) -> tuple[bool, str]:
+    ) -> tuple[VerificationStatus, str]:
         """Use a second generation call to verify the answer."""
         prompt = VERIFY_TEMPLATE.format(problem=problem, solution=solution)
         result = self._generator.generate(
@@ -154,6 +195,13 @@ class MathSolver:
             max_new_tokens=128,
             temperature=0.0,
         )
-        text = result.text.lower()
-        is_correct = text.startswith("yes") or "correct" in text
-        return is_correct, result.text
+        return parse_verification(result.text), result.text
+
+
+def _status_to_verified(status: VerificationStatus) -> bool | None:
+    """Only an explicit positive verdict yields ``True``."""
+    if status is VerificationStatus.POSITIVE:
+        return True
+    if status is VerificationStatus.NEGATIVE:
+        return False
+    return None

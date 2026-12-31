@@ -122,17 +122,13 @@ def test_generator_greedy_deterministic():
     )
 
     prompt = "hi"
-    result = gen._generate_single(
-        prompt, max_new_tokens=5, temperature=0.0, top_k=0, top_p=1.0
-    )
+    result = gen.generate(prompt, max_new_tokens=5, temperature=0.0, top_k=0, top_p=1.0)
     assert isinstance(result, GenerationResult)
     assert result.token_ids  # non-empty
     assert len(result.token_ids) <= 5
 
     # Run again — must be identical
-    result2 = gen._generate_single(
-        prompt, max_new_tokens=5, temperature=0.0, top_k=0, top_p=1.0
-    )
+    result2 = gen.generate(prompt, max_new_tokens=5, temperature=0.0, top_k=0, top_p=1.0)
     assert result.token_ids == result2.token_ids
 
 

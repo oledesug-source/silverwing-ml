@@ -9,6 +9,9 @@ from typing import Any
 from foundation.inference import Generator, InferenceConfig
 
 
+LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+
+
 @dataclass
 class RuntimeConfig:
     """Configuration for the serving runtime."""
@@ -17,11 +20,17 @@ class RuntimeConfig:
     model_config_path: str = "configs/model.yaml"
     tokenizer_dir: str = "experiments/tokenizer"
     device: str = "cpu"
-    host: str = "0.0.0.0"
+    #: Loopback by default. Binding any other address requires ``api_token_env``
+    #: to name an environment variable holding a bearer token (SW-R08I).
+    host: str = "127.0.0.1"
     port: int = 8000
     max_new_tokens: int = 128
+    max_body_bytes: int = 64 * 1024
+    request_timeout_seconds: float = 10.0
+    api_token_env: str = "SILVERWING_API_TOKEN"
 
     def to_dict(self) -> dict[str, Any]:
+        # The token value is never serialised; only whether auth is configured.
         return {
             "checkpoint_path": self.checkpoint_path,
             "model_config_path": self.model_config_path,
@@ -30,6 +39,9 @@ class RuntimeConfig:
             "host": self.host,
             "port": self.port,
             "max_new_tokens": self.max_new_tokens,
+            "max_body_bytes": self.max_body_bytes,
+            "request_timeout_seconds": self.request_timeout_seconds,
+            "auth_env": self.api_token_env,
         }
 
     @classmethod
@@ -94,12 +106,30 @@ class Runtime:
         }
 
     def serve(self) -> None:
-        """Start the HTTP server (blocking)."""
+        """Start the HTTP server (blocking).
+
+        Refuses to bind a non-loopback address unless a bearer token is set in
+        the environment variable named by ``api_token_env``.
+        """
         import http.server
-        from .api.server import SilverwingHandler
+        import os
+
+        from ..api.server import SilverwingHandler
+
+        token = os.environ.get(self._config.api_token_env, "") or None
+        if self._config.host not in LOOPBACK_HOSTS and not token:
+            raise RuntimeError(
+                f"refusing to bind {self._config.host}: external exposure requires an API token "
+                f"in environment variable {self._config.api_token_env}"
+            )
+        if self._config.max_body_bytes <= 0 or self._config.request_timeout_seconds <= 0:
+            raise ValueError("max_body_bytes and request_timeout_seconds must be positive")
 
         SilverwingHandler.server_model = self.generator
         SilverwingHandler.server_config = self._config
+        SilverwingHandler.max_body_bytes = self._config.max_body_bytes
+        SilverwingHandler.timeout = self._config.request_timeout_seconds
+        SilverwingHandler.api_token = token
 
         server = http.server.HTTPServer(
             (self._config.host, self._config.port),

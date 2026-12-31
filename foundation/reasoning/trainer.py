@@ -9,6 +9,7 @@ reproducibility rules as pretraining and SFT.
 
 from __future__ import annotations
 
+from ..training.metrics import perplexity_from_loss
 import json
 import math
 import platform
@@ -56,7 +57,7 @@ def _evaluate(
         )
     model.train()
     n_supervised = int((y != IGNORE_INDEX).sum().item())
-    return float(loss.item()), float(math.exp(loss.item())), n_supervised
+    return float(loss.item()), perplexity_from_loss(loss.item()), n_supervised
 
 
 def train_reasoning(cfg: ReasoningConfig, log: Callable[[str], None] = print) -> dict:

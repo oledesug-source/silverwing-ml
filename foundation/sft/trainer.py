@@ -7,6 +7,7 @@ a provenance report under the same M01 reproducibility rules as pretraining.
 
 from __future__ import annotations
 
+from ..training.metrics import perplexity_from_loss
 import json
 import math
 import platform
@@ -49,7 +50,7 @@ def _evaluate(
         )
     model.train()
     n_supervised = int((y != IGNORE_INDEX).sum().item())
-    return float(loss.item()), float(math.exp(loss.item())), n_supervised
+    return float(loss.item()), perplexity_from_loss(loss.item()), n_supervised
 
 
 def train_sft(cfg: SftConfig, log: Callable[[str], None] = print) -> dict:

@@ -3,8 +3,9 @@ name = "silverwing"
 version = "1.0.0"
 description = "Silverwing — from-scratch, open, self-verified language model"
 requires-python = ">=3.11"
+# The active packages do not import numpy (only legacy/ does), so it is not a
+# runtime dependency. Keep this list in sync with requirements.txt.
 dependencies = [
-    "numpy>=2.0",
     "pyyaml>=6.0",
 ]
 
@@ -15,6 +16,11 @@ core = [
 dev = [
     "pytest>=8.0",
 ]
+
+[tool.setuptools.packages.find]
+# Explicit allowlist: the repository is a flat layout with legacy/, scripts/,
+# configs/, experiments/ and docs/ that must not be installed as packages.
+include = ["foundation*", "intelligence*", "serving*", "benchmarks*"]
 
 [build-system]
 requires = ["setuptools>=68"]

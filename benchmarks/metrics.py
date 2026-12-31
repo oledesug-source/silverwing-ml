@@ -10,6 +10,7 @@ Metric sets are keyed by task type so every benchmark is scored the same way:
 
 from __future__ import annotations
 
+from foundation.training.metrics import perplexity_from_loss
 import math
 import re
 from typing import Iterable, Sequence
@@ -76,7 +77,7 @@ def perplexity_from_log_probs(log_probs: Iterable[float]) -> float:
     values = list(log_probs)
     if not values:
         return float("inf")
-    return math.exp(-mean(values))
+    return perplexity_from_loss(-mean(values))
 
 
 def compute_metrics(predictions: Sequence[str], references: Sequence[str], task_type: str) -> dict:

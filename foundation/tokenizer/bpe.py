@@ -179,6 +179,9 @@ def encode_with_merges(text: str, pair_rank: dict[tuple[str, str], int], token_r
 
     nxt = list(range(1, n)) + [-1]
     prv = [-1] + list(range(0, n - 1))
+    # A position consumed by a merge is dead; heap entries pointing at it are
+    # stale and must be discarded even if the surrounding pair string matches.
+    alive = [True] * n
     heap = []
     for i in range(n - 1):
         rank = pair_rank.get((raw[i], raw[i + 1]))
@@ -187,6 +190,8 @@ def encode_with_merges(text: str, pair_rank: dict[tuple[str, str], int], token_r
 
     while heap:
         rank, i = heapq.heappop(heap)
+        if not alive[i]:
+            continue
         j = nxt[i]
         if j == -1:
             continue
@@ -195,14 +200,19 @@ def encode_with_merges(text: str, pair_rank: dict[tuple[str, str], int], token_r
         merged = raw[i] + raw[j]
         k = nxt[j]
         h = prv[i]
+        alive[j] = False
         raw[i] = merged
         nxt[i] = k
         if k != -1:
             prv[k] = i
-        if h != -1 and k != -1:
+        # Each neighbour pair is evaluated independently: a merge at the start
+        # (h == -1) or end (k == -1) of the sequence still creates a new left
+        # or right candidate on the other side.
+        if h != -1:
             left_rank = pair_rank.get((raw[h], merged))
             if left_rank is not None:
                 heapq.heappush(heap, (left_rank, h))
+        if k != -1:
             right_rank = pair_rank.get((merged, raw[k]))
             if right_rank is not None:
                 heapq.heappush(heap, (right_rank, i))

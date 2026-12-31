@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU torch and project
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]"
+      - name: Test suite
+        run: python -m pytest tests -q
+      - name: Synthetic smoke artifacts and check
+        run: |
+          python scripts/bootstrap_artifacts.py smoke --out-dir experiments/smoke
+          python scripts/bootstrap_artifacts.py check --tokenizer-dir experiments/smoke/tokenizer --checkpoint experiments/smoke/checkpoints/SYNTHETIC-smoke.pt
+      - name: CLI help
+        run: |
+          python scripts/generate.py --help
+          python scripts/build_corpus.py --help

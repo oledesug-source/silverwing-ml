@@ -52,6 +52,8 @@ class SilverwingDecoder(nn.Module):
         use_cache: bool = False,
         past_key_values: list[tuple[torch.Tensor, torch.Tensor]] | None = None,
     ) -> torch.Tensor | tuple[torch.Tensor, list[tuple[torch.Tensor, torch.Tensor]]]:
+        if hidden_states and use_cache:
+            raise ValueError("hidden_states=True cannot be combined with use_cache=True")
         x = self.token_embedding(input_ids)
         layers = [x] if hidden_states else None
 

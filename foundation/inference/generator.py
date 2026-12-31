@@ -114,6 +114,33 @@ def _sample_token(
     return int(token_id.item())
 
 
+class ContextLengthError(ValueError):
+    """Raised when a request cannot fit in the model's context window."""
+
+
+def validate_generation_request(prompt_len: int, max_new_tokens: object, block_size: int) -> int:
+    """Validate a generation request before any inference runs.
+
+    Requires ``max_new_tokens`` to be a non-negative integer (booleans are
+    rejected) and ``prompt_len + max_new_tokens <= block_size``. Prompts are
+    never truncated silently: an oversized request raises
+    :class:`ContextLengthError`.
+    """
+    if isinstance(max_new_tokens, bool) or not isinstance(max_new_tokens, int):
+        raise ValueError(f"max_new_tokens must be an integer, got {type(max_new_tokens).__name__}")
+    if max_new_tokens < 0:
+        raise ValueError(f"max_new_tokens must be >= 0, got {max_new_tokens}")
+    if prompt_len < 1:
+        raise ValueError("prompt must encode to at least one token")
+    total = prompt_len + max_new_tokens
+    if total > block_size:
+        raise ContextLengthError(
+            f"prompt_tokens ({prompt_len}) + max_new_tokens ({max_new_tokens}) = {total} "
+            f"exceeds context block_size {block_size}; shorten the prompt or reduce max_new_tokens"
+        )
+    return total
+
+
 class Generator:
     """Efficient batched autoregressive generator with KV cache.
 
@@ -212,13 +239,22 @@ class Generator:
         eff_top_k = top_k if top_k is not None else self._top_k
         eff_top_p = top_p if top_p is not None else self._top_p
 
+        block_size = self._model.cfg.block_size
         if isinstance(prompt, str):
-            return self._generate_single(
-                prompt, eff_max_new, eff_temp, eff_top_k, eff_top_p
-            )
-        return self._generate_batch(
-            list(prompt), eff_max_new, eff_temp, eff_top_k, eff_top_p
-        )
+            ids = self._encode_prompt(prompt)
+            validate_generation_request(len(ids), eff_max_new, block_size)
+            return self._generate_single(ids, eff_max_new, eff_temp, eff_top_k, eff_top_p)
+
+        encoded = [self._encode_prompt(p) for p in prompt]
+        for ids in encoded:
+            validate_generation_request(len(ids), eff_max_new, block_size)
+        if not encoded:
+            return []
+        return self._generate_batch(encoded, eff_max_new, eff_temp, eff_top_k, eff_top_p)
+
+    def _encode_prompt(self, prompt: str) -> list[int]:
+        ids = self._tokenizer.encode(self._render_prompt(prompt))
+        return list(ids) if len(ids) > 0 else [self._eos_id]
 
     # ------------------------------------------------------------------
     # Single-prompt generation (KV cache warm-started from full prompt)
@@ -227,17 +263,12 @@ class Generator:
     @torch.no_grad()
     def _generate_single(
         self,
-        prompt: str,
+        input_ids: list[int],
         max_new_tokens: int,
         temperature: float,
         top_k: int,
         top_p: float,
     ) -> GenerationResult:
-        rendered = self._render_prompt(prompt)
-        input_ids = self._tokenizer.encode(rendered)
-        if len(input_ids) == 0:
-            input_ids = [self._eos_id]
-
         prompt_tensor = torch.tensor([input_ids], dtype=torch.long, device=self._device)
         generated: list[int] = []
 
@@ -286,21 +317,24 @@ class Generator:
     @torch.no_grad()
     def _generate_batch(
         self,
-        prompts: list[str],
+        encoded: list[list[int]],
         max_new_tokens: int,
         temperature: float,
         top_k: int,
         top_p: float,
     ) -> list[GenerationResult]:
-        rendered = [self._render_prompt(p) for p in prompts]
-        encoded = [self._tokenizer.encode(r) for r in rendered]
-        for i in range(len(encoded)):
-            if len(encoded[i]) == 0:
-                encoded[i] = [self._eos_id]
+        # Padding is not masked inside the decoder, so padded prompts would let
+        # pad keys leak into attention and shift positions. Only equal-length
+        # prompts are batched (rows are then independent and need no padding);
+        # unequal-length batches fall back to exact sequential generation.
+        if len({len(ids) for ids in encoded}) > 1:
+            return [
+                self._generate_single(ids, max_new_tokens, temperature, top_k, top_p)
+                for ids in encoded
+            ]
 
         batch_size = len(encoded)
-        input_ids = _pad_sequences(encoded, self._pad_id).to(self._device)
-        attention_mask = input_ids != self._pad_id  # (B, T)
+        input_ids = torch.tensor(encoded, dtype=torch.long, device=self._device)
 
         # results[b] = list of generated token IDs for sequence b
         results: list[list[int]] = [[] for _ in range(batch_size)]
@@ -310,8 +344,8 @@ class Generator:
         # Pre-fill: encode the entire prompt batch at once.
         step_logits, past_key_values = self._model(input_ids, use_cache=True)
 
-        # The last real token position for each sequence (before padding).
-        last_real = attention_mask.sum(dim=1) - 1  # (B,)
+        # Equal lengths: every sequence's last prompt position is the final column.
+        last_real = torch.full((batch_size,), input_ids.size(1) - 1, dtype=torch.long, device=self._device)
 
         for step in range(max_new_tokens):
             # Get logits for the position we need to sample from.

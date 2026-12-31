@@ -83,7 +83,13 @@ class CorpusPipeline:
         self.report.stages["chunking"] = {"documents": len(kept), "chunks": len(chunks)}
 
         chunks, contaminated, flagged = self.detector.filter(chunks)
-        self.report.stages["contamination"] = {"kept": len(chunks), "dropped": contaminated, "flagged": [r.document_id for r in flagged]}
+        self.report.stages["contamination"] = {
+            "kept": len(chunks),
+            "dropped": contaminated,
+            "flagged": [r.document_id for r in flagged],
+            # False means no benchmark was registered: the stage did not audit anything.
+            "audited": self.detector.is_armed,
+        }
 
         splitter = Splitter(self.split_options)
         split_records = splitter.split(chunks)

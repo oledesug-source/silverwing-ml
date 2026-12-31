@@ -61,7 +61,8 @@ def test_tool_registry_parse_multiple_calls():
 
 
 def test_tool_call_args_dict():
-    call = ToolCall(tool_name="calc", arguments="expression=2+2, mode=fast")
+    # SW-R08H: comma-separated k=v lists are no longer split; JSON is the form.
+    call = ToolCall(tool_name="calc", arguments='{"expression": "2+2", "mode": "fast"}')
     d = call.args_dict
     assert d["expression"] == "2+2"
     assert d["mode"] == "fast"
@@ -115,7 +116,7 @@ def test_executor_tool_no_fn():
 
 def test_executor_execute_all():
     registry = ToolRegistry()
-    registry.register(Tool(name="calc", description="calc", fn=lambda x="0": x))
+    registry.register(Tool(name="calc", description="calc", parameters={"x": "text"}, fn=lambda x="0": x))
     executor = ToolExecutor(registry)
     results = executor.execute_all("result: <tool:calc>x=hello</tool>")
     assert len(results) == 1

@@ -92,7 +92,11 @@ def main() -> None:
         **{**cfg.to_dict(), **{k: v for k, v in overrides.items() if v is not None}}
     )
 
-    gen = Generator.from_config(cfg)
+    try:
+        gen = Generator.from_config(cfg)
+    except (ValueError, FileNotFoundError, RuntimeError) as exc:
+        print(f"error: cannot load model: {exc}", file=sys.stderr)
+        sys.exit(2)
 
     if args.prompt is not None:
         prompts = [args.prompt]
@@ -106,15 +110,22 @@ def main() -> None:
             print("No prompts provided.", file=sys.stderr)
             sys.exit(1)
 
-    results = gen.generate(
-        prompts,
-        max_new_tokens=args.max_new_tokens or cfg.max_new_tokens,
-        temperature=args.temperature
-        if args.temperature is not None
-        else cfg.temperature,
-        top_k=args.top_k if args.top_k is not None else cfg.top_k,
-        top_p=args.top_p if args.top_p is not None else cfg.top_p,
-    )
+    # Explicit None checks: a valid override of 0 must not fall back to the default.
+    gen_kwargs = {
+        "max_new_tokens": args.max_new_tokens if args.max_new_tokens is not None else cfg.max_new_tokens,
+        "temperature": args.temperature if args.temperature is not None else cfg.temperature,
+        "top_k": args.top_k if args.top_k is not None else cfg.top_k,
+        "top_p": args.top_p if args.top_p is not None else cfg.top_p,
+    }
+    try:
+        if len(prompts) == 1:
+            # Single prompt: use the single-prompt path (no batch padding involved).
+            results = [gen.generate(prompts[0], **gen_kwargs)]
+        else:
+            results = gen.generate(prompts, **gen_kwargs)
+    except ValueError as exc:  # includes ContextLengthError for oversized requests
+        print(f"error: {exc}", file=sys.stderr)
+        sys.exit(2)
 
     if args.json:
         for prompt, result in zip(prompts, results):

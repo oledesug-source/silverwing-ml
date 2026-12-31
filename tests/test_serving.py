@@ -36,7 +36,7 @@ def test_api_response_empty():
 def test_runtime_config_defaults():
     cfg = RuntimeConfig()
     assert cfg.device == "cpu"
-    assert cfg.host == "0.0.0.0"
+    assert cfg.host == "127.0.0.1"  # SW-R08I: loopback default; external bind is gated
     assert cfg.port == 8000
     assert cfg.max_new_tokens == 128
 

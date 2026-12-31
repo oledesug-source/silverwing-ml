@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .metrics import perplexity_from_loss
 import json
 import math
 import platform
@@ -52,7 +53,7 @@ def evaluate(
         )
     model.train()
     eval_loss = float(loss.item())
-    return eval_loss, float(math.exp(eval_loss))
+    return eval_loss, perplexity_from_loss(eval_loss)
 
 
 def _validate_resume_checkpoint(

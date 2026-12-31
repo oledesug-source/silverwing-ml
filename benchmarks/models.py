@@ -68,6 +68,21 @@ class SilverwingModel:
         self._eos_id = self._tokenizer.special_ids["<|endoftext|>"]
         self._prompt_template = prompt_template
         self.model_id = f"silverwing:{Path(checkpoint_path).name}"
+        # SW-R08O: greedy decoding uses the validated KV-cache generator. Overflowing
+        # requests keep the historical sliding-window path (see complete()).
+        from foundation.inference.generator import Generator
+
+        self._generator = Generator(
+            self._model,
+            self._tokenizer,
+            device=self._device,
+            temperature=0.0,
+            top_k=0,
+            top_p=1.0,
+            repetition_penalty=1.0,
+            stop_on_eos=True,
+            prompt_template=prompt_template,
+        )
 
     def _render(self, prompt: str) -> str:
         if self._prompt_template is None:
@@ -75,7 +90,19 @@ class SilverwingModel:
         return self._prompt_template.format(prompt=prompt)
 
     def complete(self, prompt: str, max_new_tokens: int = 128) -> str:
+        """Greedy completion.
+
+        When ``prompt + max_new_tokens`` fits the context window, the KV-cache
+        generator is used; its greedy token IDs equal the full re-encode result
+        (verified by parity tests). When it does not fit, the legacy sliding
+        window is used so that historical benchmark results remain reproducible.
+        """
         ids = self._tokenizer.encode(self._render(prompt))
+        if len(ids) + max_new_tokens <= self._cfg.block_size:
+            return self._generator.generate(prompt, max_new_tokens=max_new_tokens, temperature=0.0).text
+        return self._sliding_window_complete(ids, max_new_tokens)
+
+    def _sliding_window_complete(self, ids: list[int], max_new_tokens: int) -> str:
         generated: list[int] = []
         with self._torch.no_grad():
             for _ in range(max_new_tokens):
