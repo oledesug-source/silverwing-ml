@@ -1,5 +1,8 @@
 tokenizer:
   version: tokenizer-v1
+  # Encoder identity (SW-R10A). New model configurations must select corrected-v2
+  # explicitly. Historical artifacts without this key are legacy-boundary-v1.
+  encoding: corrected-v2
   algorithm: byte-level-bpe
   vocab_size: 16384
   min_frequency: 2

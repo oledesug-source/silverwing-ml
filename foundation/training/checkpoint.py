@@ -45,6 +45,7 @@ def save_checkpoint(
     best_eval_loss: float | None = None,
     eval_loss: float | None = None,
     filename: str | None = None,
+    tokenizer_identity: dict | None = None,
 ) -> Path:
     checkpoint_dir = Path(checkpoint_dir)
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
@@ -56,6 +57,7 @@ def save_checkpoint(
         "step": step,
         "config_digest": config_digest,
         "tokenizer_hash": tokenizer_hash,
+        "tokenizer_identity": tokenizer_identity,
         "dataset_hash": dataset_hash,
         "git_commit": git_commit,
         "model_config_digest": model_config_digest,
@@ -177,3 +179,19 @@ def load_trusted_legacy_checkpoint(path: str | Path, *, trusted_artifact: bool) 
     if trusted_artifact is not True:
         raise CheckpointError("unrestricted loading requires trusted_artifact=True")
     return torch.load(Path(path), map_location="cpu", weights_only=False)
+
+
+def check_checkpoint_tokenizer(ckpt: Any, tokenizer: Any) -> None:
+    """SW-R10A: refuse a checkpoint whose tokenizer identity differs from ``tokenizer``.
+
+    Uses the full identity when recorded; otherwise the historical vocabulary
+    hash, which implies legacy-boundary-v1.
+    """
+    from foundation.tokenizer.identity import TokenizerIdentityError, check_compatible
+
+    if not isinstance(ckpt, dict):
+        raise CheckpointError("checkpoint payload must be a dictionary")
+    try:
+        check_compatible(ckpt.get("tokenizer_identity"), ckpt.get("tokenizer_hash"), tokenizer)
+    except TokenizerIdentityError as exc:
+        raise CheckpointError(f"tokenizer incompatible: {exc}") from exc

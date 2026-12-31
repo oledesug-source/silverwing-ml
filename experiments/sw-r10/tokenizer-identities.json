@@ -1,0 +1,29 @@
+{
+  "schema": "sw10-tokenizer-identities-v1",
+  "generated_at": "2026-12-31T12:10:15.817934+00:00",
+  "historical_dir": "experiments/tokenizer",
+  "corrected_dir": "experiments/tokenizer-corrected-v2",
+  "legacy_boundary_v1": {
+    "schema": "tokenizer-identity-v1",
+    "encoding": "legacy-boundary-v1",
+    "encoding_version": "legacy-boundary-v1",
+    "vocab_digest": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+    "merges_digest": "054b838428e3093c8db40c6fe1d0c83fe6e8bfc59cbc6c6487a051e280f20037",
+    "config_digest": "a300ee74b7e9475b0784cb4452d369bea6a1f06bb19b4f753acf6ed942148868",
+    "encoding_impl_digest": "6012f5a33851defd8b0c13443e0deb370d03aa8ff85e8c0dea65d9dd27a8414c",
+    "behaviour_digest": "b70b0fcd5302e33ee6aaf25e3d74467e98254bf99d407ad35eb3ed8247378877"
+  },
+  "corrected_v2": {
+    "schema": "tokenizer-identity-v1",
+    "encoding": "corrected-v2",
+    "encoding_version": "corrected-v2",
+    "vocab_digest": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+    "merges_digest": "054b838428e3093c8db40c6fe1d0c83fe6e8bfc59cbc6c6487a051e280f20037",
+    "config_digest": "a300ee74b7e9475b0784cb4452d369bea6a1f06bb19b4f753acf6ed942148868",
+    "encoding_impl_digest": "b185dd60f92fdbdb14f0cf9dd35f28e3e9850f39f0deb33b3b0911ea6dada458",
+    "behaviour_digest": "e31edc436e0af67c22e9ff2f051756b621b36938a42097b085af728bbc6ff96e"
+  },
+  "same_vocabulary": true,
+  "same_merges": true,
+  "behaviour_differs": true
+}

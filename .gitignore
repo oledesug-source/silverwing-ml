@@ -53,3 +53,9 @@ experiments/smoke/
 # provenance (dataset_hash) is recorded in experiments/README.md.
 experiments/sft/
 *.zip
+
+# SW-R10B: immutable data copies (read-only); the release record is committed, the bytes are not.
+experiments/releases/
+experiments/tokenizer-corrected-v2/
+models/imports/
+experiments/smoke-imports/
