@@ -1,0 +1,89 @@
+{
+  "schema": "sw10.1-missing-assets-v1",
+  "rule": "An asset is recovered only if its SHA-256 equals the value recorded when the historical run used it. Substitutes are never recorded as recovered.",
+  "assets": [
+    {
+      "asset": "sft-v1.jsonl (S1 input)",
+      "recorded_dataset_hash": "4a52bb9d\u2026",
+      "candidates": [
+        {
+          "location": "git blob ebac7c8 (commit 12f646e, on origin/main)",
+          "sha256": "f1f61bcc5b11e07e009542339e2b75cdc79a09f5f6d8ff420db3b7eca2c92c69",
+          "matches_recorded": false
+        },
+        {
+          "location": "/tmp/sw09/main_exp and /tmp/sw10/src copies",
+          "sha256": "f1f61bcc\u2026",
+          "matches_recorded": false
+        }
+      ],
+      "status": "NOT RECOVERED: a copy exists but its hash does not match the value recorded at training time",
+      "recoverable_as_historical": false
+    },
+    {
+      "asset": "cont2/best.pt (S2 init)",
+      "recorded": "experiments/README.md: eval ppl 15.7; config configs/training_cont2.yaml present",
+      "candidates": [
+        {
+          "location": "git history (all refs): no .pt blob",
+          "matches_recorded": false
+        }
+      ],
+      "report_present": false,
+      "status": "MISSING",
+      "recoverable_as_historical": false
+    },
+    {
+      "asset": "cont2/training_report.json",
+      "status": "MISSING",
+      "recoverable_as_historical": false
+    },
+    {
+      "asset": "experiments/sft/sft-v1-combined.jsonl",
+      "recorded_dataset_hash": "f852c794\u2026",
+      "sha256_workspace": "e2c5e02599b6ce63e7cbd92e316f0355a87484b8154f1f01b0cd413870865448",
+      "matches_recorded": false,
+      "status": "PRESENT, HASH MISMATCH: regenerated after training; not the training-time bytes",
+      "recoverable_as_historical": false
+    },
+    {
+      "asset": "experiments/reasoning/reasoning-v1-sft.jsonl",
+      "recorded_dataset_hash": "121ad30b\u2026",
+      "sha256_workspace": "2e4673d5ea56de8a40f64950da383631b323a900c5cfb7290091c743e2569444",
+      "matches_recorded": false,
+      "status": "PRESENT, HASH MISMATCH",
+      "recoverable_as_historical": false
+    },
+    {
+      "asset": "experiments/alignment/dpo-v1.jsonl",
+      "recorded_dataset_hash": "91064afe\u2026",
+      "sha256_workspace": "1110b5a54f55bafed526b0447d6d2db5b41b42de3f21e726c83acfe9164010c3",
+      "matches_recorded": false,
+      "status": "PRESENT, HASH MISMATCH",
+      "recoverable_as_historical": false
+    },
+    {
+      "asset": "historical checkpoints (30 references)",
+      "status": "0 recovered; see SW-R10-CHECKPOINT-RECOVERY.json",
+      "recoverable_as_historical": false
+    },
+    {
+      "asset": "recorded git commits (057daf34, fcbff35, 03a8c95, a6c30a4, f9c4c59, e743c7b)",
+      "status": "ABSENT from this repository",
+      "recoverable_as_historical": false
+    },
+    {
+      "asset": "experiments/raw-math",
+      "status": "ABSENT locally; generation cannot be re-run from raw input"
+    },
+    {
+      "asset": "SmolLM2-135M-Instruct base (GGUF and HF weights)",
+      "status": "BLOCKED: huggingface.co not on allowlist"
+    },
+    {
+      "asset": "Qwen3.5-4B and Qwen3-4B weights",
+      "status": "NOT ACQUIRED: huggingface.co not on allowlist"
+    }
+  ],
+  "recovered_as_historical": 0
+}

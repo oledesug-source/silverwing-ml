@@ -1,0 +1,75 @@
+{
+  "schema": "sw10.1-reconstruction-results-v1",
+  "experiments": [
+    {
+      "id": "SW-R10.1-LM1",
+      "kind": "bounded resource-feasibility run (NOT a reproduction of P0)",
+      "changed_from_historical": [
+        "max_steps 300->30 (LR schedule differs)",
+        "save_steps=30, eval_steps=0",
+        "log_steps=1",
+        "require_clean_repo=false",
+        "unbuffered stdout (python -u, flush)"
+      ],
+      "unchanged": [
+        "model config digest 9a7dcc81\u2026",
+        "tokenizer experiments/tokenizer (legacy-boundary-v1)",
+        "corpus historical-CRLF root c0498780\u2026",
+        "seed 42",
+        "batch 1, grad_accum 1, block 512",
+        "AdamW, lr 3e-4, warmup 25, clip 1.0",
+        "shared training code"
+      ],
+      "status": "exception",
+      "error": "RuntimeError: basic_ios::clear: iostream error",
+      "steps_completed": 30,
+      "loss_first_step": 9.9017,
+      "loss_step_30": 6.1596,
+      "wall_seconds": 145.6,
+      "peak_rss_mb": 3319,
+      "peak_hwm_mb": 3515,
+      "host_ram_mb": 3939,
+      "min_disk_free_mb": 26,
+      "rss_samples": 146,
+      "checkpoint_written": {
+        "path": "/tmp/sw10/lm1/ckpt/step-00000030.pt",
+        "bytes": 1227184346,
+        "sha256": "51278eeee7f195c7a7a9cc66d49ce07b305b1fbd4ae3e4b26efd10e73262eb6e",
+        "zip_integrity": "testzip OK (351 entries), checked"
+      },
+      "final_pt_written": false,
+      "report_written": false,
+      "failure_point": "final persist (duplicate step-30 write for final.pt) ran out of disk",
+      "evidence": [
+        "experiments/sw-r10/lm1/result.json",
+        "experiments/sw-r10/lm1/rss-samples.jsonl",
+        "experiments/sw-r10/lm1/stdout-tail.txt"
+      ]
+    },
+    {
+      "id": "SW-R10-REGEN-PROBE (P0 repeat)",
+      "kind": "repeat of P0 pretraining, 300 steps, historical settings",
+      "result": "INCOMPLETE",
+      "reached_step": 200,
+      "exit_code": 120,
+      "equivalence_established": false
+    }
+  ],
+  "resource_findings": {
+    "rss_plateau_mb": "3100-3300 during steps 5-30 (LM1)",
+    "largest_contributors_fp32_102M": {
+      "weights_mb": 410,
+      "grads_mb": 410,
+      "adamw_moments_mb": 820,
+      "total_states_mb": 1640
+    },
+    "checkpoint_composition": "model 410 MB + optimizer 820 MB + metadata \u2248 1.23 GB; optimizer is ~67%",
+    "disk_rule": "when max_steps is a multiple of save_steps the trainer writes the final step twice (step-N.pt and final.pt): peak disk need \u2248 2 \u00d7 checkpoint size (\u22482.5 GB)"
+  },
+  "not_done": [
+    "second bounded run (limit: one per SW-R10.1)",
+    "full 300-step P0 repeat",
+    "validation-memory profile (not separated from training in LM1)",
+    "weights-only checkpoint variant (not implemented; would be a new identity)"
+  ]
+}

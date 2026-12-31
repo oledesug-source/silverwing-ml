@@ -1,0 +1,27 @@
+{
+  "schema": "sw10.1-completion-gate-v1",
+  "derived_by": "scripts/sw10_1_evidence.py",
+  "criteria": {
+    "corpus_provenance_established": true,
+    "tokenizer_compatibility_protected": true,
+    "historical_artifacts_classified": true,
+    "p0_failure_evidence_based_explanation": false,
+    "reproducible_reconstruction_procedure_exists": false,
+    "gpu_acquisition_and_adaptation_executable": false,
+    "missing_assets_explicitly_recorded": true,
+    "no_historical_artifact_overwritten": true,
+    "sw10_deliverable_audit_pass": true
+  },
+  "overall": "INCOMPLETE",
+  "claims": {
+    "new_intelligence_checkpoint_qualified": false,
+    "foundation_acquired": false,
+    "gpu_qualified": false,
+    "training_started_for_foundation": false
+  },
+  "open": [
+    "p0_failure_evidence_based_explanation",
+    "reproducible_reconstruction_procedure_exists",
+    "gpu_acquisition_and_adaptation_executable"
+  ]
+}

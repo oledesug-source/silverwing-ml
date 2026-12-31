@@ -1,0 +1,25 @@
+{
+  "experiment": "SW-R10.1-LM1",
+  "identity_note": "bounded feasibility run; NOT a reproduction of P0 (max_steps, save/eval cadence and repo check differ)",
+  "config": {
+    "max_steps": 30,
+    "save_steps": 30,
+    "eval_steps": 0,
+    "log_steps": 1,
+    "batch_size": 1,
+    "grad_accum_steps": 1,
+    "block_size": 512,
+    "seed": 42,
+    "lr": 0.0003,
+    "device": "cpu",
+    "corpus": "historical-CRLF (staged, dataset_hash c0498780\u2026)"
+  },
+  "status": "exception",
+  "error": "RuntimeError: basic_ios::clear: iostream error",
+  "wall_seconds": 145.6,
+  "peak_rss_mb": 3319,
+  "peak_hwm_mb": 3515,
+  "min_disk_free_mb": 26,
+  "samples": 146,
+  "meta": {}
+}

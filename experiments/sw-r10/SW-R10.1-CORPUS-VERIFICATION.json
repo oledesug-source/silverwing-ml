@@ -1,0 +1,106 @@
+{
+  "schema": "sw10.1-corpus-verification-v1",
+  "method": "recomputed from bytes; not read from the stored release JSON",
+  "source_commit": "890857c2890804c397dbad822af73eef728d7a91",
+  "as_stored_lf": {
+    "location": "experiments/releases/silverwing-corpus-r10/as-stored-lf",
+    "shard_sha256": {
+      "train": "66b52b85cf1d25c1ebfde71fd9a30c5dd8bcf2addef41b2bc39868cbef8d063f",
+      "validation": "696bbc74c0d30f84829c9d745c24b59ba5d60948ef899c755762d940044dcc57",
+      "test": "1827ab48b615b1c585c120feb97ba3e0f846dc7eb306101a7299ac882d0c45de"
+    },
+    "split_digest": {
+      "train": "f87bd71c5b167cc8d05de1f94c6027a12af7b3c7f20d1f82037fafe5eadb4168",
+      "validation": "ec83eaa0911d2184312d41e5ce3d234dd9375c6cacbf5e78bb91a5817b166b89",
+      "test": "25ec62543508bab8ae1bc9ddcafb01c52ea7c9be4df10937ca53a0f789fc2d93"
+    },
+    "root_digest": "c1dd72383c875bacb468a739dfe8ed3688b85c0d325b26bed7aaca3b26574ae3",
+    "record_count": {
+      "train": 3064,
+      "validation": 57,
+      "test": 75
+    },
+    "record_hash_chain": {
+      "train": "0a2b455a1a6a9b2c809ee4c628a65fdd0d179b0cba3d6935212caa2660f59044",
+      "validation": "1de5ef27e1b811c144d4576400e68a59fe2089ee2313d101401d4f87b8b7c612",
+      "test": "1fc1f01770795c5da290f8e6fde2eedc15fee4943045dea8ecd4382f7b6511b2"
+    },
+    "root_matches_expected_c1dd7238": true
+  },
+  "historical_crlf": {
+    "location": "experiments/releases/silverwing-corpus-r10/historical-crlf",
+    "shard_sha256": {
+      "train": "ef50906d671ee73ad95ca8c87e9851123434a4a032914a915c66051bee28165f",
+      "validation": "d03fb206d80277e3a0b855f13f95236f3013a9fb76eb0665a41fe8fee6fe77a9",
+      "test": "770444429d2c81ca6d5aeb24da5cdd887a35b15f7a0724233c713d674157fde3"
+    },
+    "split_digest": {
+      "train": "863e5ecf20502e53c11c49c75690eedeac03be0a73b89a230db5a8d3c7d57d41",
+      "validation": "f6c496b509db976934fdcb81610c84d0d09f485038362fef7924d7a1217eda97",
+      "test": "f08bb1a504365ca0d9b3cf8ae816ee3a2eee107e278abe4b2093db0f14759e04"
+    },
+    "root_digest": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+    "record_count": {
+      "train": 3064,
+      "validation": 57,
+      "test": 75
+    },
+    "record_hash_chain": {
+      "train": "0a2b455a1a6a9b2c809ee4c628a65fdd0d179b0cba3d6935212caa2660f59044",
+      "validation": "1de5ef27e1b811c144d4576400e68a59fe2089ee2313d101401d4f87b8b7c612",
+      "test": "1fc1f01770795c5da290f8e6fde2eedc15fee4943045dea8ecd4382f7b6511b2"
+    },
+    "root_matches_historical_pin_c0498780": true
+  },
+  "as_stored_shard_equals_origin_main_blob": {
+    "train": true,
+    "validation": true,
+    "test": true
+  },
+  "token_counts": {
+    "legacy-boundary-v1": {
+      "stream_with_eos_per_record": {
+        "train": 340014,
+        "validation": 6162,
+        "test": 8685
+      },
+      "text_only": {
+        "train": 336950,
+        "validation": 6105,
+        "test": 8610
+      }
+    },
+    "corrected-v2": {
+      "stream_with_eos_per_record": {
+        "train": 121105,
+        "validation": 2482,
+        "test": 3135
+      },
+      "text_only": {
+        "train": 118041,
+        "validation": 2425,
+        "test": 3060
+      }
+    }
+  },
+  "token_counts_match_release_totals": {
+    "legacy-boundary-v1": true,
+    "corrected-v2": true
+  },
+  "token_streams_identical_across_renderings": {
+    "legacy-boundary-v1:train": true,
+    "legacy-boundary-v1:validation": true,
+    "legacy-boundary-v1:test": true,
+    "corrected-v2:train": true,
+    "corrected-v2:validation": true,
+    "corrected-v2:test": true
+  },
+  "provenance_note": {
+    "pin_preserved": "c0498780… is the historical dataset_hash; it is reported, never replaced.",
+    "crlf_cause": "INFERENCE: the historical hashing ran on a Windows machine (backslash paths in run records), so CRLF terminators are the likely cause of the difference. Not directly observed.",
+    "source_commit_of_bytes": "890857c2890804c397dbad822af73eef728d7a91 (origin/main); generation code commit 3cb2315",
+    "original_raw_math": "experiments/raw-math is absent locally; the generation step cannot be re-run from raw input"
+  },
+  "licence": "project-generated internal text; licence review pending before any external use",
+  "verdict": "PASS"
+}

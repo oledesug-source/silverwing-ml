@@ -1,0 +1,96 @@
+{
+  "schema": "sw10.1-deliverable-audit-v1",
+  "deliverables": {
+    "tokenizer_version_report": {
+      "files": {
+        "SW-R10-TOKENIZER-VERSION-REPORT.md": {
+          "present": true,
+          "sha256": "92f73bf4359b6302b4d07dc6feee8aa3a67e7eaf0e13f1315869f3a76237ef5a"
+        }
+      }
+    },
+    "corpus_release": {
+      "files": {
+        "SW-R10-CORPUS-RELEASE.json": {
+          "present": true,
+          "sha256": "264f955c2acdf24402b7792b49742a9b5236b518aeff35047e6bed6c768d74f6"
+        }
+      }
+    },
+    "dataset_inventory": {
+      "files": {
+        "SW-R10-DATASET-INVENTORY.json": {
+          "present": true,
+          "sha256": "3685bf3ab258a4d0b9e421ccb9ee572544749764c6841133c527c939a6345647"
+        }
+      }
+    },
+    "data_quality_report": {
+      "files": {
+        "SW-R10-DATA-QUALITY.json": {
+          "present": true,
+          "sha256": "f5434248ac408471466b4b38bfab3125240219084957278f4098c5d477c41c0f"
+        }
+      }
+    },
+    "checkpoint_recovery_report": {
+      "files": {
+        "SW-R10-CHECKPOINT-RECOVERY.json": {
+          "present": true,
+          "sha256": "d60e90fb5e7e847eba9dffa6ca74731e90e38c5bfc13e2de009260a080ba712b"
+        }
+      }
+    },
+    "foundation_acquisition_plan": {
+      "files": {
+        "SW-R10-FOUNDATION-ACQUISITION.md": {
+          "present": true,
+          "sha256": "7100ba240ef6ab65dbb360148b83783ed5ea945d152b82fb9b43247a2e026110"
+        },
+        "SW-R10-FOUNDATION-ACQUISITION.json": {
+          "present": true,
+          "sha256": "9b92ae0b20e478344ba43afed895d617ace648a4664f7137bcf03069c6165bef"
+        }
+      }
+    },
+    "gpu_readiness_report": {
+      "files": {
+        "SW-R10-GPU-READINESS.md": {
+          "present": true,
+          "sha256": "df1f82d6d2dd008dc55780b30f58ac373a3efddfc3973d452ec0c04a70222dcd"
+        },
+        "SW-R10-GPU-READINESS.json": {
+          "present": true,
+          "sha256": "b56509155528522199f551d2998ed84b2dc435d7f81e77a80f0176652ad9473c"
+        }
+      }
+    },
+    "model_data_registry": {
+      "files": {
+        "SW-R10-MODEL-AND-DATA-REGISTRY.json": {
+          "present": true,
+          "sha256": "429370e0288a5473546e8f38a09ed55f1088713254cb3d73dd04b50497bcfa15"
+        }
+      }
+    },
+    "completion_gate": {
+      "files": {
+        "SW-R10-COMPLETION-GATE.json": {
+          "present": true,
+          "sha256": "2bee520f2e02d77b22e13a2b0bbd42e7a019e20fb95c3997e794236620da6abb"
+        }
+      }
+    }
+  },
+  "checks": {
+    "checkpoint_summary_recount": {
+      "missing": 28,
+      "synthetic_test_only": 2
+    },
+    "registry_production_qualified": [],
+    "registry_models": 31,
+    "registry_datasets": 9
+  },
+  "findings": [],
+  "verdict": "PASS"
+}
