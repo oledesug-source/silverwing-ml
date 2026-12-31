@@ -1,0 +1,789 @@
+{
+  "schema_version": "sw-r09-tokenizer-compatibility-v1",
+  "generated_at": "2026-12-31T11:53:33.553370+00:00",
+  "tokenizer": {
+    "artifact_version": "tokenizer-v1",
+    "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+    "vocab_size": 16384,
+    "config_encoding_field": "absent",
+    "loaded_encoding": "legacy-boundary-v1"
+  },
+  "encoders": {
+    "legacy-boundary-v1": {
+      "source": "foundation/tokenizer/legacy.py (verbatim from commit 99469171)",
+      "role": "historical; reproduces existing checkpoints"
+    },
+    "corrected-v2": {
+      "source": "foundation/tokenizer/bpe.py encode_with_merges (SW-R08)",
+      "role": "default for new tokenizers"
+    }
+  },
+  "corpus": {
+    "train": {
+      "path": "experiments/corpus/train.0.jsonl",
+      "sha256": "66b52b85cf1d25c1ebfde71fd9a30c5dd8bcf2addef41b2bc39868cbef8d063f",
+      "documents": 3064
+    },
+    "validation": {
+      "path": "experiments/corpus/validation.0.jsonl",
+      "sha256": "696bbc74c0d30f84829c9d745c24b59ba5d60948ef899c755762d940044dcc57",
+      "documents": 57
+    },
+    "test": {
+      "path": "experiments/corpus/test.0.jsonl",
+      "sha256": "1827ab48b615b1c585c120feb97ba3e0f846dc7eb306101a7299ac882d0c45de",
+      "documents": 75
+    }
+  },
+  "benchmark_sources": [
+    {
+      "path": "benchmarks/data/sample_arithmetic.jsonl",
+      "sha256": "1ab992f86fa2fc00db376f4ad3e7b13d3cb9a800035c01dee84780844afa3265",
+      "strings": 50
+    },
+    {
+      "path": "benchmarks/math/math-v1.jsonl",
+      "sha256": "69a093f5d382965ebcb1ea9d8424d544bd00f8b60a2a94617397a05954cb03fc",
+      "strings": 1000
+    },
+    {
+      "path": "benchmarks/swr02/capabilities.jsonl",
+      "sha256": "f82126f3a7793e6dbaeb177f973ca540121b3c5044cbd754c1df8d97a6236e5b",
+      "strings": 138
+    },
+    {
+      "path": "benchmarks/swr02/native-math.jsonl",
+      "sha256": "a3c52d2f5ae7af685eae89138e644676a4af973bed24475c662653654147eb11",
+      "strings": 200
+    },
+    {
+      "path": "benchmarks/swr03/heldout.jsonl",
+      "sha256": "a84d1f15d16f77458312f7443a7d90f66dde9ae7beeab5931fa468acdcca65eb",
+      "strings": 87
+    },
+    {
+      "path": "benchmarks/swr04/items.json",
+      "sha256": "acafb2a19df303d13664da27be79a62ece792e766ad0dd8a89a28f103f5c6a2e",
+      "strings": 163
+    },
+    {
+      "path": "benchmarks/swr05/general.json",
+      "sha256": "e5e0cb67d94df00906070888bb89bae284760af2b468889bfcc98e1a6eff2d1d",
+      "strings": 1053
+    },
+    {
+      "path": "benchmarks/swr05/math.json",
+      "sha256": "7b7aee77908ceee22412168921bc173ee311e2eda8b6c22e14fbe208f3c774fd",
+      "strings": 5203
+    },
+    {
+      "path": "benchmarks/swr05/regression.json",
+      "sha256": "18af7182a23a41811a341024de47b44bf5247e527bafabb626eaf0332c5a2046",
+      "strings": 499
+    },
+    {
+      "path": "benchmarks/swr05/tool.json",
+      "sha256": "47414c2484fabb3f040a97654119995fc9df8760fbff97447d38513a1d247a82",
+      "strings": 203
+    },
+    {
+      "path": "benchmarks/swr05/unified-diagnostic.json",
+      "sha256": "0fa1a27b02eb5256788a2a59ac7e50ae00034ba16ba3190136fa1cabf22b5940",
+      "strings": 2883
+    },
+    {
+      "path": "benchmarks/swr07/held_out.jsonl",
+      "sha256": "af91afd06dc6150d6a9444b24e33aada7f7cadb5ace503a665ae5379130e2959",
+      "strings": 137
+    },
+    {
+      "path": "benchmarks/swr07/native-items.jsonl",
+      "sha256": "b4bf93b23385af83497c7041e3ee4a46d8f48e00d657013a69c03af6ca896dfe",
+      "strings": 98
+    },
+    {
+      "path": "benchmarks/swr07/tool-items.jsonl",
+      "sha256": "6ea8c04062c11acf54214c3016e650fdec76d51788c7e4f83edb201055aacead",
+      "strings": 39
+    },
+    {
+      "path": "benchmarks/swr03/training.jsonl",
+      "sha256": "9a0391bd1a8518eda86b55638211f558a557b94896cfd12868102f335ffc2125",
+      "strings": 175
+    },
+    {
+      "path": "benchmarks/swr05/training.jsonl",
+      "sha256": "b357d9876ab60b7434001b392e3f033042cb70b249e669c6d8342fae444ef020",
+      "strings": 23496
+    }
+  ],
+  "sets": [
+    {
+      "set": "corpus_train",
+      "strings": 3064,
+      "identical_tokenizations": 0,
+      "changed_tokenizations": 3064,
+      "legacy_tokens": 336950,
+      "corrected_tokens": 118041,
+      "legacy_roundtrip_ok": 3064,
+      "corrected_roundtrip_ok": 3064,
+      "distinct_ids_in_changed_strings": 6944,
+      "top_changed_ids": [
+        {
+          "id": 365,
+          "token": "rac",
+          "strings_changed": 3064
+        },
+        {
+          "id": 437,
+          "token": "- P",
+          "strings_changed": 3064
+        },
+        {
+          "id": 445,
+          "token": "tice ",
+          "strings_changed": 3064
+        },
+        {
+          "id": 274,
+          "token": " -",
+          "strings_changed": 2494
+        },
+        {
+          "id": 106,
+          "token": "f",
+          "strings_changed": 2484
+        },
+        {
+          "id": 113,
+          "token": "m",
+          "strings_changed": 1254
+        },
+        {
+          "id": 109,
+          "token": "i",
+          "strings_changed": 1195
+        },
+        {
+          "id": 125,
+          "token": "y",
+          "strings_changed": 1151
+        },
+        {
+          "id": 54,
+          "token": "2",
+          "strings_changed": 1066
+        },
+        {
+          "id": 283,
+          "token": ", ",
+          "strings_changed": 964
+        }
+      ]
+    },
+    {
+      "set": "corpus_validation",
+      "strings": 57,
+      "identical_tokenizations": 0,
+      "changed_tokenizations": 57,
+      "legacy_tokens": 6105,
+      "corrected_tokens": 2425,
+      "legacy_roundtrip_ok": 57,
+      "corrected_roundtrip_ok": 57,
+      "distinct_ids_in_changed_strings": 1096,
+      "top_changed_ids": [
+        {
+          "id": 365,
+          "token": "rac",
+          "strings_changed": 57
+        },
+        {
+          "id": 437,
+          "token": "- P",
+          "strings_changed": 57
+        },
+        {
+          "id": 445,
+          "token": "tice ",
+          "strings_changed": 57
+        },
+        {
+          "id": 106,
+          "token": "f",
+          "strings_changed": 48
+        },
+        {
+          "id": 274,
+          "token": " -",
+          "strings_changed": 45
+        },
+        {
+          "id": 113,
+          "token": "m",
+          "strings_changed": 24
+        },
+        {
+          "id": 125,
+          "token": "y",
+          "strings_changed": 21
+        },
+        {
+          "id": 109,
+          "token": "i",
+          "strings_changed": 20
+        },
+        {
+          "id": 569,
+          "token": "ultip",
+          "strings_changed": 19
+        },
+        {
+          "id": 261,
+          "token": ".  ",
+          "strings_changed": 19
+        }
+      ]
+    },
+    {
+      "set": "corpus_test",
+      "strings": 75,
+      "identical_tokenizations": 0,
+      "changed_tokenizations": 75,
+      "legacy_tokens": 8610,
+      "corrected_tokens": 3060,
+      "legacy_roundtrip_ok": 75,
+      "corrected_roundtrip_ok": 75,
+      "distinct_ids_in_changed_strings": 1444,
+      "top_changed_ids": [
+        {
+          "id": 365,
+          "token": "rac",
+          "strings_changed": 75
+        },
+        {
+          "id": 437,
+          "token": "- P",
+          "strings_changed": 75
+        },
+        {
+          "id": 445,
+          "token": "tice ",
+          "strings_changed": 75
+        },
+        {
+          "id": 106,
+          "token": "f",
+          "strings_changed": 64
+        },
+        {
+          "id": 274,
+          "token": " -",
+          "strings_changed": 57
+        },
+        {
+          "id": 54,
+          "token": "2",
+          "strings_changed": 32
+        },
+        {
+          "id": 53,
+          "token": "1",
+          "strings_changed": 27
+        },
+        {
+          "id": 109,
+          "token": "i",
+          "strings_changed": 26
+        },
+        {
+          "id": 283,
+          "token": ", ",
+          "strings_changed": 25
+        },
+        {
+          "id": 104,
+          "token": "d",
+          "strings_changed": 24
+        }
+      ]
+    },
+    {
+      "set": "held_out_benchmarks",
+      "strings": 11753,
+      "identical_tokenizations": 8433,
+      "changed_tokenizations": 3320,
+      "legacy_tokens": 136899,
+      "corrected_tokens": 130717,
+      "legacy_roundtrip_ok": 11753,
+      "corrected_roundtrip_ok": 11753,
+      "distinct_ids_in_changed_strings": 484,
+      "top_changed_ids": [
+        {
+          "id": 109,
+          "token": "i",
+          "strings_changed": 703
+        },
+        {
+          "id": 275,
+          "token": "on",
+          "strings_changed": 697
+        },
+        {
+          "id": 622,
+          "token": "thmetic",
+          "strings_changed": 690
+        },
+        {
+          "id": 974,
+          "token": "arithmetic",
+          "strings_changed": 681
+        },
+        {
+          "id": 321,
+          "token": "ar",
+          "strings_changed": 665
+        },
+        {
+          "id": 106,
+          "token": "f",
+          "strings_changed": 531
+        },
+        {
+          "id": 1233,
+          "token": "ati",
+          "strings_changed": 464
+        },
+        {
+          "id": 311,
+          "token": "or ",
+          "strings_changed": 428
+        },
+        {
+          "id": 1528,
+          "token": "for ",
+          "strings_changed": 408
+        },
+        {
+          "id": 1359,
+          "token": "cation",
+          "strings_changed": 387
+        }
+      ]
+    },
+    {
+      "set": "benchmark_training_items",
+      "strings": 23671,
+      "identical_tokenizations": 17149,
+      "changed_tokenizations": 6522,
+      "legacy_tokens": 392167,
+      "corrected_tokens": 375338,
+      "legacy_roundtrip_ok": 23671,
+      "corrected_roundtrip_ok": 23671,
+      "distinct_ids_in_changed_strings": 1926,
+      "top_changed_ids": [
+        {
+          "id": 106,
+          "token": "f",
+          "strings_changed": 1455
+        },
+        {
+          "id": 295,
+          "token": "ve ",
+          "strings_changed": 1057
+        },
+        {
+          "id": 307,
+          "token": "Sol",
+          "strings_changed": 1057
+        },
+        {
+          "id": 396,
+          "token": "or x",
+          "strings_changed": 936
+        },
+        {
+          "id": 524,
+          "token": "Solve for x: ",
+          "strings_changed": 935
+        },
+        {
+          "id": 321,
+          "token": "ar",
+          "strings_changed": 861
+        },
+        {
+          "id": 974,
+          "token": "arithmetic",
+          "strings_changed": 772
+        },
+        {
+          "id": 622,
+          "token": "thmetic",
+          "strings_changed": 772
+        },
+        {
+          "id": 109,
+          "token": "i",
+          "strings_changed": 765
+        },
+        {
+          "id": 278,
+          "token": ": ",
+          "strings_changed": 729
+        }
+      ]
+    },
+    {
+      "set": "math_notation",
+      "strings": 18,
+      "identical_tokenizations": 12,
+      "changed_tokenizations": 6,
+      "legacy_tokens": 268,
+      "corrected_tokens": 258,
+      "legacy_roundtrip_ok": 18,
+      "corrected_roundtrip_ok": 18,
+      "distinct_ids_in_changed_strings": 19,
+      "top_changed_ids": [
+        {
+          "id": 158,
+          "token": "�",
+          "strings_changed": 1
+        },
+        {
+          "id": 351,
+          "token": "�",
+          "strings_changed": 1
+        },
+        {
+          "id": 69,
+          "token": "A",
+          "strings_changed": 1
+        },
+        {
+          "id": 51,
+          "token": "/",
+          "strings_changed": 1
+        },
+        {
+          "id": 3691,
+          "token": "/12",
+          "strings_changed": 1
+        },
+        {
+          "id": 511,
+          "token": "12",
+          "strings_changed": 1
+        },
+        {
+          "id": 915,
+          "token": "2x + ",
+          "strings_changed": 1
+        },
+        {
+          "id": 55,
+          "token": "3",
+          "strings_changed": 1
+        },
+        {
+          "id": 3678,
+          "token": "2x + 3",
+          "strings_changed": 1
+        },
+        {
+          "id": 771,
+          "token": "What is ",
+          "strings_changed": 1
+        }
+      ]
+    },
+    {
+      "set": "scientific_text",
+      "strings": 10,
+      "identical_tokenizations": 7,
+      "changed_tokenizations": 3,
+      "legacy_tokens": 346,
+      "corrected_tokens": 343,
+      "legacy_roundtrip_ok": 10,
+      "corrected_roundtrip_ok": 10,
+      "distinct_ids_in_changed_strings": 5,
+      "top_changed_ids": [
+        {
+          "id": 484,
+          "token": "The ",
+          "strings_changed": 2
+        },
+        {
+          "id": 375,
+          "token": "Th",
+          "strings_changed": 2
+        },
+        {
+          "id": 541,
+          "token": "equa",
+          "strings_changed": 1
+        },
+        {
+          "id": 1514,
+          "token": " equa",
+          "strings_changed": 1
+        },
+        {
+          "id": 262,
+          "token": "e ",
+          "strings_changed": 1
+        }
+      ]
+    },
+    {
+      "set": "code",
+      "strings": 10,
+      "identical_tokenizations": 10,
+      "changed_tokenizations": 0,
+      "legacy_tokens": 267,
+      "corrected_tokens": 267,
+      "legacy_roundtrip_ok": 10,
+      "corrected_roundtrip_ok": 10,
+      "distinct_ids_in_changed_strings": 0,
+      "top_changed_ids": []
+    },
+    {
+      "set": "unicode",
+      "strings": 10,
+      "identical_tokenizations": 9,
+      "changed_tokenizations": 1,
+      "legacy_tokens": 237,
+      "corrected_tokens": 236,
+      "legacy_roundtrip_ok": 10,
+      "corrected_roundtrip_ok": 10,
+      "distinct_ids_in_changed_strings": 3,
+      "top_changed_ids": [
+        {
+          "id": 103,
+          "token": "c",
+          "strings_changed": 1
+        },
+        {
+          "id": 654,
+          "token": "ent",
+          "strings_changed": 1
+        },
+        {
+          "id": 1360,
+          "token": "cent",
+          "strings_changed": 1
+        }
+      ]
+    },
+    {
+      "set": "bos_eos_and_special_boundaries",
+      "strings": 7,
+      "identical_tokenizations": 7,
+      "changed_tokenizations": 0,
+      "legacy_tokens": 106,
+      "corrected_tokens": 106,
+      "legacy_roundtrip_ok": 7,
+      "corrected_roundtrip_ok": 7,
+      "distinct_ids_in_changed_strings": 0,
+      "top_changed_ids": []
+    },
+    {
+      "set": "begin_end_merge_boundaries",
+      "strings": 597,
+      "identical_tokenizations": 338,
+      "changed_tokenizations": 259,
+      "legacy_tokens": 2062,
+      "corrected_tokens": 1642,
+      "legacy_roundtrip_ok": 597,
+      "corrected_roundtrip_ok": 597,
+      "distinct_ids_in_changed_strings": 238,
+      "top_changed_ids": [
+        {
+          "id": 36,
+          "token": " ",
+          "strings_changed": 54
+        },
+        {
+          "id": 50,
+          "token": ".",
+          "strings_changed": 34
+        },
+        {
+          "id": 260,
+          "token": "  ",
+          "strings_changed": 29
+        },
+        {
+          "id": 262,
+          "token": "e ",
+          "strings_changed": 27
+        },
+        {
+          "id": 267,
+          "token": "er",
+          "strings_changed": 20
+        },
+        {
+          "id": 120,
+          "token": "t",
+          "strings_changed": 18
+        },
+        {
+          "id": 266,
+          "token": "in",
+          "strings_changed": 17
+        },
+        {
+          "id": 265,
+          "token": "s ",
+          "strings_changed": 14
+        },
+        {
+          "id": 124,
+          "token": "x",
+          "strings_changed": 13
+        },
+        {
+          "id": 268,
+          "token": "d ",
+          "strings_changed": 11
+        }
+      ]
+    },
+    {
+      "set": "seeded_stress",
+      "strings": 2000,
+      "identical_tokenizations": 801,
+      "changed_tokenizations": 1199,
+      "legacy_tokens": 35784,
+      "corrected_tokens": 32723,
+      "legacy_roundtrip_ok": 2000,
+      "corrected_roundtrip_ok": 2000,
+      "distinct_ids_in_changed_strings": 378,
+      "top_changed_ids": [
+        {
+          "id": 36,
+          "token": " ",
+          "strings_changed": 168
+        },
+        {
+          "id": 106,
+          "token": "f",
+          "strings_changed": 160
+        },
+        {
+          "id": 365,
+          "token": "rac",
+          "strings_changed": 148
+        },
+        {
+          "id": 104,
+          "token": "d",
+          "strings_changed": 145
+        },
+        {
+          "id": 309,
+          "token": "va",
+          "strings_changed": 144
+        },
+        {
+          "id": 343,
+          "token": "eri",
+          "strings_changed": 139
+        },
+        {
+          "id": 396,
+          "token": "or x",
+          "strings_changed": 137
+        },
+        {
+          "id": 445,
+          "token": "tice ",
+          "strings_changed": 136
+        },
+        {
+          "id": 373,
+          "token": "Solve ",
+          "strings_changed": 126
+        },
+        {
+          "id": 359,
+          "token": "tive ",
+          "strings_changed": 118
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "strings_tested": 41272,
+    "identical_tokenizations": 26766,
+    "changed_tokenizations": 14506,
+    "changed_fraction": 0.351473,
+    "distinct_token_ids_in_top_changed_lists": 58
+  },
+  "reference_validation": {
+    "naive_greedy_reference_strings": 300,
+    "corrected_matches_reference": 300,
+    "legacy_matches_reference": 76
+  },
+  "historical_training_count_identity": {
+    "train_split_documents": 3064,
+    "legacy_tokens": 336950,
+    "legacy_tokens_plus_one_eos_per_document": 340014,
+    "corrected_tokens_plus_one_eos_per_document": 121105,
+    "historical_reported_train_tokens_in_corpus": 340014,
+    "legacy_matches_historical_count": true,
+    "corrected_matches_historical_count": false
+  },
+  "frequency_profile": {
+    "top_legacy_ids": [
+      {
+        "id": 119,
+        "count": 32196
+      },
+      {
+        "id": 49,
+        "count": 28196
+      },
+      {
+        "id": 106,
+        "count": 19910
+      },
+      {
+        "id": 50,
+        "count": 18815
+      },
+      {
+        "id": 120,
+        "count": 16951
+      }
+    ],
+    "top_corrected_ids": [
+      {
+        "id": 119,
+        "count": 31497
+      },
+      {
+        "id": 49,
+        "count": 26123
+      },
+      {
+        "id": 50,
+        "count": 18663
+      },
+      {
+        "id": 120,
+        "count": 16863
+      },
+      {
+        "id": 105,
+        "count": 15880
+      }
+    ],
+    "distinct_ids_used_legacy": 9658,
+    "distinct_ids_used_corrected": 12501
+  },
+  "checkpoint_compatibility": {
+    "historical_102m_runs": "tokenizer_hash 22398c05...; training token count reproduces ONLY under legacy-boundary-v1",
+    "decision": "checkpoints from the historical runs are evaluated and served with legacy-boundary-v1; corrected-v2 is not used for them"
+  }
+}

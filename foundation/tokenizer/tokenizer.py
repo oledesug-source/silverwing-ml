@@ -15,8 +15,23 @@ from .bpe import (
     build_ranks,
     encode_with_merges,
 )
+from .legacy import encode_with_merges_legacy_v1
 
+# Artifact identity: the vocabulary/merge set. Unchanged by encoder versions.
 TOKENIZER_VERSION = "tokenizer-v1"
+
+# Encoder identity (SW-R09C). The same merges can tokenize differently under
+# different encoders, so the encoder is versioned separately and recorded in
+# config.json. Artifacts that predate this field were trained with the
+# historical encoder, so they load as legacy.
+ENCODING_LEGACY_V1 = "legacy-boundary-v1"
+ENCODING_CORRECTED_V2 = "corrected-v2"
+DEFAULT_ENCODING_NEW = ENCODING_CORRECTED_V2
+DEFAULT_ENCODING_UNVERSIONED = ENCODING_LEGACY_V1
+_ENCODERS = {
+    ENCODING_LEGACY_V1: encode_with_merges_legacy_v1,
+    ENCODING_CORRECTED_V2: encode_with_merges,
+}
 
 
 class TokenizerV2:
@@ -25,11 +40,16 @@ class TokenizerV2:
         merges: list[tuple[str, str]],
         special_tokens: tuple[str, ...] = SPECIAL_TOKENS,
         version: str = TOKENIZER_VERSION,
+        encoding: str = DEFAULT_ENCODING_NEW,
     ) -> None:
         if len(special_tokens) != NUM_SPECIALS:
             raise ValueError(f"Expected {NUM_SPECIALS} special tokens, got {len(special_tokens)}")
+        if encoding not in _ENCODERS:
+            raise ValueError(f"Unknown tokenizer encoding {encoding!r}; expected one of {sorted(_ENCODERS)}")
         self.special_tokens = special_tokens
         self.version = version
+        self.encoding = encoding
+        self._encode_chunk = _ENCODERS[encoding]
         self.merges = list(merges)
         self.pair_rank, self.token_rank = build_ranks(self.merges)
         self.special_ids = {tok: i for i, tok in enumerate(special_tokens)}
@@ -55,11 +75,11 @@ class TokenizerV2:
         position = 0
         for match in self._special_re.finditer(text):
             if match.start() > position:
-                ids.extend(encode_with_merges(text[position : match.start()], self.pair_rank, self.token_rank))
+                ids.extend(self._encode_chunk(text[position : match.start()], self.pair_rank, self.token_rank))
             ids.append(self.special_ids[match.group()])
             position = match.end()
         if position < len(text):
-            ids.extend(encode_with_merges(text[position:], self.pair_rank, self.token_rank))
+            ids.extend(self._encode_chunk(text[position:], self.pair_rank, self.token_rank))
         return ids
 
     def decode(self, ids: Iterable[int]) -> str:
@@ -82,6 +102,7 @@ class TokenizerV2:
             "vocab_size": self.vocab_size,
             "special_tokens": list(self.special_tokens),
             "num_specials": NUM_SPECIALS,
+            "encoding": self.encoding,
         }
         (output_dir / "config.json").write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
         (output_dir / "merges.json").write_text(
@@ -102,7 +123,12 @@ class TokenizerV2:
         config = json.loads(config_path.read_text(encoding="utf-8"))
         merges = [tuple(pair) for pair in json.loads((input_dir / "merges.json").read_text(encoding="utf-8"))]
         specials = tuple(config.get("special_tokens", SPECIAL_TOKENS))
-        instance = cls(merges=merges, special_tokens=specials, version=config.get("version", TOKENIZER_VERSION))
+        instance = cls(
+            merges=merges,
+            special_tokens=specials,
+            version=config.get("version", TOKENIZER_VERSION),
+            encoding=config.get("encoding", DEFAULT_ENCODING_UNVERSIONED),
+        )
         if version is not None and instance.version != version:
             raise ValueError(f"Tokenizer version {instance.version} does not match required {version}")
         return instance

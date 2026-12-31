@@ -3,10 +3,12 @@ name = "silverwing"
 version = "1.0.0"
 description = "Silverwing — from-scratch, open, self-verified language model"
 requires-python = ">=3.11"
-# The active packages do not import numpy (only legacy/ does), so it is not a
-# runtime dependency. Keep this list in sync with requirements.txt.
+# numpy is not imported by Silverwing code (only legacy/ does), but torch needs it
+# for tensor<->array conversion and emits "Failed to initialize NumPy" without it
+# (observed in a fresh install, SW-R09A). Keep this list in sync with requirements.txt.
 dependencies = [
     "pyyaml>=6.0",
+    "numpy>=1.26",
 ]
 
 [project.optional-dependencies]

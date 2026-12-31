@@ -1,0 +1,153 @@
+{
+  "schema_version": "sw-r09-inference-correctness-v1",
+  "generated_at": "2026-12-31T11:39:59.386359+00:00",
+  "torch": "2.16.0+cu132",
+  "caveat": "Seeded random weights of the production architecture. Engine correctness only; not a capability result.",
+  "model": {
+    "config": "configs/model.yaml",
+    "weights": "seeded random initialisation (seed=0); NOT a historical checkpoint",
+    "num_parameters": 102255360,
+    "historical_num_parameters": 102255360,
+    "block_size": 2048,
+    "vocab_size": 16384
+  },
+  "tokenizer": {
+    "tokenizer_hash": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+    "encoding": "legacy-boundary-v1",
+    "vocab_size": 16384,
+    "vocab_matches_model": true
+  },
+  "numerics": {
+    "atol": 0.0001,
+    "rtol": 1e-05
+  },
+  "cache_single_token_decode": {
+    "steps": 8,
+    "worst_max_abs_diff": 1.3113021850585938e-06,
+    "passed": true,
+    "per_step": [
+      {
+        "step": 0,
+        "max_abs_diff": 1.0132789611816406e-06,
+        "argmax_equal": true
+      },
+      {
+        "step": 1,
+        "max_abs_diff": 9.5367431640625e-07,
+        "argmax_equal": true
+      },
+      {
+        "step": 2,
+        "max_abs_diff": 1.0132789611816406e-06,
+        "argmax_equal": true
+      },
+      {
+        "step": 3,
+        "max_abs_diff": 9.5367431640625e-07,
+        "argmax_equal": true
+      },
+      {
+        "step": 4,
+        "max_abs_diff": 9.5367431640625e-07,
+        "argmax_equal": true
+      },
+      {
+        "step": 5,
+        "max_abs_diff": 1.3113021850585938e-06,
+        "argmax_equal": true
+      },
+      {
+        "step": 6,
+        "max_abs_diff": 8.940696716308594e-07,
+        "argmax_equal": true
+      },
+      {
+        "step": 7,
+        "max_abs_diff": 1.1026859283447266e-06,
+        "argmax_equal": true
+      }
+    ]
+  },
+  "cache_multi_token_chunk": {
+    "chunks": [
+      3,
+      4
+    ],
+    "prompt_tokens": 7,
+    "max_abs_diff": 1.1920928955078125e-06,
+    "passed": true
+  },
+  "single_prompt_greedy": {
+    "token_ids": [
+      6165,
+      6165,
+      6165,
+      6165,
+      6165,
+      6165,
+      6165,
+      6165
+    ],
+    "text_raw": ", so x = 30, so x = 30, so x = 30, so x = 30, so x = 30, so x = 30, so x = 30, so x = 30",
+    "repeat_identical": true,
+    "fresh_generator_identical": true,
+    "passed": true
+  },
+  "equal_length_batch": {
+    "prompt_token_lengths": [
+      4,
+      7
+    ],
+    "batch_equals_individual": true,
+    "passed": true
+  },
+  "mixed_length_batch": {
+    "prompt_token_lengths": [
+      2,
+      9,
+      7,
+      1
+    ],
+    "batch_equals_individual": true,
+    "passed": true
+  },
+  "streaming": {
+    "pieces": 8,
+    "joined_stripped": ", so x = 30, so x = 30, so x = 30, so x = 30, so x = 30, so x = 30, so x = 30, so x = 30",
+    "generate_text": ", so x = 30, so x = 30, so x = 30, so x = 30, so x = 30, so x = 30, so x = 30, so x = 30",
+    "passed": true
+  },
+  "context_boundaries": {
+    "prompt_len_block_minus_1_max_new_1": {
+      "accepted": true,
+      "generated": 1
+    },
+    "overflow_via_text": {
+      "raised": true,
+      "message": "prompt_tokens (2048) + max_new_tokens (1) = 2049 exceeds context block_size 2048; shorten the prompt or reduce max_new_t"
+    },
+    "prompt_len_block_plus_max_new_1": {
+      "raised": true
+    },
+    "edge_sanity_tokens": 1,
+    "passed": true
+  },
+  "eos": {
+    "stop_on_eos_tokens": 0,
+    "no_stop_tokens": 8,
+    "eos_never_emitted_as_text": true,
+    "passed": true
+  },
+  "repeated_conversation": {
+    "rounds": 3,
+    "identical_across_rounds": true,
+    "passed": true
+  },
+  "save_reload": {
+    "checkpoint_sha256": "25acaadefb1c139444708c777683f9bda7add7ad2bfab7e72819167a52072e48",
+    "logits_max_abs_diff": 0.0,
+    "greedy_tokens_identical": true,
+    "passed": true
+  },
+  "all_passed": true
+}

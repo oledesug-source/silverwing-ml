@@ -260,7 +260,6 @@ class Generator:
     # Single-prompt generation (KV cache warm-started from full prompt)
     # ------------------------------------------------------------------
 
-    @torch.no_grad()
     def _generate_single(
         self,
         input_ids: list[int],
@@ -269,6 +268,60 @@ class Generator:
         top_k: int,
         top_p: float,
     ) -> GenerationResult:
+        generated = list(self._iter_single(input_ids, max_new_tokens, temperature, top_k, top_p))
+        plain = [t for t in generated if t >= self._n_special]
+        text = self._tokenizer.decode(plain).strip()
+        return GenerationResult(text=text, token_ids=generated)
+
+    def stream(
+        self,
+        prompt: str,
+        *,
+        max_new_tokens: int | None = None,
+        temperature: float | None = None,
+        top_k: int | None = None,
+        top_p: float | None = None,
+    ):
+        """Yield text increments for one prompt (SW-R09D).
+
+        The token sequence is produced by the same loop as ``generate``. Text is
+        emitted only when the accumulated bytes decode cleanly, so multi-byte
+        characters are never split. Concatenating the yielded pieces and
+        stripping gives ``generate(prompt).text``.
+        """
+        eff_max_new = max_new_tokens if max_new_tokens is not None else self._max_new_tokens
+        eff_temp = temperature if temperature is not None else self._temperature
+        eff_top_k = top_k if top_k is not None else self._top_k
+        eff_top_p = top_p if top_p is not None else self._top_p
+        ids = self._encode_prompt(prompt)
+        validate_generation_request(len(ids), eff_max_new, self._model.cfg.block_size)
+        plain: list[int] = []
+        emitted = ""
+        for token_id in self._iter_single(ids, eff_max_new, eff_temp, eff_top_k, eff_top_p):
+            if token_id < self._n_special:
+                continue
+            plain.append(token_id)
+            text = self._tokenizer.decode(plain)
+            if text.endswith("\ufffd"):
+                continue
+            if text.startswith(emitted):
+                piece = text[len(emitted):]
+                emitted = text
+                if piece:
+                    yield piece
+        tail = self._tokenizer.decode(plain)
+        if tail.startswith(emitted) and len(tail) > len(emitted):
+            yield tail[len(emitted):]
+
+    @torch.no_grad()
+    def _iter_single(
+        self,
+        input_ids: list[int],
+        max_new_tokens: int,
+        temperature: float,
+        top_k: int,
+        top_p: float,
+    ):
         prompt_tensor = torch.tensor([input_ids], dtype=torch.long, device=self._device)
         generated: list[int] = []
 
@@ -298,6 +351,7 @@ class Generator:
                 break
 
             generated.append(token_id)
+            yield token_id
 
             # Feed only the newly generated token, reuse KV cache.
             x = torch.tensor([[token_id]], dtype=torch.long, device=self._device)
@@ -305,10 +359,6 @@ class Generator:
                 x, use_cache=True, past_key_values=past_key_values
             )
             next_logits = step_logits[0, -1, :]
-
-        plain = [t for t in generated if t >= self._n_special]
-        text = self._tokenizer.decode(plain).strip()
-        return GenerationResult(text=text, token_ids=generated)
 
     # ------------------------------------------------------------------
     # Batched generation (all prompts padded to same length)
