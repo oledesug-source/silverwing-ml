@@ -1,0 +1,107 @@
+{
+  "schema": "sw10-usable-pool-v1",
+  "generated_at": "2026-12-31T12:32:57.870163+00:00",
+  "source_commit": "890857c2890804c397dbad822af73eef728d7a91",
+  "filters": [
+    "exact dedup",
+    "benchmark 8-gram contamination >= 0.6 removed",
+    "math: all arithmetic claims verified",
+    "preference: chosen verified"
+  ],
+  "pools": {
+    "tool_use": {
+      "source_files": [
+        "experiments/sft/tool-traces-v1.jsonl"
+      ],
+      "records_kept": 483,
+      "tokens_corrected_v2_stream": 66557,
+      "filter_counts": {
+        "read": 630,
+        "dropped_duplicate_within_pool": 147
+      }
+    },
+    "coding": {
+      "source_files": [
+        "experiments/sft/coding-v1.jsonl"
+      ],
+      "records_kept": 36,
+      "tokens_corrected_v2_stream": 9299,
+      "filter_counts": {
+        "read": 183,
+        "dropped_duplicate_within_pool": 147
+      }
+    },
+    "reasoning_traces": {
+      "source_files": [
+        "experiments/reasoning/reasoning-v1.jsonl"
+      ],
+      "records_kept": 734,
+      "tokens_corrected_v2_stream": 14817,
+      "filter_counts": {
+        "read": 1000,
+        "dropped_arithmetic_wrong": 5,
+        "arithmetic_verified_claims": 624,
+        "dropped_duplicate_within_pool": 261
+      }
+    },
+    "sft_arithmetic_algebra": {
+      "source_files": [
+        "experiments/sft/sft-v1.jsonl",
+        "experiments/sft/sft-v1-combined.jsonl",
+        "experiments/sft/sft-v2-all.jsonl",
+        "experiments/sft/sft-v2-cot.jsonl",
+        "experiments/sft/sft-v3-all.jsonl",
+        "experiments/curriculum/stage1-basic.jsonl",
+        "experiments/curriculum/stage2-intermediate.jsonl",
+        "experiments/curriculum/stage3-advanced.jsonl",
+        "experiments/reasoning/reasoning-v1-sft.jsonl"
+      ],
+      "records_kept": 6541,
+      "tokens_corrected_v2_stream": 229321,
+      "filter_counts": {
+        "read": 24784,
+        "arithmetic_verified_claims": 3277,
+        "dropped_duplicate_within_pool": 16869,
+        "dropped_arithmetic_wrong": 561,
+        "dropped_duplicate_across_sft_family": 813
+      }
+    },
+    "preference_dpo": {
+      "source_files": [
+        "experiments/alignment/dpo-v1.jsonl",
+        "experiments/alignment/dpo-v2-all.jsonl"
+      ],
+      "records_kept": 1342,
+      "tokens_corrected_v2_stream": 28358,
+      "filter_counts": {
+        "read": 1907,
+        "dropped_duplicate_within_pool": 565
+      }
+    },
+    "continued_pretraining_math_text": {
+      "source_files": [
+        "experiments/corpus/train.0.jsonl"
+      ],
+      "records_kept": 3043,
+      "tokens_corrected_v2_stream": 120048,
+      "filter_counts": {
+        "read": 3064,
+        "arithmetic_verified_claims": 3845,
+        "dropped_arithmetic_wrong": 21
+      }
+    },
+    "science": {
+      "source_files": [],
+      "records_kept": 0,
+      "tokens_corrected_v2_stream": 0,
+      "filter_counts": {}
+    }
+  },
+  "pools_are_separate": true,
+  "science_pool": "EMPTY: no verified scientific corpus present in recovered data",
+  "excluded_entirely": [
+    "experiments/corpus-quickstart (licence unverified; quarantined; see SW-R10-DATA-QUALITY.json for token count)",
+    "experiments/corpus/combined_train.jsonl, expanded_v2.jsonl (not in manifest)",
+    "legacy/* (unverified provenance)"
+  ]
+}

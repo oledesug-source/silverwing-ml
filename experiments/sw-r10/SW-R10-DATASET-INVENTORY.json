@@ -1,0 +1,741 @@
+{
+  "schema": "sw10-dataset-inventory-v1",
+  "generated_at": "2026-12-31T12:32:47.927183+00:00",
+  "source_ref": "origin/main",
+  "source_commit": "890857c2890804c397dbad822af73eef728d7a91",
+  "file_count": 60,
+  "total_records": 62953,
+  "classification_rules": [
+    {
+      "pattern": "experiments/corpus/combined_train.jsonl",
+      "group": "unlisted-local-copy",
+      "licence": "Not listed in the historical manifest; provenance not established",
+      "decision": "EXCLUDED"
+    },
+    {
+      "pattern": "experiments/corpus/expanded_v2.jsonl",
+      "group": "unlisted-local-copy",
+      "licence": "Not listed in the historical manifest; provenance not established",
+      "decision": "EXCLUDED"
+    },
+    {
+      "pattern": "experiments/corpus-quickstart/*",
+      "group": "external-web",
+      "licence": "UNVERIFIED: OpenWebText-derived web text (CNN and news sources). No licence record in repo.",
+      "decision": "EXCLUDED pending licensing review"
+    },
+    {
+      "pattern": "experiments/corpus/*",
+      "group": "project-generated-math",
+      "licence": "Project-generated (scripts/generate_math_corpus.py from in-repo M08 generators)",
+      "decision": "INCLUDED in silverwing-corpus-r10"
+    },
+    {
+      "pattern": "experiments/sft/*",
+      "group": "project-generated-sft",
+      "licence": "Project-generated: answers computed in code by in-repo generators (configs/sft_dataset.yaml)",
+      "decision": "SFT ONLY; not pretraining"
+    },
+    {
+      "pattern": "experiments/reasoning/*",
+      "group": "project-generated-reasoning",
+      "licence": "Project-generated (scripts/build_reasoning_dataset.py)",
+      "decision": "SFT ONLY"
+    },
+    {
+      "pattern": "experiments/curriculum/*",
+      "group": "project-generated-curriculum",
+      "licence": "Project-generated (scripts/build_curriculum_datasets.py)",
+      "decision": "SFT ONLY; overlaps sft/"
+    },
+    {
+      "pattern": "experiments/alignment/*",
+      "group": "project-generated-preference",
+      "licence": "Project-generated (scripts/build_preference_dataset.py); chosen/rejected from code",
+      "decision": "DPO ONLY"
+    },
+    {
+      "pattern": "benchmarks/*",
+      "group": "evaluation-benchmark",
+      "licence": "Project benchmark (SW-R05/SW-R08 protocols)",
+      "decision": "NEVER TRAINED (held out)"
+    },
+    {
+      "pattern": "legacy/*",
+      "group": "legacy-unverified",
+      "licence": "Unverified provenance (legacy phase files, no manifest)",
+      "decision": "EXCLUDED"
+    },
+    {
+      "pattern": "datasets/*",
+      "group": "sample",
+      "licence": "Sample file in repo",
+      "decision": "EXCLUDED"
+    }
+  ],
+  "included_in_release": [
+    "experiments/corpus/test.0.jsonl",
+    "experiments/corpus/train.0.jsonl",
+    "experiments/corpus/validation.0.jsonl"
+  ],
+  "sources": [
+    {
+      "path": "datasets/raw/sample_small.jsonl",
+      "group": "sample",
+      "records": 40,
+      "bytes": 2636,
+      "sha256": "8629d9ba06da66ccfc7ac348995d86aafbb5d842b65aef6c9e415b7d3a16ad09",
+      "licence_status": "Sample file in repo",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "experiments/alignment/dpo-v1.jsonl",
+      "group": "project-generated-preference",
+      "records": 500,
+      "bytes": 71411,
+      "sha256": "1110b5a54f55bafed526b0447d6d2db5b41b42de3f21e726c83acfe9164010c3",
+      "licence_status": "Project-generated (scripts/build_preference_dataset.py); chosen/rejected from code",
+      "suitable_for": [
+        "preference_optimisation (DPO)"
+      ],
+      "decision": "DPO ONLY"
+    },
+    {
+      "path": "experiments/alignment/dpo-v2-all.jsonl",
+      "group": "project-generated-preference",
+      "records": 1407,
+      "bytes": 227279,
+      "sha256": "30abcd70a1483cebabe2c4d3309a1035ceb82317656afcba52be38e219f9c9a3",
+      "licence_status": "Project-generated (scripts/build_preference_dataset.py); chosen/rejected from code",
+      "suitable_for": [
+        "preference_optimisation (DPO)"
+      ],
+      "decision": "DPO ONLY"
+    },
+    {
+      "path": "experiments/corpus-quickstart/test.0.jsonl",
+      "group": "external-web",
+      "records": 236,
+      "bytes": 298006,
+      "sha256": "9c5d10ba1f9e4a43bad2074223cd71fc8467a2a651d9a60886e52d4d60a908a0",
+      "licence_status": "UNVERIFIED: OpenWebText-derived web text (CNN and news sources). No licence record in repo.",
+      "suitable_for": [
+        "continued_pretraining (blocked)"
+      ],
+      "decision": "EXCLUDED pending licensing review"
+    },
+    {
+      "path": "experiments/corpus-quickstart/train.0.jsonl",
+      "group": "external-web",
+      "records": 10000,
+      "bytes": 13780421,
+      "sha256": "b90e8bf7ef874dfe21c4d84e6fb3c213f8a3bc7030d01f61baad6509a90ea0fb",
+      "licence_status": "UNVERIFIED: OpenWebText-derived web text (CNN and news sources). No licence record in repo.",
+      "suitable_for": [
+        "continued_pretraining (blocked)"
+      ],
+      "decision": "EXCLUDED pending licensing review"
+    },
+    {
+      "path": "experiments/corpus-quickstart/train.1.jsonl",
+      "group": "external-web",
+      "records": 10000,
+      "bytes": 15377202,
+      "sha256": "7a9ba5886e0082554c5fbd9ddca1b0b296b96ccc1d8b45ae537225bf749fdeb2",
+      "licence_status": "UNVERIFIED: OpenWebText-derived web text (CNN and news sources). No licence record in repo.",
+      "suitable_for": [
+        "continued_pretraining (blocked)"
+      ],
+      "decision": "EXCLUDED pending licensing review"
+    },
+    {
+      "path": "experiments/corpus-quickstart/train.2.jsonl",
+      "group": "external-web",
+      "records": 3474,
+      "bytes": 5969114,
+      "sha256": "1df57f8cb40d5e317c04981b49800e54fcc66254382607d6e90b3d428939a429",
+      "licence_status": "UNVERIFIED: OpenWebText-derived web text (CNN and news sources). No licence record in repo.",
+      "suitable_for": [
+        "continued_pretraining (blocked)"
+      ],
+      "decision": "EXCLUDED pending licensing review"
+    },
+    {
+      "path": "experiments/corpus-quickstart/validation.0.jsonl",
+      "group": "external-web",
+      "records": 237,
+      "bytes": 373601,
+      "sha256": "616e1ef2e4a422c49344c0984a76a1505ac746bfd48cbacf88b1b0307f3afb27",
+      "licence_status": "UNVERIFIED: OpenWebText-derived web text (CNN and news sources). No licence record in repo.",
+      "suitable_for": [
+        "continued_pretraining (blocked)"
+      ],
+      "decision": "EXCLUDED pending licensing review"
+    },
+    {
+      "path": "experiments/corpus/combined_train.jsonl",
+      "group": "unlisted-local-copy",
+      "records": 5064,
+      "bytes": 6408284,
+      "sha256": "ab920cecb0439f0b9b7ab2a00f41097ee8cc87090f16797aa4a027e7b3b6140b",
+      "licence_status": "Not listed in the historical manifest; provenance not established",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "experiments/corpus/expanded_v2.jsonl",
+      "group": "unlisted-local-copy",
+      "records": 2000,
+      "bytes": 1729789,
+      "sha256": "2b2498d5a823b269c90c40c7b0a75291d48c0022656dc5f0c1c4874656bbb4d4",
+      "licence_status": "Not listed in the historical manifest; provenance not established",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "experiments/corpus/test.0.jsonl",
+      "group": "project-generated-math",
+      "records": 75,
+      "bytes": 115681,
+      "sha256": "1827ab48b615b1c585c120feb97ba3e0f846dc7eb306101a7299ac882d0c45de",
+      "licence_status": "Project-generated (scripts/generate_math_corpus.py from in-repo M08 generators)",
+      "suitable_for": [
+        "continued_pretraining (math)",
+        "mathematical_reasoning (reference text)"
+      ],
+      "decision": "INCLUDED in silverwing-corpus-r10"
+    },
+    {
+      "path": "experiments/corpus/train.0.jsonl",
+      "group": "project-generated-math",
+      "records": 3064,
+      "bytes": 4678495,
+      "sha256": "66b52b85cf1d25c1ebfde71fd9a30c5dd8bcf2addef41b2bc39868cbef8d063f",
+      "licence_status": "Project-generated (scripts/generate_math_corpus.py from in-repo M08 generators)",
+      "suitable_for": [
+        "continued_pretraining (math)",
+        "mathematical_reasoning (reference text)"
+      ],
+      "decision": "INCLUDED in silverwing-corpus-r10"
+    },
+    {
+      "path": "experiments/corpus/validation.0.jsonl",
+      "group": "project-generated-math",
+      "records": 57,
+      "bytes": 86008,
+      "sha256": "696bbc74c0d30f84829c9d745c24b59ba5d60948ef899c755762d940044dcc57",
+      "licence_status": "Project-generated (scripts/generate_math_corpus.py from in-repo M08 generators)",
+      "suitable_for": [
+        "continued_pretraining (math)",
+        "mathematical_reasoning (reference text)"
+      ],
+      "decision": "INCLUDED in silverwing-corpus-r10"
+    },
+    {
+      "path": "experiments/curriculum/stage1-basic.jsonl",
+      "group": "project-generated-curriculum",
+      "records": 1002,
+      "bytes": 138799,
+      "sha256": "e95fcdc9ffa9975a2f6093719d0a6723c662323122d863d2aa136d88e7cd2692",
+      "licence_status": "Project-generated (scripts/build_curriculum_datasets.py)",
+      "suitable_for": [
+        "supervised_fine_tuning (staged)"
+      ],
+      "decision": "SFT ONLY; overlaps sft/"
+    },
+    {
+      "path": "experiments/curriculum/stage2-intermediate.jsonl",
+      "group": "project-generated-curriculum",
+      "records": 1000,
+      "bytes": 117263,
+      "sha256": "12b0641add5937bc95b315d8ddc1fbd9b90ccd5feb185a2b56dc3c1c30470777",
+      "licence_status": "Project-generated (scripts/build_curriculum_datasets.py)",
+      "suitable_for": [
+        "supervised_fine_tuning (staged)"
+      ],
+      "decision": "SFT ONLY; overlaps sft/"
+    },
+    {
+      "path": "experiments/curriculum/stage3-advanced.jsonl",
+      "group": "project-generated-curriculum",
+      "records": 1002,
+      "bytes": 139221,
+      "sha256": "9046458caf6643d2f287945638be0231e34b72be02459d8e66d3b9efeb5ae780",
+      "licence_status": "Project-generated (scripts/build_curriculum_datasets.py)",
+      "suitable_for": [
+        "supervised_fine_tuning (staged)"
+      ],
+      "decision": "SFT ONLY; overlaps sft/"
+    },
+    {
+      "path": "experiments/reasoning/reasoning-v1-sft.jsonl",
+      "group": "project-generated-reasoning",
+      "records": 1000,
+      "bytes": 194957,
+      "sha256": "2e4673d5ea56de8a40f64950da383631b323a900c5cfb7290091c743e2569444",
+      "licence_status": "Project-generated (scripts/build_reasoning_dataset.py)",
+      "suitable_for": [
+        "mathematical_reasoning (SFT)"
+      ],
+      "decision": "SFT ONLY"
+    },
+    {
+      "path": "experiments/reasoning/reasoning-v1.jsonl",
+      "group": "project-generated-reasoning",
+      "records": 1000,
+      "bytes": 321901,
+      "sha256": "85a91c8eb908a7e65b454ad9f71a3789ac6f306ca96b61bfa140ebbe73d52155",
+      "licence_status": "Project-generated (scripts/build_reasoning_dataset.py)",
+      "suitable_for": [
+        "mathematical_reasoning (SFT)"
+      ],
+      "decision": "SFT ONLY"
+    },
+    {
+      "path": "experiments/sft/coding-v1.jsonl",
+      "group": "project-generated-sft",
+      "records": 183,
+      "bytes": 101772,
+      "sha256": "76737af1c701e1cba91f04fc459908f885aed5ed5beed35a74a5aae4c52cf0e7",
+      "licence_status": "Project-generated: answers computed in code by in-repo generators (configs/sft_dataset.yaml)",
+      "suitable_for": [
+        "supervised_fine_tuning (arithmetic/algebra)",
+        "tool_use (tool-traces-v1)"
+      ],
+      "decision": "SFT ONLY; not pretraining"
+    },
+    {
+      "path": "experiments/sft/sft-v1-combined.jsonl",
+      "group": "project-generated-sft",
+      "records": 3000,
+      "bytes": 435903,
+      "sha256": "e2c5e02599b6ce63e7cbd92e316f0355a87484b8154f1f01b0cd413870865448",
+      "licence_status": "Project-generated: answers computed in code by in-repo generators (configs/sft_dataset.yaml)",
+      "suitable_for": [
+        "supervised_fine_tuning (arithmetic/algebra)",
+        "tool_use (tool-traces-v1)"
+      ],
+      "decision": "SFT ONLY; not pretraining"
+    },
+    {
+      "path": "experiments/sft/sft-v1.jsonl",
+      "group": "project-generated-sft",
+      "records": 2000,
+      "bytes": 240946,
+      "sha256": "f1f61bcc5b11e07e009542339e2b75cdc79a09f5f6d8ff420db3b7eca2c92c69",
+      "licence_status": "Project-generated: answers computed in code by in-repo generators (configs/sft_dataset.yaml)",
+      "suitable_for": [
+        "supervised_fine_tuning (arithmetic/algebra)",
+        "tool_use (tool-traces-v1)"
+      ],
+      "decision": "SFT ONLY; not pretraining"
+    },
+    {
+      "path": "experiments/sft/sft-v2-all.jsonl",
+      "group": "project-generated-sft",
+      "records": 5000,
+      "bytes": 966116,
+      "sha256": "73843cc4e0b21d919ee31c2160bddb7b3b6f69c764278cb1e772c3bf966bb87e",
+      "licence_status": "Project-generated: answers computed in code by in-repo generators (configs/sft_dataset.yaml)",
+      "suitable_for": [
+        "supervised_fine_tuning (arithmetic/algebra)",
+        "tool_use (tool-traces-v1)"
+      ],
+      "decision": "SFT ONLY; not pretraining"
+    },
+    {
+      "path": "experiments/sft/sft-v2-cot.jsonl",
+      "group": "project-generated-sft",
+      "records": 2000,
+      "bytes": 530213,
+      "sha256": "67c1a8f9f7ec481c0c18875fb0a1037bee2b6e5af0e81aa7963d0c08f8164c49",
+      "licence_status": "Project-generated: answers computed in code by in-repo generators (configs/sft_dataset.yaml)",
+      "suitable_for": [
+        "supervised_fine_tuning (arithmetic/algebra)",
+        "tool_use (tool-traces-v1)"
+      ],
+      "decision": "SFT ONLY; not pretraining"
+    },
+    {
+      "path": "experiments/sft/sft-v3-all.jsonl",
+      "group": "project-generated-sft",
+      "records": 8780,
+      "bytes": 1770006,
+      "sha256": "cab6b4a8aa1ce0d38fb246b2d7489a6bedee8e9b88a40968e7bbdfab431b224e",
+      "licence_status": "Project-generated: answers computed in code by in-repo generators (configs/sft_dataset.yaml)",
+      "suitable_for": [
+        "supervised_fine_tuning (arithmetic/algebra)",
+        "tool_use (tool-traces-v1)"
+      ],
+      "decision": "SFT ONLY; not pretraining"
+    },
+    {
+      "path": "experiments/sft/tool-traces-v1.jsonl",
+      "group": "project-generated-sft",
+      "records": 630,
+      "bytes": 201382,
+      "sha256": "458b7684badbeddc831fbf899b5394454642710f3d1b9d8ea911a07aa42bda00",
+      "licence_status": "Project-generated: answers computed in code by in-repo generators (configs/sft_dataset.yaml)",
+      "suitable_for": [
+        "supervised_fine_tuning (arithmetic/algebra)",
+        "tool_use (tool-traces-v1)"
+      ],
+      "decision": "SFT ONLY; not pretraining"
+    },
+    {
+      "path": "legacy/phase4/lesson52/agent_traces.jsonl",
+      "group": "legacy-unverified",
+      "records": 36,
+      "bytes": 10588,
+      "sha256": "7f8cd2dc039a34c7ff1627eda315085f3eb9bdbff37a1bca9c23770c6264466d",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson100R/silverwing_cross_modal_alignment_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 6,
+      "bytes": 1993,
+      "sha256": "9b025105e4734f20d19a315bbb5f5e3583feac1382eee0bba2224d710f4643bb",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson100R/silverwing_cross_modal_alignment_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 2,
+      "bytes": 579,
+      "sha256": "d87a7a81b462379c9a481739f9326d0175b6bb1c0496480634c8598fb0931d08",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson72R/silverwing_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 13,
+      "bytes": 7867,
+      "sha256": "bc75f2eea4833cc308440cee7b55e440bfcf2cb5526583932c997de12b7fe48f",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson72R/silverwing_training_corpus.jsonl",
+      "group": "legacy-unverified",
+      "records": 15,
+      "bytes": 5072,
+      "sha256": "51f4da158c0099803d9639611c7ba53ebd0203677c787e3fef371aa0bf948e87",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson72R/silverwing_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 4,
+      "bytes": 2396,
+      "sha256": "84d97d3dcccde13eb1cbc9eddc8d4c9a299c483866857b5bac4931d70d383941",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson77R/silverwing_instruction_dataset.jsonl",
+      "group": "legacy-unverified",
+      "records": 12,
+      "bytes": 22349,
+      "sha256": "affc487d8d6bee8e34c32f99a3106432649054464d7744984b88b8f0ebd9c09a",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson77R/silverwing_instruction_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 9,
+      "bytes": 16126,
+      "sha256": "991cd23a6f83c92aa119512013f6b8be929aca9541c054b5e61750bcea47dd5f",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson77R/silverwing_instruction_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 3,
+      "bytes": 6223,
+      "sha256": "ee6e818e48f60b12725f9c6282f43db5232d1c32ca2f428dd2b991fcf79d8ed5",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson79R/silverwing_reasoning_dataset.jsonl",
+      "group": "legacy-unverified",
+      "records": 10,
+      "bytes": 17893,
+      "sha256": "03e63905045e61b68b6c66fa23eee19460bdb669a79064d1541722ceb4da829e",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson79R/silverwing_reasoning_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 8,
+      "bytes": 14021,
+      "sha256": "dfcb3c843628ed231ce30d7ae6b165dd31a521a728681a7f7c430d4cddaae0ff",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson79R/silverwing_reasoning_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 2,
+      "bytes": 3872,
+      "sha256": "11dde11e00aa25f408033d46c0a6edd6de4137cf35129a029cda7f78a83a80db",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson81R/silverwing_memory_bank.jsonl",
+      "group": "legacy-unverified",
+      "records": 8,
+      "bytes": 2882,
+      "sha256": "c74eb4d81f41dd910f0f4f4c358453720e4c8b71a06cf4879707b0d8f2c5196f",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson81R/silverwing_memory_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 6,
+      "bytes": 5621,
+      "sha256": "160202332339b3c211f0e88d25c24f88cd4773f50aee22716fb3b01761538f69",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson81R/silverwing_memory_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 2,
+      "bytes": 1749,
+      "sha256": "103465202db33c2bccd5a45d8408530d00a35d3223378932fd0543551e10c83c",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson82R/silverwing_tool_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 4,
+      "bytes": 1913,
+      "sha256": "6784a8df4bed45710e5d84265e4b07948a668c0c90690f7f32d640646f6dc99a",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson82R/silverwing_tool_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 2,
+      "bytes": 726,
+      "sha256": "da255032cbe6eec6b75d1250d86aa627697c555972a7d568c6d354bd59b14355",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson83R/silverwing_plan_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 3,
+      "bytes": 1223,
+      "sha256": "754c91b5fc7cfdb8204959c127900f58025ac748bf32cbb0f2c616cb72452cc7",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson83R/silverwing_plan_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 2,
+      "bytes": 859,
+      "sha256": "11c7aa4bd2444735fa60d11a52478ee3714af78cebf4315ab36069eec1150f78",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson84R/silverwing_execution_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 2,
+      "bytes": 621,
+      "sha256": "1349adabc97fbaea46a02424386ed3d3e5ea276414f3b7afa649b08fbaea2823",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson84R/silverwing_execution_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 2,
+      "bytes": 611,
+      "sha256": "c0f44c34f0a209600d7580180bc0754bdd78c4c82ecd74d83450d92990c1749b",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson85R/silverwing_math_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 4,
+      "bytes": 952,
+      "sha256": "f1ee0febd588cc8263413699a41ce6aea82bc6ab1ecd339b8dfdb2a17fc2f068",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson85R/silverwing_math_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 2,
+      "bytes": 444,
+      "sha256": "a98bf37ef002fe78097e9d858cb20229d02719a617596e3b1e8cc133d87187a5",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson86R/silverwing_statistics_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 4,
+      "bytes": 1104,
+      "sha256": "0c78fd8dc1f7d1ac1f7f2b7bb18b822f50126ceb3d3e5f9de4f5bf566b0e58a3",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson86R/silverwing_statistics_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 2,
+      "bytes": 661,
+      "sha256": "75b25c774eb5eeee6a76bb816930cde7643fc58edc4c580181d17c6c637e13ab",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson87R/silverwing_linear_algebra_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 4,
+      "bytes": 979,
+      "sha256": "1110bb1308cb1b968c4ad4353cf3c9ae826dc83935896fa7a813e7965c9e3999",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson87R/silverwing_linear_algebra_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 3,
+      "bytes": 884,
+      "sha256": "37a20e5cba37c2f0afeb84ecd94cc853e4b38a78d79b56b5ef9241de0a999c7f",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson88R/silverwing_algorithm_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 5,
+      "bytes": 1373,
+      "sha256": "dda908d34b95b1d8feb9d2d000acc37b062300987b669c24971d3999b4edf46c",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson88R/silverwing_algorithm_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 3,
+      "bytes": 888,
+      "sha256": "07ae934580574439fca79685b4b6d8236f0d8e0a7f96eb3d7b908e72539e730b",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson89R/silverwing_data_analysis_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 5,
+      "bytes": 1270,
+      "sha256": "bd0dfba7aca4dd639fe469dea6b165e5b18cf0ed6ccb5175bdcd04f9299575c7",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson89R/silverwing_data_analysis_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 3,
+      "bytes": 769,
+      "sha256": "7b5d0e6211565ce48b2765bea32f6e687ceba470c7acc5f8ee7ffb4b62a9fb6b",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson90R/silverwing_data_engineering_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 5,
+      "bytes": 1622,
+      "sha256": "ff49a5d46e4bbc25471153367226133770f0b024daf65220322d109340025a00",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson90R/silverwing_data_engineering_validation.jsonl",
+      "group": "legacy-unverified",
+      "records": 4,
+      "bytes": 1379,
+      "sha256": "a64be92504809ddd7aabf94cfbacca4da5c39b2f1c0569a39012886a15e4c5b9",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson91R/silverwing_ml_foundation_test.jsonl",
+      "group": "legacy-unverified",
+      "records": 0,
+      "bytes": 268,
+      "sha256": "1aebd5e2ed501b6e1aaf36b0d04234b89ea84f56c17b2822599ca285253d2fb4",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    },
+    {
+      "path": "legacy/phase5/lesson91R/silverwing_ml_foundation_train.jsonl",
+      "group": "legacy-unverified",
+      "records": 7,
+      "bytes": 2133,
+      "sha256": "881cabced7b02fd57a8036da94175b70ce40f137ccd7b6a57dde8fd9f39a411f",
+      "licence_status": "Unverified provenance (legacy phase files, no manifest)",
+      "suitable_for": [],
+      "decision": "EXCLUDED"
+    }
+  ],
+  "unlisted_but_present_locally": {
+    "experiments/corpus/combined_train.jsonl": "not in manifest; excluded",
+    "experiments/corpus/expanded_v2.jsonl": "not in manifest; excluded"
+  }
+}

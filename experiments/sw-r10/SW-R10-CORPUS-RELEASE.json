@@ -1,0 +1,122 @@
+{
+  "schema": "sw10-corpus-release-v1",
+  "dataset_id": "silverwing-corpus",
+  "release_id": "silverwing-corpus-r10",
+  "version": "r10.1",
+  "status": "verified (both renderings); immutable copies written; licence review pending before external use",
+  "generated_at": "2026-12-31T12:19:56.290283+00:00",
+  "source_repository": "github.com/oledesug-source/silverwing-ml",
+  "source_commit_of_recovered_bytes": "890857c2890804c397dbad822af73eef728d7a91",
+  "source_path": "experiments/corpus",
+  "original_generation": "experiments/raw-math (absent locally); pipeline report 2026-08-16; source_type other, domain math/algebra",
+  "license": "project-generated text (internal). Confirm by licensing review before external distribution.",
+  "preprocessing_version": "sw10-identity-v1 (records unchanged; only line terminators differ between renderings)",
+  "dataset_generation_code": {
+    "release_builder": "scripts/sw10_corpus_release.py",
+    "release_builder_commit_at_generation": "3cb2315379609f0a8d70cff587e483a5e7a832c8",
+    "hashing": "foundation/corpus/hashing.py (unchanged since historical runs)"
+  },
+  "renderings": {
+    "as_stored_lf": {
+      "description": "bytes committed to git on origin/main (LF)",
+      "root_digest": "c1dd72383c875bacb468a739dfe8ed3688b85c0d325b26bed7aaca3b26574ae3",
+      "matches_expected_c1dd7238": true,
+      "location": "experiments/releases/silverwing-corpus-r10/as-stored-lf/"
+    },
+    "historical_crlf": {
+      "description": "same records with CRLF terminators; reproduces the historical 102M dataset hash",
+      "root_digest": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+      "matches_historical_pin_c0498780": true,
+      "location": "experiments/releases/silverwing-corpus-r10/historical-crlf/"
+    },
+    "training_rendering": "historical-crlf",
+    "token_streams_identical_across_renderings": true,
+    "evidence_token_identity": "foundation/training/data.py reads lines with str.splitlines() before json.loads; terminators are removed",
+    "cause_of_difference": "origin/main stores LF line endings; the shards were hashed with CRLF terminators on the original machine"
+  },
+  "root_digest": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+  "root_digest_algorithm": "foundation.corpus.hashing.dataset_root_digest over split_digest (per-shard sha256 chain)",
+  "historical_pin": {
+    "dataset_hash": "c049878033198f7197376e8de93ef94e41a3563e0a53ba4afe8db88efc936445",
+    "reproduced": true,
+    "status": "reproduced via historical-crlf rendering; pin not edited",
+    "manifest": "experiments/corpus/manifest.json (read only)"
+  },
+  "splits": {
+    "training": "train",
+    "validation": "validation",
+    "held_out": "test"
+  },
+  "split_info": {
+    "train": {
+      "shard": "train.0.jsonl",
+      "records": 3064,
+      "records_content_verified": 3064,
+      "shard_sha256_as_stored": "66b52b85cf1d25c1ebfde71fd9a30c5dd8bcf2addef41b2bc39868cbef8d063f",
+      "shard_sha256_historical_crlf": "ef50906d671ee73ad95ca8c87e9851123434a4a032914a915c66051bee28165f",
+      "split_digest_as_stored": "f87bd71c5b167cc8d05de1f94c6027a12af7b3c7f20d1f82037fafe5eadb4168",
+      "split_digest_historical_crlf": "863e5ecf20502e53c11c49c75690eedeac03be0a73b89a230db5a8d3c7d57d41",
+      "content_hash_list_sha256": "168ef177bca9864d768476191889f225cba96a3567e7a5975e39eab7a7f02b5c",
+      "tokens_legacy_boundary_v1_stream": 340014,
+      "tokens_corrected_v2_stream": 121105
+    },
+    "validation": {
+      "shard": "validation.0.jsonl",
+      "records": 57,
+      "records_content_verified": 57,
+      "shard_sha256_as_stored": "696bbc74c0d30f84829c9d745c24b59ba5d60948ef899c755762d940044dcc57",
+      "shard_sha256_historical_crlf": "d03fb206d80277e3a0b855f13f95236f3013a9fb76eb0665a41fe8fee6fe77a9",
+      "split_digest_as_stored": "ec83eaa0911d2184312d41e5ce3d234dd9375c6cacbf5e78bb91a5817b166b89",
+      "split_digest_historical_crlf": "f6c496b509db976934fdcb81610c84d0d09f485038362fef7924d7a1217eda97",
+      "content_hash_list_sha256": "244326066f64c012e435471b68412e054ecad7f008fa58b9ea1a0268489572df",
+      "tokens_legacy_boundary_v1_stream": 6162,
+      "tokens_corrected_v2_stream": 2482
+    },
+    "test": {
+      "shard": "test.0.jsonl",
+      "records": 75,
+      "records_content_verified": 75,
+      "shard_sha256_as_stored": "1827ab48b615b1c585c120feb97ba3e0f846dc7eb306101a7299ac882d0c45de",
+      "shard_sha256_historical_crlf": "770444429d2c81ca6d5aeb24da5cdd887a35b15f7a0724233c713d674157fde3",
+      "split_digest_as_stored": "25ec62543508bab8ae1bc9ddcafb01c52ea7c9be4df10937ca53a0f789fc2d93",
+      "split_digest_historical_crlf": "f08bb1a504365ca0d9b3cf8ae816ee3a2eee107e278abe4b2093db0f14759e04",
+      "content_hash_list_sha256": "99c8fd6b40903239834db7ffb34297739037ca656de758061332ec806c284ddd",
+      "tokens_legacy_boundary_v1_stream": 8685,
+      "tokens_corrected_v2_stream": 3135
+    }
+  },
+  "totals": {
+    "records": 3196,
+    "tokens_legacy_boundary_v1_stream": 354861,
+    "tokens_corrected_v2_stream": 126722
+  },
+  "tokenizer_identity": {
+    "vocabulary_digest": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+    "legacy_boundary_v1": {
+      "schema": "tokenizer-identity-v1",
+      "encoding": "legacy-boundary-v1",
+      "encoding_version": "legacy-boundary-v1",
+      "vocab_digest": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "merges_digest": "054b838428e3093c8db40c6fe1d0c83fe6e8bfc59cbc6c6487a051e280f20037",
+      "config_digest": "a300ee74b7e9475b0784cb4452d369bea6a1f06bb19b4f753acf6ed942148868",
+      "encoding_impl_digest": "6012f5a33851defd8b0c13443e0deb370d03aa8ff85e8c0dea65d9dd27a8414c",
+      "behaviour_digest": "b70b0fcd5302e33ee6aaf25e3d74467e98254bf99d407ad35eb3ed8247378877"
+    },
+    "corrected_v2": {
+      "schema": "tokenizer-identity-v1",
+      "encoding": "corrected-v2",
+      "encoding_version": "corrected-v2",
+      "vocab_digest": "22398c052521a4308f9b8f8a07fd7534dd6b15a5b2aa7d047e17ef74a35c472e",
+      "merges_digest": "054b838428e3093c8db40c6fe1d0c83fe6e8bfc59cbc6c6487a051e280f20037",
+      "config_digest": "a300ee74b7e9475b0784cb4452d369bea6a1f06bb19b4f753acf6ed942148868",
+      "encoding_impl_digest": "b185dd60f92fdbdb14f0cf9dd35f28e3e9850f39f0deb33b3b0911ea6dada458",
+      "behaviour_digest": "e31edc436e0af67c22e9ff2f051756b621b36938a42097b085af728bbc6ff96e"
+    },
+    "token_count_policy": "stream = encode(text) + one <|endoftext|> per record; both encodings reported"
+  },
+  "excluded_from_release": {
+    "combined_train.jsonl": "not listed in the historical manifest; provenance not established",
+    "expanded_v2.jsonl": "not listed in the historical manifest; provenance not established",
+    "experiments/corpus-quickstart": "OpenWebText-derived web text; licence unverified"
+  }
+}
