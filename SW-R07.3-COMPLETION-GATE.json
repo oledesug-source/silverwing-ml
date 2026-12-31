@@ -1,17 +1,26 @@
 {
   "schema_version": "swr07-3-completion-gate-v1",
-  "generated_at": "2026-12-30T21:07:20.760171+00:00",
+  "generated_at": "2026-12-31T10:07:26.032452+00:00",
   "parent": "SW-R07.2",
-  "status": "blocked_repository_authorization_required",
+  "status": "blocked_authentication_session_scope",
   "target_repository": "ndichiv-spec/Diah",
   "repository_access": {
-    "status": "blocked_http_404",
+    "status": "blocked_authentication_session_scope",
     "authenticated_account": "oledesug-source",
     "github_auth_status": "passed",
     "api_error": "HTTP 404 Not Found",
-    "git_error": "Repository not found (git ls-remote exit 128)",
+    "git_error": "Write access to repository not granted (git ls-remote exit 128, HTTP 403)",
     "visibility": "unknown",
-    "conclusion": "Access is unavailable to the authenticated account; this is not proof that the repository does not exist."
+    "pending_repository_invitations": [],
+    "collaborator_permission_error": "HTTP 404 Not Found",
+    "token_environment": "GH_TOKEN and GITHUB_TOKEN are identical and authenticate as oledesug-source",
+    "git_credential_helper": "gh auth setup-git completed; GitHub helper uses /usr/bin/gh auth git-credential",
+    "repository_scope_required": "repo",
+    "oauth_scope_headers": "empty; fine-grained repository permissions are not described by these headers",
+    "arena_github_connector": "unsupported",
+    "post_setup_gh_repo_view": "GraphQL could not resolve to a Repository with the name ndichiv-spec/Diah",
+    "reverification": "The owner grant is treated as granted; the remaining blocker is the active authentication session scope.",
+    "conclusion": "Access is unavailable through the current Arena GitHub token session; this is not proof that the repository does not exist."
   },
   "deliverables": {
     "SW-R07.3-REPOSITORY-ACCESS.md": {
@@ -45,7 +54,7 @@
   },
   "stages": {
     "repository_access": {
-      "status": "blocked_http_404",
+      "status": "blocked_authentication_session_scope",
       "passed": false
     },
     "diah_implementation_recovery": {
@@ -84,9 +93,9 @@
   "capability_qualified": false,
   "checkpoint_promoted": false,
   "production_ready": false,
-  "required_authorization": "Read access for oledesug-source to ndichiv-spec/Diah, or an authorized read-only route to that exact repository.",
+  "required_authentication": "Reconnect or refresh the Arena GitHub session supplying GH_TOKEN and GITHUB_TOKEN for oledesug-source with repository read permission; do not request another owner grant.",
   "required_to_unblock": [
-    "Authorize read access to ndichiv-spec/Diah for the authenticated GitHub account, or reconnect GitHub in Arena if authentication is the cause.",
+    "Reconnect or refresh the Arena GitHub session for oledesug-source so the active token has repository read access; do not repeat the owner invitation process.",
     "Inspect the exact Diah checkout read-only before assessing Ollama, model storage, inference, or integration.",
     "Verify model inventory, digest, architecture, quantization, storage, runtime, endpoint, and real inference before any capability claim."
   ],
