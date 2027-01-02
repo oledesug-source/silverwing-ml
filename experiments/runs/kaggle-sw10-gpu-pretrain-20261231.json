@@ -1,0 +1,173 @@
+{
+  "run_id": "kaggle-sw10-gpu-pretrain-20261231",
+  "status": "completed",
+  "started_at": "2026-12-31T15:27:32.470118+00:00",
+  "finished_at": "2026-12-31T15:36:32.076546+00:00",
+  "kaggle": {
+    "kernel": "videlisndichi/silverwing-ml-kaggle-gpu-pretrain",
+    "url": "https://www.kaggle.com/code/videlisndichi/silverwing-ml-kaggle-gpu-pretrain",
+    "private": true,
+    "accelerator": "NvidiaTeslaT4",
+    "gpu": "Tesla T4",
+    "vram_gb": 15.6
+  },
+  "source": {
+    "repository": "https://github.com/oledesug-source/silverwing-ml",
+    "git_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+    "dataset_ref": "videlisndichi/silverwing-sw10-assistant-curriculum-v0-3-0",
+    "source_train_sha256": "1c1fc2f347f52b2dbc45bbd7cfe62491017d3e4edc0a3b118acd345f9236f52f"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "cuda_available": true
+  },
+  "model": {
+    "name": "silverwing-decoder-v2",
+    "parameters": 102255360,
+    "model_config_digest": "9a7dcc81dcba04cce6079ebd088b649b9e7ff9298bf5a857b01843e938dddd56"
+  },
+  "stages": [
+    {
+      "name": "corpus",
+      "status": "completed",
+      "config_digest": "8c551edf560bc45a93771493db82ccfea01adc9d97b8fd050f8384604b2da7c1",
+      "source_records": 4279,
+      "after_quality_filter": 4190,
+      "after_deduplication": 3183,
+      "contamination_dropped": 0,
+      "split_records": {
+        "train": 3059,
+        "validation": 66,
+        "test": 58
+      },
+      "dataset_hash": "57da5675e54e08b3e8ef33277d1dd59480312a458fcee5c24c57ef221fb0fb6d",
+      "dataset_verification_enabled": false
+    },
+    {
+      "name": "tokenizer",
+      "status": "completed",
+      "version": "tokenizer-v1",
+      "vocab_size": 16384,
+      "min_frequency": 1,
+      "produced_merges": 16124,
+      "tokenizer_hash": "c90e9b05adbc26ddeee9bfb4b5a846c4879affa7b114e4741bdc7b3508b8a0f5"
+    },
+    {
+      "name": "pretraining",
+      "status": "completed",
+      "run_id": "20261231T153124Z",
+      "git_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+      "config_digest": "ce03adcfa086795e8e4988de6ea208ecc5fbb72b657c68df67d213ada2f95576",
+      "config": {
+        "batch_size": 4,
+        "block_size": 512,
+        "max_steps": 300,
+        "warmup_steps": 20,
+        "learning_rate": 0.0003,
+        "seed": 42,
+        "device": "cuda",
+        "dataset_verification_enabled": false,
+        "clean_repository_guard_enabled": false
+      },
+      "steps_done": 300,
+      "tokens_seen": 614400,
+      "train_tokens_in_corpus": 473587,
+      "train_blocks": 924,
+      "validation_blocks": 19,
+      "training_loss_log_interval_steps": 10,
+      "final_train_loss": 0.2442864478,
+      "final_eval_loss": 0.305657655,
+      "final_perplexity": 1.3575174877,
+      "best_eval_loss": 0.305657655,
+      "elapsed_seconds": 169.295,
+      "throughput_tokens_per_second": 3629.2,
+      "started_at": "2026-12-31T15:31:24.040869+00:00",
+      "finished_at": "2026-12-31T15:34:14.846302+00:00",
+      "evaluation_history": [
+        {"step": 50, "eval_loss": 0.5038, "perplexity": 1.66},
+        {"step": 100, "eval_loss": 0.3818, "perplexity": 1.46},
+        {"step": 150, "eval_loss": 0.3431, "perplexity": 1.41},
+        {"step": 200, "eval_loss": 0.3246, "perplexity": 1.38},
+        {"step": 250, "eval_loss": 0.3101, "perplexity": 1.36},
+        {"step": 300, "eval_loss": 0.3057, "perplexity": 1.36}
+      ],
+      "logged_training_loss_every_10_steps": [
+        7.7236, 3.4454, 0.9130, 0.8316, 0.4405, 0.4236, 0.4606, 0.4097, 0.3713, 0.3685,
+        0.2445, 0.3289, 0.2952, 0.2882, 0.3161, 0.2803, 0.3447, 0.3361, 0.3050, 0.2557,
+        0.2608, 0.2562, 0.2538, 0.1712, 0.1980, 0.2068, 0.2212, 0.3555, 0.1668, 0.2443
+      ],
+      "checkpoint_outputs": [
+        "pretrain_checkpoints/best.pt",
+        "pretrain_checkpoints/final.pt",
+        "pretrain_checkpoints/training_report.json"
+      ]
+    },
+    {
+      "name": "supervised_fine_tuning",
+      "status": "completed",
+      "run_id": "20261231T153458Z",
+      "git_commit": "99469171cbf1f0e04dbd228dafccdb834e2fdf51",
+      "config_digest": "df71ca6298b6f65b35f704852bbf87c06362f5f7a6171fe7d63670ac2eef3c8c",
+      "dataset_hash": "6a0ee10931681d52ca141be1e1a67755f5bf208e0e406df9484b2ad0861c2461",
+      "examples": {
+        "total": 4279,
+        "train": 3851,
+        "validation": 428
+      },
+      "config": {
+        "batch_size": 4,
+        "block_size": 512,
+        "max_steps": 150,
+        "warmup_steps": 15,
+        "learning_rate": 0.0001,
+        "seed": 42,
+        "device": "cuda",
+        "clean_repository_guard_enabled": false
+      },
+      "steps_done": 150,
+      "tokens_seen": 307200,
+      "supervised_tokens_train": 28812,
+      "evaluation_blocks": 16,
+      "training_loss_log_interval_steps": 10,
+      "final_train_loss": 2.4771308899,
+      "final_eval_loss": 2.4874696732,
+      "final_perplexity": 12.0307957287,
+      "best_eval_loss": 2.4874696732,
+      "elapsed_seconds": 91.821,
+      "throughput_tokens_per_second": 3345.6,
+      "started_at": "2026-12-31T15:34:58.109642+00:00",
+      "finished_at": "2026-12-31T15:36:32.076546+00:00",
+      "evaluation_history": [
+        {"step": 30, "eval_loss": 4.8668, "perplexity": 129.91, "supervised_tokens": 269},
+        {"step": 60, "eval_loss": 3.6892, "perplexity": 40.01, "supervised_tokens": 269},
+        {"step": 90, "eval_loss": 2.9550, "perplexity": 19.20, "supervised_tokens": 269},
+        {"step": 120, "eval_loss": 2.6468, "perplexity": 14.11, "supervised_tokens": 269},
+        {"step": 150, "eval_loss": 2.4875, "perplexity": 12.03, "supervised_tokens": 269}
+      ],
+      "logged_training_loss_every_10_steps": [
+        5.6934, 3.6430, 2.5757, 4.2580, 3.6417, 4.2355, 2.3166, 2.1195, 1.7571, 1.6593,
+        2.2996, 2.9005, 1.7207, 3.0786, 2.4771
+      ],
+      "checkpoint_outputs": [
+        "sft_checkpoints/best.pt",
+        "sft_checkpoints/final.pt",
+        "sft_checkpoints/sft_report.json"
+      ]
+    },
+    {
+      "name": "generation_smoke_test",
+      "status": "completed_with_degenerate_output",
+      "prompt": "Question: What is 59 + 37?\\nAnswer:",
+      "completion": "<|end|>",
+      "token_ids": [333]
+    }
+  ],
+  "limitations": [
+    "This was a short 300-step pretraining plus 150-step SFT qualification run, not the full multi-thousand-step training schedule.",
+    "The corpus came from the attached SW10 curriculum dataset; it was not the general math-corpus release documented above.",
+    "Dataset integrity verification and the clean-repository training guard were disabled in the Kaggle-derived configs.",
+    "No held-out task benchmark or capability evaluation was run; the generation smoke test was degenerate.",
+    "Checkpoint binaries and the original execution log are Kaggle kernel outputs and are not stored in Git."
+  ]
+}

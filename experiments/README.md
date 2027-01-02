@@ -3,6 +3,32 @@
 Every experiment **must** record the fields below. A training run without a
 recorded manifest is not a real experiment.
 
+## Kaggle GPU runs
+
+### kaggle-sw10-gpu-pretrain-20261231 — completed
+
+The completed [Kaggle T4 run](https://www.kaggle.com/code/videlisndichi/silverwing-ml-kaggle-gpu-pretrain)
+trained the 102.3M-parameter `silverwing-decoder-v2` from commit
+`99469171cbf1f0e04dbd228dafccdb834e2fdf51`. It ran 300 pretraining steps and
+150 SFT steps. The complete provenance, hashes, configurations, and every
+logged training-loss/evaluation point are in
+[`experiments/runs/kaggle-sw10-gpu-pretrain-20261231.json`](runs/kaggle-sw10-gpu-pretrain-20261231.json).
+
+| Stage | Progress | Best validation loss (perplexity) | Throughput |
+|---|---:|---:|---:|
+| Corpus build | 4,279 input records → 3,183 retained | dataset hash `57da5675…fb0fb6d` | — |
+| Tokenizer | 16,384 vocabulary entries | hash `c90e9b05…8b8a0f5` | — |
+| Pretraining | 300 / 300 steps, 614,400 tokens | `0.3057` (`1.36`) | 3,629 tokens/s |
+| SFT | 150 / 150 steps, 307,200 tokens | `2.4875` (`12.03`) | 3,346 tokens/s |
+
+Both training stages completed on a Tesla T4 (15.6 GB). The generation smoke
+test returned only `<|end|>` for `What is 59 + 37?`; this run is training
+evidence, not a capability qualification. Corpus verification and the clean
+repository guard were disabled for this Kaggle run; the dataset is instead
+pinned by the source-file SHA-256 and generated corpus hash in the run record.
+Best/final checkpoints and the original Kaggle execution log remain attached
+to the Kaggle notebook outputs; model weights are not committed to Git.
+
 ## Corpus releases
 
 Derived corpus artifacts are not committed (reproducible from committed
